@@ -343,3 +343,6 @@ plaster,Plaster,Husholdning,pakke,1,PLASTER|PLASTRE|PLASTERSTRIP
 smertestillande,Smertestillande,Husholdning,pakke,1,PARACET|PARACETAMOL|IBUX|IBUPROFEN|SMERTESTILLENDE
 kattemat,Kattemat,Husholdning,kg,1,KATTEMAT|KATTEFÔR|KATTEFOR|KATTEMAT VÅT
 hundemat,Hundemat,Husholdning,kg,1,HUNDEMAT|HUNDEFÔR|HUNDEFOR
+asparges,Asparges,Frukt og grønt,kg,0.25,ASPARGES|ASPARGES GRØNN|ASPARGES GRONN|GRØNN ASPARGES
+kardemomme,Kardemomme,Krydder og sausar,kg,0.05,KARDEMOMME|KARDEMOMME MALT|MALT KARDEMOMME
+marsipan,Marsipan,Snacks og godteri,kg,0.2,MARSIPAN|MARSIPANBRØD|MARSIPANBROD
