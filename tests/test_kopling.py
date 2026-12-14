@@ -149,3 +149,40 @@ def test_ad7_kopling_gjer_ingen_io():
     kjelde = inspect.getsource(kopling)
     for forbode in ("open(", "Session", "sqlalchemy", "requests", "pathlib"):
         assert forbode not in kjelde
+
+
+# --- Rettingar etter første måling (6.1), godkjende av Magnus 2026-12-15 -------------
+
+def _kat():
+    from minmat.domene.kopling import KatalogInnslag
+    return [
+        KatalogInnslag("bacon", "Bacon", "Kjøt og fisk", "kg", 150, ("BACON",)),
+        KatalogInnslag("kvitlauk", "Kvitlauk", "Frukt og grønt", "stk", 1000, ("HVITLØK", "KVITLAUK")),
+        KatalogInnslag("gulrot", "Gulrot", "Frukt og grønt", "kg", 1000, ("GULROT", "GULRØTTER")),
+    ]
+
+
+def test_6_1_fleirpakning_blir_multiplisert():
+    from minmat.domene.kopling import kople_linje
+    k = kople_linje("REMA BACON SKIVET 2X150G", 1, _kat())
+    assert (k.katalogvare_id, k.mengd_milli) == ("bacon", 300)
+
+
+def test_6_1_npk_for_vare_i_stk():
+    from minmat.domene.kopling import kople_linje
+    k = kople_linje("HVITLØK 3PK", 1, _kat())
+    assert (k.katalogvare_id, k.mengd_milli, k.eining) == ("kvitlauk", 3000, "stk")
+
+
+def test_6_1_pose_forkastar_ikkje_kjend_vare():
+    from minmat.domene.kopling import kople_linje
+    from minmat.domene.reglar import LINJE_FORKASTA
+    assert kople_linje("GULROT POSE 750G", 1, _kat()).katalogvare_id == "gulrot"
+    assert kople_linje("PAPIRPOSE MENY", 1, _kat()).status == LINJE_FORKASTA
+
+
+def test_6_1_betaling_og_kampanje_blir_forkasta():
+    from minmat.domene.kopling import kople_linje
+    from minmat.domene.reglar import LINJE_FORKASTA
+    for tekst in ("BANKAXEPT", "VISA", "VIPPS", "KONTANT", "TILBAKE", "PANTEBONG", "KAMPANJE 4 FOR 2"):
+        assert kople_linje(tekst, 1, _kat()).status == LINJE_FORKASTA, tekst

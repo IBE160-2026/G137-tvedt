@@ -17,7 +17,15 @@ from minmat.domene.mengd import MAKS_MENGD_MILLI, MILLI
 from minmat.domene.reglar import LINJE_FORESLATT, LINJE_FORKASTA, LINJE_USIKKER, USIKKER_TERSKEL
 
 # Ord som tyder at linja ikkje er ei matvare (FR-12, B7).
-FORKAST_ORD = ("PANT", "BÆREPOSE", "BÆREPOSAR", "POSE", "RABATT", "SUM", "TOTALT", "BANKKORT", "KORT", "BETALT", "MVA")
+# Linjer som ikkje er varer. Utvida 2026-12-15 etter første måling (6.1) med generelle
+# ord frå norske kvitteringar (betalingsmåtar, kampanjar, avrunding), ikkje produktnamn.
+FORKAST_ORD = (
+    "PANT", "PANTEBONG", "RABATT", "MEDLEMSRABATT", "KAMPANJE", "KUPONG", "SUM", "TOTALT", "TOTAL",
+    "BANKKORT", "BANKAXEPT", "VISA", "MASTERCARD", "AMEX", "VIPPS", "KORT", "KONTANT", "TILBAKE",
+    "VEKSEL", "BETALT", "MVA", "AVRUNDING", "ØRESAVRUNDING", "GAVEKORT",
+)
+# Emballasje: berre forkast når linja ikkje òg er ei kjend vare («GULROT POSE 750G» er gulrot).
+EMBALLASJE_ORD = ("POSE", "BÆREPOSE", "BÆREPOSAR", "PAPIRPOSE", "PLASTPOSE", "HANDLEPOSE")
 
 # Sikkerheit når vara er kjend, men storleiken manglar eller ikkje passar eininga.
 SIKKERHEIT_STORLEIK_USIKKER = 0.5
@@ -109,18 +117,27 @@ def _felles_alias(katalog: Iterable[KatalogInnslag]) -> Iterable[tuple[str, str]
             yield normaliser(alias), vare.id
 
 
+_FLEIRPAKNING = re.compile(r"(?<![\w.,])(\d+)\s?X\s?(?=\d)")
+
+
 def les_storleik(tekst: str) -> tuple[int, str] | None:
-    """Siste storleik i linja, t.d. «1,5 L» -> (1500, «l»), «500G» -> (500, «kg»)."""
-    treff = list(_STORLEIK.finditer(normaliser(tekst)))
+    """Siste storleik i linja, t.d. «1,5 L» -> (1500, «l»), «500G» -> (500, «kg»).
+
+    Fleirpakning blir multiplisert: «2X150G» -> (300, «kg»).
+    """
+    norm = re.sub(r"(?<![\w.,])(\d+)\s?X\s?(\d)", r"\1 X \2", normaliser(tekst))  # «2X150G» -> «2 X 150G»
+    treff = list(_STORLEIK.finditer(norm))
     if not treff:
         return None
     tal, eining = treff[-1].group(1), treff[-1].group(2)
+    fleir = _FLEIRPAKNING.search(norm[: treff[-1].start() + 1])
+    gonger = int(fleir.group(1)) if fleir and fleir.end() == treff[-1].start() else 1
     try:
         verdi = Decimal(tal.replace(",", "."))
     except InvalidOperation:  # pragma: no cover - regex sikrar talet
         return None
     base, faktor = _EININGAR[eining]
-    milli = int((verdi * faktor * MILLI).to_integral_value())
+    milli = int((verdi * faktor * MILLI).to_integral_value()) * gonger
     return (milli, base) if milli > 0 else None
 
 
@@ -133,9 +150,9 @@ def _er_forkast(tekst: str, antal: int, treff_alias: str | None) -> bool:
     """Negativt antal, eller eit forkast-ord som ikkje er del av vare-aliaset (t.d. «PANNEKAKEMIKS POSE»)."""
     if antal <= 0:
         return True
-    return any(
-        _heilt_ord(ord_, tekst) and not (treff_alias and _heilt_ord(ord_, treff_alias)) for ord_ in FORKAST_ORD
-    )
+    if any(_heilt_ord(ord_, tekst) and not (treff_alias and _heilt_ord(ord_, treff_alias)) for ord_ in FORKAST_ORD):
+        return True
+    return treff_alias is None and any(_heilt_ord(ord_, tekst) for ord_ in EMBALLASJE_ORD)
 
 
 def kople_linje(
@@ -172,6 +189,8 @@ def kople_linje(
         mengd, sikker = antal * MILLI, True  # pakke = antal
     elif storleik is not None and storleik[1] == vare.eining:
         mengd, sikker = storleik[0] * antal, True
+    elif storleik is not None and storleik[1] == "pakke" and vare.eining == "stk":
+        mengd, sikker = storleik[0] * antal, True  # «HVITLØK 3PK» = 3 stk
     else:
         mengd, sikker = vare.pakning_milli * antal, False
     mengd = min(mengd, MAKS_MENGD_MILLI)
