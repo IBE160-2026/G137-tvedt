@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block tittel %}{{ epost.emne }}{% endblock %}
+{% block innhald %}
+<p><a href="/innboks">← Innboks</a></p>
+<article class="kort epost">
+  <h1>{{ epost.emne }}</h1>
+  <p class="meta">Til {{ epost.til }} · {{ epost.tidspunkt|oslotid }}</p>
+  <pre class="epost__tekst">{{ epost.tekst }}</pre>
+</article>
+{% endblock %}
