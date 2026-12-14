@@ -18,6 +18,7 @@ Du er sikkerheitsingeniør og går gjennom MinMat (repo: `C:\Users\magnu\G137-tv
   - sesjonsfiksering
   - opne redirect
 - Passordlagring.
+- **Passordpolitikk** (teke opp av Magnus 2026-12-15): Chrome åtvara om at demopassordet `demo1234` står på lister over lekte passord, og om at data blei sende ukryptert då appen blei opna via `http://<lokal IP>:8000` på mobil. Vurder minstekrav til passord (lengd, lekte eller vanlege passord), demopassordet og risikoen ved HTTP på lokalnett. Tilrå kva som bør rettast no, og kva som høyrer til publisering (HTTPS).
 - Prompt-injeksjon som kunne lekke personopplysningar (P1). Les `minmat/adapterar/ki_gemini.py`: kva blir sendt til modellen?
 - Hemmelegheiter i repoet. Søk i git-historikken òg (`git log -p`) etter nøklar og `.env`.
 - Personopplysningar i `testdata/`. Sjå på nokre av bileta.

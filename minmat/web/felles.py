@@ -1,6 +1,7 @@
 """Felles hjelparar for ruter: malar, flash-meldingar og redirect (POST-redirect-GET)."""
 from __future__ import annotations
 
+from datetime import timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,7 +17,12 @@ OSLO = ZoneInfo("Europe/Oslo")
 
 
 def _oslo_tid(tid) -> str:
-    return tid.astimezone(OSLO).strftime("%d.%m. kl. %H.%M") if tid else ""
+    """Vis UTC-tid som Oslo-tid. SQLite gir tid utan tidssone tilbake, og ho er lagra som UTC (C1)."""
+    if not tid:
+        return ""
+    if tid.tzinfo is None:
+        tid = tid.replace(tzinfo=timezone.utc)
+    return tid.astimezone(OSLO).strftime("%d.%m. kl. %H.%M")
 
 
 malar.env.filters["mengd"] = lambda vare: formater_mengd(vare.beholdning_milli, vare.eining)

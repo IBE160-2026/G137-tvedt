@@ -33,6 +33,9 @@ def lag_app(settings: Settings | None = None) -> FastAPI:
     settings.uploads_dir.mkdir(parents=True, exist_ok=True)  # M7
     with app.state.oktfabrikk() as okt:
         antal = last_katalog(okt, settings.katalog_fil)
+        from minmat.tenester.kvittering import rydd_gamle_bilete
+
+        rydd_gamle_bilete(okt, settings.uploads_dir)  # M8 / C2
     logger.info("MinMat startar: AI_MODE=%s, EMAIL_MODE=%s, %d katalogvarer.", settings.ai_mode, settings.email_mode, antal)
 
     app.add_middleware(
