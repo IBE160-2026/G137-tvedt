@@ -102,6 +102,20 @@ Målingsskriptet for 85 %-målet kallar **same funksjon** som appen. Talet vi ra
 
 Alle fargar og storleikar ligg som CSS-variablar i `tokens.css`. Vil brukaren ha mørkt tema eller ein annan grønfarge etter å ha sett sida, er det ei endring i éi fil.
 
+## Forhold til faglæraren si teknologioversikt
+
+Faglæraren la ut [technology.md](../../../../.docs/planning-artifacts/architecture/technology.md) som referanse. Ho beskriv ei stor produksjonsløysing (FastAPI og Next.js, Postgres, Redis, Docker og Railway). Det vi tek med derifrå:
+
+| Prinsipp i technology.md | I MinMat |
+| --- | --- |
+| *Zero-config / mock-fallback:* kvar ekstern integrasjon har deterministiske mock-svar, og appen køyrer utan hemmelegheiter lokalt | AD-6 og AD-11: KI og e-post bak portar, testmodus som standard |
+| E-post blir berre logga når nøkkelen manglar | `EMAIL_MODE=log` med testinnboks |
+| FastAPI, SQLAlchemy 2, Pydantic 2, bcrypt, Jinja2 og pytest med SQLite per test | Same bibliotek, men synkron SQLAlchemy og SQLite i staden for async og Postgres |
+| Demokontoar berre lokalt (`seed_if_empty`) | `scripts/seed.py` (FR-24) |
+| Appen nektar å starte med manglande hemmelegheit i produksjon | AD-11: `AI_MODE=live` utan nøkkel stoppar oppstarten |
+
+Det vi bevisst *ikkje* tek med: Next.js, Docker, Caddy, Redis, Postgres og Railway. MinMat har éin brukar per lager og skal køyrast lokalt av sensor. Kvar av desse ville gjort oppsettet tyngre utan at appen blir betre.
+
 ## Kva vi bevisst ikkje har gjort
 
 | Utsett | Kvifor det er greitt no |
