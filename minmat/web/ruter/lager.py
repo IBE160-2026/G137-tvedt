@@ -10,7 +10,7 @@ from minmat.data.modellar import Brukar
 from minmat.domene.mengd import formater_tal
 from minmat.domene.reglar import EININGAR, er_lita
 from minmat.porter import EpostSendar
-from minmat.tenester import lager
+from minmat.tenester import forbruk, lager
 from minmat.web.felles import flash, side, vidare
 
 ruter = APIRouter()
@@ -26,7 +26,10 @@ def lager_side(
     request: Request, q: str = "", brukar: Brukar = Depends(krev_brukar), okt: Session = Depends(hent_okt)
 ):
     data = lager.oversikt(okt, brukar.id, q)
-    return side(request, "lager.html", brukar=brukar, oversikt=data, aktiv="lager")
+    return side(
+        request, "lager.html", brukar=brukar, oversikt=data, aktiv="lager",
+        siste_forbruk=forbruk.siste(okt, brukar.id),  # UX-DR8
+    )
 
 
 def _ny_vare_side(request: Request, brukar: Brukar, okt: Session, *, skjema: dict, feil=None, status_code=200):

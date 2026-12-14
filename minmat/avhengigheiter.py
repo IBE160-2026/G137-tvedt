@@ -57,4 +57,6 @@ def hent_sendar(request: Request, okt: Session = Depends(hent_okt)) -> EpostSend
         return SmtpEpostSendar(settings)
     from minmat.adapterar.epost_log import LoggEpostSendar
 
-    return LoggEpostSendar(okt)
+    sendar = LoggEpostSendar(okt)
+    sendar.base_url = settings.base_url  # lenkja i varselet følgjer BASE_URL
+    return sendar

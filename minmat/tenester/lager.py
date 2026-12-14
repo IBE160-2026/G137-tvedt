@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from minmat import tekstar
@@ -61,7 +61,7 @@ def finn_eller_opprett(
         raise DomeneFeil("Vel ei eining: stk, l, kg eller pakke.")
     vare = okt.scalar(
         select(Vare).where(
-            Vare.brukar_id == brukar_id, Vare.katalogvare_id.is_(None), Vare.namn.ilike(namn)
+            Vare.brukar_id == brukar_id, Vare.katalogvare_id.is_(None), func.lower(Vare.namn) == namn.lower()
         )
     )
     if vare is None:
