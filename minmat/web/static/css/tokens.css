@@ -1,0 +1,40 @@
+/* MinMat – visuelle token (DESIGN.md). ALLE fargar og storleikar ligg her (AD-10).
+   Vil du endre temaet (t.d. mørkt), endrar du berre denne fila. */
+:root {
+  --lime: #A3E635;
+  --lime-strong: #84CC16;
+  --black: #111111;
+  --graphite: #1F2328;
+  --graphite-soft: #2D333B;
+  --white: #FFFFFF;
+  --surface: #F4F5F2;
+  --ink: #111111;
+  --ink-secondary: #5B616B;
+  --ink-on-dark: #FFFFFF;
+  --border: #D9DCD3;
+  --warn-bg: #FEF3C7;
+  --warn-ink: #78350F;
+  --error: #B91C1C;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-base: 16px;
+  --fs-title: 22px;
+  --fs-section: 18px;
+  --fs-meta: 14px;
+
+  --rounded-sm: 6px;
+  --rounded-md: 10px;
+  --rounded-full: 9999px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --gutter-mobile: 16px;
+  --gutter-desktop: 24px;
+  --touch-min: 44px;
+  --content-max: 1100px;
+  --bottom-nav-h: 64px;
+}

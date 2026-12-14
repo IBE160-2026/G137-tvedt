@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block tittel %}Lager{% endblock %}
+{% block innhald %}
+<h1>Lager</h1>
+{% if not varer %}
+<div class="kort tomt">
+  <p>Lageret er tomt. Skann ei kvittering eller legg til ei vare.</p>
+  <div class="rad" style="justify-content:center">
+    <a class="knapp knapp--primaer" href="/skann">Skann kvittering</a>
+    <a class="knapp knapp--sekundaer" href="/lager/ny">Legg til vare</a>
+  </div>
+</div>
+{% else %}
+<div class="kort">
+  {% for vare in varer %}
+  <div class="varelinje"><span>{{ vare.namn }}</span><span class="mengd">{{ vare|mengd }}</span></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

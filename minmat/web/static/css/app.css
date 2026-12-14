@@ -1,0 +1,57 @@
+/* Brukar berre var(--…) frå tokens.css (AD-10). */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: var(--fs-base); line-height: 1.5; color: var(--ink); background: var(--surface); }
+a { color: var(--ink); }
+.topplinje { background: var(--graphite); color: var(--ink-on-dark); }
+.topplinje__inni { max-width: var(--content-max); margin: 0 auto; padding: var(--s3) var(--gutter-mobile); display: flex; align-items: center; gap: var(--s4); }
+.topplinje__tittel { font-size: var(--fs-section); font-weight: 700; color: var(--ink-on-dark); text-decoration: none; margin-right: auto; }
+.toppmeny { display: none; gap: var(--s2); }
+.toppmeny a, .botnmeny a { color: var(--ink-on-dark); text-decoration: none; padding: var(--s2) var(--s3); border-radius: var(--rounded-sm); min-height: var(--touch-min); display: inline-flex; align-items: center; }
+.toppmeny a[aria-current="page"], .botnmeny a[aria-current="page"] { color: var(--lime); font-weight: 700; }
+.lenkjeknapp { background: none; border: 0; color: var(--ink-on-dark); font: inherit; text-decoration: underline; cursor: pointer; min-height: var(--touch-min); }
+main { max-width: var(--content-max); margin: 0 auto; padding: var(--s4) var(--gutter-mobile) calc(var(--bottom-nav-h) + var(--s5)); }
+h1 { font-size: var(--fs-title); line-height: 1.25; margin: 0 0 var(--s4); }
+h2 { font-size: var(--fs-section); margin: 0; }
+.botnmeny { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bottom-nav-h); background: var(--black); display: flex; justify-content: space-around; align-items: center; z-index: 10; }
+.botnmeny a { flex-direction: column; font-size: var(--fs-meta); gap: 2px; }
+.statuslinje { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--lime-strong); border-radius: var(--rounded-md); padding: var(--s3) var(--s4); margin-bottom: var(--s4); }
+.kort { background: var(--white); border: 1px solid var(--border); border-radius: var(--rounded-md); padding: var(--s4); margin-bottom: var(--s4); }
+.skjema { max-width: 560px; }
+.felt { margin-bottom: var(--s4); }
+.felt label { display: block; font-weight: 600; margin-bottom: var(--s1); }
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=number], select, textarea {
+  width: 100%; min-height: var(--touch-min); font: inherit; font-size: var(--fs-base); padding: var(--s2) var(--s3);
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--rounded-sm); color: var(--ink);
+}
+:focus-visible { outline: 3px solid var(--lime-strong); outline-offset: 2px; }
+.feltfeil { color: var(--error); font-size: var(--fs-meta); margin-top: var(--s1); }
+.knapp { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch-min); padding: var(--s2) var(--s4); font: inherit; font-weight: 600; border-radius: var(--rounded-md); cursor: pointer; text-decoration: none; }
+.knapp--primaer { background: var(--lime); color: var(--black); border: 1px solid var(--lime-strong); }
+.knapp--sekundaer { background: var(--white); color: var(--ink); border: 1px solid var(--graphite); }
+.knapp[disabled], .knapp[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.knapp--full { width: 100%; }
+.meta { color: var(--ink-secondary); font-size: var(--fs-meta); }
+.merke { display: inline-block; padding: 0 var(--s2); border-radius: var(--rounded-full); font-size: var(--fs-meta); font-weight: 600; }
+.merke--lita, .merke--usikker { background: var(--warn-bg); color: var(--warn-ink); }
+.merke--ok { background: var(--lime); color: var(--black); }
+.seksjon { background: var(--white); border: 1px solid var(--border); border-radius: var(--rounded-md); margin-bottom: var(--s3); }
+.seksjon > summary { padding: var(--s3) var(--s4); font-weight: 600; cursor: pointer; min-height: var(--touch-min); display: flex; align-items: center; justify-content: space-between; }
+.seksjon__inni { padding: 0 var(--s4) var(--s3); }
+.varelinje { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--ink); min-height: var(--touch-min); align-items: center; }
+.mengd { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.tomt { padding: var(--s5); text-align: center; }
+.rad { display: flex; gap: var(--s2); flex-wrap: wrap; }
+@media (min-width: 900px) {
+  .toppmeny { display: flex; }
+  .botnmeny { display: none; }
+  .topplinje__inni, main { padding-left: var(--gutter-desktop); padding-right: var(--gutter-desktop); }
+  main { padding-bottom: var(--s6); }
+  .to-kolonner { display: grid; grid-template-columns: 1fr 320px; gap: var(--s5); align-items: start; }
+}
+
+/* --- Epic 2: lager (agent A) --- */
+
+/* --- Epic 3 og 4: forbruk og innboks (agent B) --- */
+
+/* --- Epic 5: skann og godkjenning (agent C) --- */

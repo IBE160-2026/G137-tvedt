@@ -146,6 +146,7 @@ Avgjerdene kjem frå ein gjennomgang i party mode og er godkjende av Magnus:
 8. **Funn-ID i testnamn:** Testar nemner ID-en til funnet eller kravet, slik at sensor kan følgje sporet funn → krav → test.
 9. **Agentane startar samtidig med story 1.1:** Katalog-agenten og testdata-agenten køyrer parallelt med Epic 1. Katalogen må vere ferdig før Epic 5.
 10. **Forsyningskjeda:** `pip-audit` på avhengigheitene i story 6.2. **Opplastingsknappen:** blir inaktiv med «Les kvitteringa …» når skjemaet blir sendt (story 5.3).
+11. **Frist kl. 04:00 (avgjerd 2026-12-14 kl. 23:40):** Kvalitetsportane 2.6 og 5.7 blir slått saman til éin kodegjennomgang ca. kl. 02:15. Epic 2–5 blir bygde av parallelle programmeringsagentar i eigne git-worktrees etter at grunnmuren er laga. Magnus godkjenner kvar samanslåing.
 
 ## Epicliste
 

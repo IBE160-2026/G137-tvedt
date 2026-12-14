@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block tittel %}Lag konto{% endblock %}
+{% block innhald %}
+<h1>Lag konto</h1>
+<form class="kort skjema" method="post" action="/registrer" novalidate>
+  <div class="felt">
+    <label for="epost">E-post</label>
+    <input id="epost" name="epost" type="email" autocomplete="username" value="{{ epost }}" required>
+  </div>
+  <div class="felt">
+    <label for="passord">Passord (minst 8 teikn)</label>
+    <input id="passord" name="passord" type="password" autocomplete="new-password" minlength="8" required>
+    {% if feil %}<p class="feltfeil">{{ feil }}</p>{% endif %}
+  </div>
+  <button class="knapp knapp--primaer knapp--full" type="submit">Lag konto</button>
+</form>
+<p>Har du konto? <a href="/logg-inn">Logg inn</a></p>
+{% endblock %}

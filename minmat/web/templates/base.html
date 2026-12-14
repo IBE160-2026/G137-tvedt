@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block tittel %}MinMat{% endblock %} – MinMat</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topplinje">
+    <div class="topplinje__inni">
+      <a class="topplinje__tittel" href="/lager">MinMat</a>
+      {% if brukar %}
+      <nav class="toppmeny" aria-label="Hovudmeny">
+        {% for sti, namn in [("/lager","Lager"),("/skann","Skann"),("/forbruk","Forbruk"),("/innboks","Innboks")] %}
+        <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}>{{ namn }}</a>
+        {% endfor %}
+      </nav>
+      <form method="post" action="/logg-ut"><button class="lenkjeknapp" type="submit">Logg ut</button></form>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {% for melding in hent_flash(request) %}
+    <p class="statuslinje" role="status">{{ melding }}</p>
+    {% endfor %}
+    {% block innhald %}{% endblock %}
+  </main>
+  {% if brukar %}
+  <nav class="botnmeny" aria-label="Hovudmeny">
+    {% for sti, namn, ikon in [("/lager","Lager","▣"),("/skann","Skann","◎"),("/forbruk","Forbruk","✎"),("/innboks","Innboks","✉")] %}
+    <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}><span aria-hidden="true">{{ ikon }}</span>{{ namn }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% block skript %}{% endblock %}
+</body>
+</html>
