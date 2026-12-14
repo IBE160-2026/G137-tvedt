@@ -1,0 +1,49 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "BAKEHUSET HJEMMEBAKST 750G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "TINE NORVEGIA 500G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "BANANER 0,944 KG",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "PRIOR EGG 6STK",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "COCA-COLA ZERO 1,5L",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "PANT",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.98
+    }
+  ]
+}

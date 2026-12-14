@@ -1,0 +1,89 @@
+{
+  "linjer": [
+    {
+      "tekst": "COOP LETTMELK 1L",
+      "antal": 3,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "X-TRA KJØTTDEIG 400G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "X-TRA SPAGHETTI 1KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "MUTTI TOMATER HAKKET 400G",
+      "antal": 2,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "GALBANI MOZZARELLA 125G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "BASILIKUM POTTE",
+      "antal": 1,
+      "sikkerheit": 0.6
+    },
+    {
+      "tekst": "SITRON",
+      "antal": 2,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "ISBERGSALAT",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "Q MATFLØTE 3DL",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "HVITLØK 3PK",
+      "antal": 1,
+      "sikkerheit": 0.61
+    },
+    {
+      "tekst": "PEPSI MAX 0,5L",
+      "antal": 4,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "PANT",
+      "antal": 4,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "COOP LETTMELK 1L",
+      "antal": -1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "KAMPANJE 4 FOR 2",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.92
+    }
+  ]
+}

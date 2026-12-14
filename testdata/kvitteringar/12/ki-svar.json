@@ -1,0 +1,69 @@
+{
+  "linjer": [
+    {
+      "tekst": "ELDORADO SPAGHETTI 1KG",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "ELDORADO HAKKEDE TOMATER 400G",
+      "antal": 3,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "GILDE KJØTTDEIG 14% 400G",
+      "antal": 2,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "GUL LØK 1KG",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "HVITLØK",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "SYNNØVE REVET PIZZA 300G",
+      "antal": 1,
+      "sikkerheit": 0.73
+    },
+    {
+      "tekst": "STABBURET MAKRELL I TOMAT 170G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BAKEHUSET KNEIPP 750G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "Q LETTMELK 1,75L",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "EPLER GRØNNE 0,758 KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SPAR BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.94
+    }
+  ]
+}

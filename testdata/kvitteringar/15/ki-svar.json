@@ -1,0 +1,99 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1,75L",
+      "antal": 2,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "X-TRA LOFF 750G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "PRIOR KYLLINGFILET 1KG",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "GILDE BACON SKIVET 140G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "X-TRA EGG 12STK",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE YOGHURT NAT. 1KG",
+      "antal": 1,
+      "sikkerheit": 0.71
+    },
+    {
+      "tekst": "COOP HAVREGRYN 1KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "BAMA BLÅBÆR 125G",
+      "antal": 2,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "BANANER 0,672 KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "PAPRIKA MIX 3STK",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SØRLANDSCHIPS SALT 300G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "DR.OETKER RISTORANTE 330G",
+      "antal": 2,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "LAMBI DORULL 8 RULL",
+      "antal": 1,
+      "sikkerheit": 0.6
+    },
+    {
+      "tekst": "PEPSI MAX 1,5L",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "PANT",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "COOP BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "KAMPANJE 2 FOR 70",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.93
+    }
+  ]
+}

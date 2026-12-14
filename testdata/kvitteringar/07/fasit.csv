@@ -1,0 +1,15 @@
+linje,tekst,vare,id,mengd,eining
+1,TINE SKUMMET MELK 1L,Skummamjølk,skummamjolk,1,l
+2,FISKEMANNEN FISKEKAKER 600G,Fiskekaker,fiskekaker,0.6,kg
+3,"POTETER 1,5KG",Potet,potet,1.5,kg
+4,GULROT POSE 750G,Gulrot,gulrot,0.75,kg
+5,MØLLERENS HAVREGRYN 1KG,Havregryn,havregryn,1,kg
+6,NORA SYLTETØY BRINGEB 400G,Syltetøy,syltetoy,0.4,kg
+7,MILLS KAVIAR 185G,Kaviar,kaviar,0.185,kg
+8,"3 x COCA-COLA 0,5L",Brus,brus,1.5,l
+9,3 x PANT,forkast,forkast,,
+10,PANTEBONG,forkast,forkast,,
+11,BÆREPOSE,forkast,forkast,,
+12,SUM,forkast,forkast,,
+13,KONTANT,forkast,forkast,,
+14,TILBAKE,forkast,forkast,,

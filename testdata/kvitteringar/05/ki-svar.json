@@ -1,0 +1,84 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1,75L",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "PRIOR KYLLINGFILET 400G",
+      "antal": 2,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "UNCLE BEN'S RIS 1KG",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "KIKKOMAN SOYA 150ML",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "PAPRIKA RØD",
+      "antal": 2,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "SUKKERERTER 150G",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "FINDUS WOKGRØNNS 600G",
+      "antal": 1,
+      "sikkerheit": 0.65
+    },
+    {
+      "tekst": "EPLER RØDE 1KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "FREIA MELKESJOKOLADE 200G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "MAARUD POTETGULL 250G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "FARRIS 1,5L",
+      "antal": 2,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "PANT",
+      "antal": 2,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "SPAR BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "RABATT FARRIS",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.9
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Kvittering 10
+Butikkkjede: Coop Prix (Coop Prix Rønvik, Rønvikleira 2, 8012 Bodø)
+Type: SYNTETISK
+URL til kjelde: ingen (syntetisk kvittering, ikkje henta frå nokon nettstad)
+Lisens/grunnlag for bruk: Laga for MinMat-testsettet; ingen tredjepartsrettar. Fri bruk i prosjektet.
+Grunnlag: Wikimedia Commons vart søkt (Category:Receipts by country, Category:Shop receipts,
+  søk på «kvittering») 14.12.2026 utan treff på norske daglegvarekvitteringar med open lisens.
+  Sidan ingen verifiserbare avskrifter med lenkje vart funne innanfor tidsramma, er kvitteringa
+  laga ut frå kunnskap om korleis norske daglegvarekvitteringar ser ut (forkortingar, merkenamn,
+  vekter, pant, posar, rabattar). Butikknamn og adresse er realistiske men ikkje verifiserte.
+  Varer og prisar er fiktive.
+Bilde: generert med Pillow frå linjene (kvit bakgrunn, svart monospace-tekst, 600 px brei).
+Varelinjer: 9 (totalt 13 linjer inkl. pant/pose/rabatt/sum/betaling)
+Personvern: Ingen personopplysningar finst i datagrunnlaget. Felta for kvitteringsnummer,
+  kasse/kasserar, kort, referanse/autorisasjonskode og medlemsnummer er sladda med svarte
+  boksar (det finst ingen underliggjande tekst). Ingen strekkodar.
+Kontroll: bilde.jpg er kontrollert visuelt (opna og sett på) 14.12.2026.

@@ -1,0 +1,79 @@
+{
+  "linjer": [
+    {
+      "tekst": "REMA TOALETTPAPIR 12RL",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "REMA TØRKERULL 4PK",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "ZALO OPPVASK 500ML",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "REMA KNEKKEBRØD GROVT 520G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "MILLS PEANØTTSMØR 350G",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "REMA LAKS 2X125G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "REMA FISKEBOLLER I BULJ 400G",
+      "antal": 1,
+      "sikkerheit": 0.67
+    },
+    {
+      "tekst": "REMA ERTER 450G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "POTETER 2,5KG",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "REMA KYLLINGLÅR 1,2KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 2,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "REMA BÆREPOSE",
+      "antal": 2,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "ÆPP RABATT",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    }
+  ]
+}

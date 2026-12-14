@@ -1,0 +1,79 @@
+{
+  "linjer": [
+    {
+      "tekst": "COOP TORSK FILET 400G",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "POTETER 1,5KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "BROKKOLI",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE SMØR 250G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 2,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "TINE KULTURMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "COOP MÜSLI 750G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "APPELSINER 1,236 KG",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "KIWI 4STK",
+      "antal": 1,
+      "sikkerheit": 0.64
+    },
+    {
+      "tekst": "JORDBÆR 400G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "OMO FLYTENDE 1,5L",
+      "antal": 1,
+      "sikkerheit": 0.66
+    },
+    {
+      "tekst": "COOP BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "MEDLEMSRABATT",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "VIPPS",
+      "antal": 1,
+      "sikkerheit": 0.92
+    }
+  ]
+}

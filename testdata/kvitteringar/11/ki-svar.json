@@ -1,0 +1,104 @@
+{
+  "linjer": [
+    {
+      "tekst": "ENTRECOTE 0,412 KG",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "BAKEPOTETER 1KG",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "ASPARGES GRØNN 250G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "SJAMPINJONG 250G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TORO BEARNAISE 1PK",
+      "antal": 1,
+      "sikkerheit": 0.72
+    },
+    {
+      "tekst": "TINE SMØR 250G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE KREMFLØTE 5DL",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "PRESIDENT BRIE 200G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "ISBERGSALAT",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "CHERRYTOMATER 250G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SITRON",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "BAGUETTE STEINOVN",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "FARRIS SITRON 1,5L",
+      "antal": 2,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "PANT",
+      "antal": 2,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "OLW SOUR CREAM 275G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "FREIA MELKESJ. 200G",
+      "antal": 1,
+      "sikkerheit": 0.66
+    },
+    {
+      "tekst": "PAPIRPOSE MENY",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "KAMPANJE 2 FOR 50",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.98
+    }
+  ]
+}

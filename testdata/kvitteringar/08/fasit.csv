@@ -1,0 +1,18 @@
+linje,tekst,vare,id,mengd,eining
+1,"TINE LETTMELK 1,75L",Lettmjølk,lettmjolk,1.75,l
+2,FIRST PRICE PASTA 1KG,Pasta,pasta,1,kg
+3,2 x BIG ONE PEPPERONI 565G,Pizza,frossenpizza,2,pakke
+4,GILDE GRILLPØLSER 600G,Pølser,grillpolser,0.6,kg
+5,HUSMOR LOMPER 10STK,Lompe,lomper,10,stk
+6,IDUN TOMATKETCHUP 490G,Ketchup,ketchup,0.49,kg
+7,IDUN SENNEP 490G,Sennep,sennep,0.49,kg
+8,KLEMENTINER 1KG,Klementin,klementin,1,kg
+9,"2 x PEPSI MAX 1,5L",Brus,brus,3,l
+10,2 x PANT,forkast,forkast,,
+11,"-1 x PEPSI MAX 1,5L",Brus,brus,-1.5,l
+12,-1 x PANT,forkast,forkast,,
+13,SERI TØRKERULL 4RL,Tørkepapir,torkerull,1,pakke
+14,KIWI PLUSS RABATT,forkast,forkast,,
+15,BÆREPOSE,forkast,forkast,,
+16,SUM,forkast,forkast,,
+17,BANKAXEPT,forkast,forkast,,

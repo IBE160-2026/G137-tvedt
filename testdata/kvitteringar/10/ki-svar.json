@@ -1,0 +1,69 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "COOP GROVT BRØD 750G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "GILDE SKINKE KOKT 100G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "NORVEGIA SKIVER 150G",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "COCKTAILTOMAT 250G",
+      "antal": 1,
+      "sikkerheit": 0.67
+    },
+    {
+      "tekst": "AGURK",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "WASA SPORT KNEKKEBRØD 550G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SÆTRE GOD MORGEN 210G",
+      "antal": 1,
+      "sikkerheit": 0.71
+    },
+    {
+      "tekst": "SOLO SUPERLETT 0,5L",
+      "antal": 2,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "PANT",
+      "antal": 2,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "MEDLEMSPRIS RABATT",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.99
+    }
+  ]
+}

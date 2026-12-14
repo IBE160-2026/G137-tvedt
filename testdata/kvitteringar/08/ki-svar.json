@@ -1,0 +1,89 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1,75L",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "FIRST PRICE PASTA 1KG",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "BIG ONE PEPPERONI 565G",
+      "antal": 2,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "GILDE GRILLPØLSER 600G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "HUSMOR LOMPER 10STK",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "IDUN TOMATKETCHUP 490G",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "IDUN SENNEP 490G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "KLEMENTINER 1KG",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "PEPSI MAX 1,5L",
+      "antal": 2,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "PANT",
+      "antal": 2,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "PEPSI MAX 1,5L",
+      "antal": -1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "PANT",
+      "antal": -1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SERI TØRKERULL 4RL",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "KIWI PLUSS RABATT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.91
+    }
+  ]
+}

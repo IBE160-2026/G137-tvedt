@@ -1,0 +1,54 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 0,5L",
+      "antal": 2,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SKOLEBOLLE",
+      "antal": 2,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE SJOKOLADEMELK 0,5L",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "BANANER 0,488 KG",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "FREIA KVIKK LUNSJ 47G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SMÅGODT 0,312 KG",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "FARRIS 0,5L",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "PANT",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "VIPPS",
+      "antal": 1,
+      "sikkerheit": 0.93
+    }
+  ]
+}

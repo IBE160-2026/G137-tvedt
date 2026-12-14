@@ -1,0 +1,64 @@
+{
+  "linjer": [
+    {
+      "tekst": "PIZZA GRANDIOSA PEPPERONI",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "BAKEHUSET MÅLTIDSBRØD 750G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "EVERGOOD FILTERMALT 250G",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE PRIM 500G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "RED BULL 0,25L",
+      "antal": 4,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "PANT",
+      "antal": 4,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "EPLER 4PK",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "TILBUD 4 FOR 70",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    }
+  ]
+}

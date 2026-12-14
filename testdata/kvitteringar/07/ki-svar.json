@@ -1,0 +1,74 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE SKUMMET MELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "FISKEMANNEN FISKEKAKER 600G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "POTETER 1,5KG",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "GULROT POSE 750G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "MØLLERENS HAVREGRYN 1KG",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "NORA SYLTETØY BRINGEB 400G",
+      "antal": 1,
+      "sikkerheit": 0.72
+    },
+    {
+      "tekst": "MILLS KAVIAR 185G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "COCA-COLA 0,5L",
+      "antal": 3,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "PANT",
+      "antal": 3,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "PANTEBONG",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "KONTANT",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TILBAKE",
+      "antal": 1,
+      "sikkerheit": 0.9
+    }
+  ]
+}

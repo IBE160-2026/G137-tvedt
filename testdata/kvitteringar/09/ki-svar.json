@@ -1,0 +1,69 @@
+{
+  "linjer": [
+    {
+      "tekst": "REMA KYLLINGKJØTTDEIG 400G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "REGAL HVETEMEL 2KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "REMA SUKKER 1KG",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "REMA EGG 18STK",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "TINE HELMELK 1L",
+      "antal": 2,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TINE SMØR 500G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "REMA BLÅBÆR FRYST 400G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BANANER 1,104 KG",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "REMA APPELSINJUICE 1L",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "REMA BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "ÆPP RABATT FRUKT OG GRØNT",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.95
+    }
+  ]
+}

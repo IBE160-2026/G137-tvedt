@@ -1,0 +1,54 @@
+{
+  "linjer": [
+    {
+      "tekst": "Q LETTMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "KNEIPPBRØD 750G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "GILDE SERVELAT 300G",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "STABBURET LEVERPOSTEI 100G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TINE GUDBR.DALSOST 500G",
+      "antal": 1,
+      "sikkerheit": 0.65
+    },
+    {
+      "tekst": "EGG 10STK",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "FRIELE KAFFE 500G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "BÆREPOSE PAPIR",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "VIPPS",
+      "antal": 1,
+      "sikkerheit": 0.93
+    }
+  ]
+}

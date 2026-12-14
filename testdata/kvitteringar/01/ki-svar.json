@@ -1,0 +1,79 @@
+{
+  "linjer": [
+    {
+      "tekst": "TINE LETTMELK 1L",
+      "antal": 2,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "GILDE KJØTTDEIG 400G",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "PRIOR EGG 12STK",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "BANANER 0,812 KG",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "AGURK",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "GRANDIOSA ORIGINAL 575G",
+      "antal": 2,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "TORO TACOKRYDDER 40G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "OLD EL PASO TORTILLA 8STK",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE RØMME LETT 300G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "FP MAIS 340G",
+      "antal": 1,
+      "sikkerheit": 0.7
+    },
+    {
+      "tekst": "COCA-COLA 1,5L",
+      "antal": 2,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "PANT",
+      "antal": 2,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    }
+  ]
+}

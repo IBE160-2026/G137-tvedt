@@ -1,0 +1,84 @@
+{
+  "linjer": [
+    {
+      "tekst": "LAKSEFILET 0,486 KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "MENY POTETER MANDELP. 1KG",
+      "antal": 1,
+      "sikkerheit": 0.75
+    },
+    {
+      "tekst": "BROKKOLI",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE KREMFLØTE 3DL",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TINE SMØR USALTET 250G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "JARLSBERG SKIVET 150G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "STEINOVNSBAKT GROVT 750G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "MENY GRESK YOGHURT 500G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "BRINGEBÆR 125G",
+      "antal": 2,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "AVOKADO 2PK",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "SOLO 1,5L",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "PANT",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "KVIKK LUNSJ 3-PK",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "RABATT BRINGEBÆR 2 FOR 50",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.95
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "linjer": [
+    {
+      "tekst": "MØLLERENS HVETEMEL 2KG",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "DANSUKKER STRØSUKKER 1KG",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "IDUN TØRRGJÆR 12G",
+      "antal": 3,
+      "sikkerheit": 0.72
+    },
+    {
+      "tekst": "TINE SMØR 500G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE HELMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "PRIOR EGG 12STK",
+      "antal": 1,
+      "sikkerheit": 0.99
+    },
+    {
+      "tekst": "HINDU KARDEMOMME MALT 50G",
+      "antal": 1,
+      "sikkerheit": 0.63
+    },
+    {
+      "tekst": "TINE VANILJESAUS 1L",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "NIDAR MARSIPAN 200G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SPAR POSE",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SMØR KAMPANJE",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.91
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "linjer": [
+    {
+      "tekst": "REMA LETTMELK 1L",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "REMA HELMELK 1,75L",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "BAKERS GROVT BRØD 750G",
+      "antal": 1,
+      "sikkerheit": 0.92
+    },
+    {
+      "tekst": "NORVEGIA 1KG",
+      "antal": 1,
+      "sikkerheit": 0.91
+    },
+    {
+      "tekst": "TINE MEIERISMØR 250G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "KYLLINGFILET 0,632 KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "REMA BACON SKIVET 2X150G",
+      "antal": 1,
+      "sikkerheit": 0.69
+    },
+    {
+      "tekst": "POTETER 2KG",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "GULRØTTER 1KG",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "LØK 1KG",
+      "antal": 1,
+      "sikkerheit": 0.9
+    },
+    {
+      "tekst": "TINE YOGH JORDB 125G",
+      "antal": 3,
+      "sikkerheit": 0.63
+    },
+    {
+      "tekst": "FRIELE FROKOST KAFFE 250G",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "LAMBI TOALETTPAPIR 8RL",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "REMA BÆREPOSE",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "ÆPP RABATT",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TOTALT",
+      "antal": 1,
+      "sikkerheit": 0.97
+    },
+    {
+      "tekst": "VISA",
+      "antal": 1,
+      "sikkerheit": 0.91
+    }
+  ]
+}

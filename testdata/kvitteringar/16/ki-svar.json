@@ -1,0 +1,79 @@
+{
+  "linjer": [
+    {
+      "tekst": "TORO TACOSAUS MILD 230G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "OLD EL PASO TORTILLA 8PK",
+      "antal": 1,
+      "sikkerheit": 0.66
+    },
+    {
+      "tekst": "NORTURA KJØTTDEIG 600G",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "BONDUELLE MAIS 3X150G",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "ISBERGSALAT",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "AGURK",
+      "antal": 1,
+      "sikkerheit": 0.96
+    },
+    {
+      "tekst": "TOMATER 0,534 KG",
+      "antal": 1,
+      "sikkerheit": 0.93
+    },
+    {
+      "tekst": "TINE RØMME 18% 3DL",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "TINE REVET NORVEGIA 400G",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "DORITOS NACHO 185G",
+      "antal": 1,
+      "sikkerheit": 0.98
+    },
+    {
+      "tekst": "SOLO 1,5L",
+      "antal": 1,
+      "sikkerheit": 0.94
+    },
+    {
+      "tekst": "PANT",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "MENY PLASTPOSE",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "SUM",
+      "antal": 1,
+      "sikkerheit": 0.95
+    },
+    {
+      "tekst": "BANKAXEPT",
+      "antal": 1,
+      "sikkerheit": 0.92
+    }
+  ]
+}
