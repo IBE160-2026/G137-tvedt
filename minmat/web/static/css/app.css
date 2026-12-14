@@ -73,5 +73,18 @@ input[type=text], input[type=email], input[type=password], input[type=search], i
 }
 
 /* --- Epic 3 og 4: forbruk og innboks (agent B) --- */
+.stadfesting { border-left: 4px solid var(--warn-ink); }
+.stadfesting__melding { font-weight: 600; margin: 0 0 var(--s1); overflow-wrap: anywhere; }
+.stadfesting__grunn { background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--rounded-sm); padding: var(--s2) var(--s3); margin: 0 0 var(--s4); }
+.siste-hending { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; overflow-wrap: anywhere; }
+.siste-hending form { margin: 0; }
+.siste-forbruk { list-style: none; margin: 0; padding: 0; }
+.siste-forbruk__linje { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--s3); padding: var(--s2) 0; border-top: 1px solid var(--border); }
+.siste-forbruk__linje:first-child { border-top: 0; }
+.siste-forbruk__tekst { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.doeme { margin: 0; padding-left: var(--s4); }
+.epost h2 { font-size: var(--fs-base); }
+.epost h2 a, .epost h1 { overflow-wrap: anywhere; }
+.epost__tekst { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font); margin: var(--s2) 0 0; }
 
 /* --- Epic 5: skann og godkjenning (agent C) --- */

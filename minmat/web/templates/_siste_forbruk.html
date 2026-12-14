@@ -1,0 +1,15 @@
+{# Delmal: dei siste forbrukshendingane (story 3.4). Krev `siste_forbruk` i konteksten.
+   Agent A kan inkludere han i sidekolonna på Lager med include av "_siste_forbruk.html". #}
+{% if siste_forbruk %}
+<ul class="siste-forbruk">
+  {% for h in siste_forbruk %}
+  <li class="siste-forbruk__linje">
+    <span class="siste-forbruk__vare">{{ h.vare.namn }}</span>
+    <span class="mengd">−{{ h.trekt_milli|tal }} {{ h.vare.eining }}</span>
+    <span class="meta siste-forbruk__tekst">«{{ h.tekst }}» · {{ h.tidspunkt|oslotid }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="meta">Ingen forbruk enno.</p>
+{% endif %}

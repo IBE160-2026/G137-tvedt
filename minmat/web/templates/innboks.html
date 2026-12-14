@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block tittel %}Innboks{% endblock %}
+{% block innhald %}
+<h1>Innboks</h1>
+<p class="meta">E-postar som MinMat har sendt deg. I testmodus blir dei viste her i staden for å bli sende.</p>
+{% if not epostar %}
+<div class="kort tomt"><p>{{ tom_tekst }}</p></div>
+{% else %}
+{% for e in epostar %}
+<article class="kort epost">
+  <h2><a href="/innboks/{{ e.id }}">{{ e.emne }}</a></h2>
+  <p class="meta">Til {{ e.til }} · {{ e.tidspunkt|oslotid }}</p>
+  <pre class="epost__tekst">{{ e.tekst }}</pre>
+</article>
+{% endfor %}
+{% endif %}
+{% endblock %}
