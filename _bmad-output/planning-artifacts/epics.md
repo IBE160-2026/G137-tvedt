@@ -803,7 +803,7 @@ slik at skanning fungerer på alle kvitteringane mine.
 **Og** råsvaret frå modellen blir aldri lagra eller logga, berre dei validerte linjene.
 
 **Gitt** eit svar som er for stort, eller ein modell som ikkje svarar
-**Så** blir det avvist ved meir enn 100 linjer, tekst over 200 teikn eller antal utanfor 1–99, og kallet har tidsgrense på 30 sekund
+**Så** blir det avvist ved meir enn 100 linjer, tekst over 200 teikn eller antal utanfor −99..99 eller lik 0 (returar har negativt antal, godkjent avvik), og kallet har tidsgrense på 30 sekund
 **Og** brukaren får ei feilmelding, og resten av appen fungerer som før (S6, tilgjengelegheit).
 
 **Gitt** testane

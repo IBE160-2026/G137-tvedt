@@ -1,9 +1,101 @@
-# Gruppe G137
+# MinMat (gruppe G137)
 
-Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
+Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, hausten 2026 (15 studiepoeng).
 
-Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
+MinMat er ei nettside for kjøkkenlageret ditt, laga for både mobil og PC. Du skannar kvitteringa, godkjenner varene, skriv det du brukar med vanlege ord («brukte 2 egg») og får éin e-post når ei vare blir lita.
 
 ## Medlemmer
 
 - Magnus Eldal Tvedt
+
+## Kom i gang (testmodus, ingen nøklar)
+
+Du treng **Python 3.12 eller nyare**. Testane er køyrde på Python 3.15.2 (Windows 11).
+
+```bash
+git clone https://github.com/IBE160-2026/G137-tvedt.git
+cd G137-tvedt
+python -m venv .venv
+# Windows:    .venv\Scripts\activate
+# Mac/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+python -m scripts.seed              # lagar demobrukaren
+uvicorn minmat.main:app             # startar appen
+```
+
+Opne <http://127.0.0.1:8000> og logg inn som demobrukaren:
+
+| E-post | Passord |
+| --- | --- |
+| `demo@minmat.no` | `demo1234` |
+
+Demobrukaren finst berre i lokale demodata som seed-skriptet lagar. Passordet står her med vilje. Ei ny køyring av `python -m scripts.seed` set demolageret attende til starttilstanden.
+
+### Prøv heile flyten på fem minutt
+
+1. **Lager:** Sjå «Lite no» og kategoriane, og søk etter ei vare.
+2. **Skann:** Last opp ei av eksempelkvitteringane i `testdata/kvitteringar/NN/bilde.jpg`. I testmodus kan berre desse lesast.
+3. **Godkjenning:** Rett eller forkast linjene under «Treng svar», og godkjenn.
+4. **Forbruk:** Skriv t.d. «brukte 2 egg» eller «drakk opp mjølka». Trykk Angre for å angre.
+5. **Innboks:** Når ei vare blir lita, kjem det éin e-post her.
+
+Vil du teste at brukarane ikkje ser kvarandre sine data, kan du lage ein eigen konto under «Lag konto».
+
+## Testmodus og live-modus
+
+Utan `.env` køyrer appen i testmodus. Kopier `.env.example` til `.env` for å endre det.
+
+| Variabel | Standard | Forklaring |
+| --- | --- | --- |
+| `AI_MODE` | `mock` | `mock` gir lagra KI-svar for eksempelkvitteringane og regelbasert tolking av forbruk. `live` brukar Google Gemini og krev `GEMINI_API_KEY`. |
+| `GEMINI_API_KEY` | – | Gratis nøkkel frå Google AI Studio |
+| `GEMINI_MODEL` | `gemini-flash-latest` | Stadfest namnet i modellista til Google |
+| `EMAIL_MODE` | `log` | `log` viser e-post i Innboks i appen. `smtp` sender ekte e-post. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | – | Berre for `EMAIL_MODE=smtp` |
+| `DATABASE_URL` | `sqlite:///minmat.db` | SQLite-fil |
+| `SECRET_KEY` | tilfeldig ved oppstart | Signerer innloggingskapselen. Utan han blir alle logga ut ved omstart. |
+| `BASE_URL` | `http://127.0.0.1:8000` | Brukt i lenkjer i e-post |
+
+## Testar og målingar
+
+```bash
+pytest                                   # alle automatiske testar, utan nettverk
+python -m scripts.mal_kvitteringar       # 85 %-målinga av kvitteringstolkinga
+```
+
+Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_…` (PRD) og `test_s1_…` (sikkerheitsfunn). Sporet **krav → test** kan følgjast med `grep`. Sjå [tests/README.md](tests/README.md).
+
+### Bevis i `testresultat/`
+
+| Fil | Innhald |
+| --- | --- |
+| `maling-kvitteringar.md` | Resultatet av 85 %-målinga (story 6.1) |
+| `sikkerheit.md` | Rapporten frå sikkerheitsagenten, med stadfesta rettingar (story 6.2) |
+| `brukar-01.md` til `brukar-20.md`, `testbrukarar-samandrag.md` | 20 KI-testbrukarar som brukte appen samtidig (story 6.3) |
+| `kodegjennomgang.md` | Samla kodegjennomgang (story 2.6 og 5.7) |
+| `rein-klone.md` | Køyring frå rein klone etter denne README-en (story 6.4) |
+| `promptar/` | Promptane til alle KI-agentane som laga katalog, testdata og kode, og som testa appen |
+
+## Kjende avgrensingar
+
+- **Live-tolkinga av bilete er ikkje målt.** Prosjektet har ingen Gemini-nøkkel. Adapteren er testa med mocka svar.
+- **Testkvitteringane er syntetiske.** Det fanst ingen norske kvitteringsbilete med open lisens. Testdata-agenten laga 20 realistiske kvitteringar (sjå `kjelde.txt` i kvar mappe). Bileta er reine, så målinga gjeld tolkinga av linjene, ikkje lesing av bilete.
+- **Tre katalogvarer er lagde til etter innsyn i testsettet:** asparges, kardemomme og marsipan (commit `c8a790e`). Målinga blir derfor rapportert både med og utan tillegga.
+- **Forbruk i testmodus** forstår enkle mønster («brukte N vare», «drakk opp vare»). Alt anna blir merkt usikkert og må stadfestast.
+- **Registreringa seier ifrå når ei e-postadresse alt finst.** Det er eit kjent kompromiss for brukarvennlegheit. Innlogginga avslører ikkje om ein konto finst.
+- **I live-modus blir kvitteringsbilete sende til Google Gemini.** Unngå bilete med personopplysningar. Appen fjernar lange siffersekvensar (t.d. kortnummer) frå svaret.
+- CSRF-token er ikkje brukte. Sesjonskapselen har `SameSite=Lax`, og ingen GET-ruter endrar data. Det må på plass før appen blir publisert på nett.
+
+## Korleis prosjektet blei til
+
+Prosjektet er planlagt med BMAD og implementert med Claude Code. Alle planleggingsdokumenta ligg i `_bmad-output/planning-artifacts/`:
+
+| Steg | Dokument |
+| --- | --- |
+| Product brief v2 (etter tilbakemelding frå faglærar) | `briefs/brief-G137-tvedt-2026-12-14/brief.md` |
+| Prosjektplan | `prosjektplan-minmat.md` |
+| PRD med F1–F8 | `prds/prd-G137-tvedt-2026-12-14/prd.md` |
+| UX (design og oppleving) | `ux-designs/ux-G137-tvedt-2026-12-14/` |
+| Arkitektur (spine og forklaring) | `architecture/architecture-G137-tvedt-2026-12-14/` |
+| Epics og stories, med sikkerheits-, grense- og feilfunn | `epics.md` |
+| Sprintstatus | `../implementation-artifacts/sprint-status.yaml` |
