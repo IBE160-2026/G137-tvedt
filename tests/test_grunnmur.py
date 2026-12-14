@@ -66,8 +66,22 @@ def test_s9_sqlite_wal_og_busy_timeout(app):
         assert tilkopling.exec_driver_sql("PRAGMA busy_timeout").scalar() >= 5000
 
 
-def test_1_1_plasshaldar_for_sider_som_ikkje_finst(klient_a):
-    svar = klient_a.get("/skann")
+def test_1_1_plasshaldar_for_sider_som_ikkje_finst(app, klient_a):
+    # Epic 2–5 byter ut alle plasshaldarane, så testen lagar si eiga rute (endra av agent C).
+    from fastapi import Depends
+
+    from minmat.avhengigheiter import krev_brukar
+    from minmat.web.felles import plasshaldar
+
+    def _plass(request, brukar=Depends(krev_brukar)):
+        return plasshaldar(request, brukar, "lager")
+
+    from fastapi import Request
+
+    _plass.__annotations__ = {"request": Request}
+    app.get("/test-plasshaldar")(_plass)
+
+    svar = klient_a.get("/test-plasshaldar")
     assert svar.status_code == 200 and "Denne delen kjem snart." in svar.text
 
 

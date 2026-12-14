@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block tittel %}Skann{% endblock %}
+{% block innhald %}
+<h1>Skann kvittering</h1>
+
+{% if dobbel %}
+<div class="kort kv-atvaring" role="status">
+  <p>Denne kvitteringa er lasta opp før.</p>
+  <div class="rad">
+    <form method="post" action="/skann/hald-fram"><button class="knapp knapp--primaer" type="submit">Hald fram likevel</button></form>
+    <form method="post" action="/skann/avbryt"><button class="knapp knapp--sekundaer" type="submit">Avbryt</button></form>
+  </div>
+</div>
+{% endif %}
+
+{% if ingen_linjer %}
+<div class="kort tomt">
+  <p>Fann ingen varer på bildet.</p>
+  <a class="knapp knapp--sekundaer" href="/lager/ny">Legg til vare manuelt</a>
+</div>
+{% endif %}
+
+{% if berre_eksempel %}
+<div class="kort kv-atvaring">
+  <p>I testmodus kan berre eksempelkvitteringane lesast.</p>
+  {% if eksempel %}<p class="meta">Last ned ei av eksempelkvitteringane under og last henne opp.</p>{% endif %}
+</div>
+{% endif %}
+
+<form class="kort skjema" method="post" action="/skann" enctype="multipart/form-data" data-skann>
+  <div class="felt">
+    <label for="fil">Bilde av kvitteringa (JPEG eller PNG, maks 10 MB)</label>
+    <input id="fil" name="fil" type="file" accept="image/jpeg,image/png" capture="environment" required>
+    {% if feil %}<p class="feltfeil">{{ feil }}</p>{% endif %}
+  </div>
+  <button class="knapp knapp--primaer knapp--full" type="submit">Last opp</button>
+</form>
+
+{% if ventande %}
+<section class="kort">
+  <h2>Til godkjenning</h2>
+  {% for kv in ventande %}
+  <a class="varelinje" href="/kvittering/{{ kv.id }}"><span>Kvittering {{ kv.oppretta|oslotid }}</span><span class="meta">{{ kv.linjer|length }} linjer</span></a>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if eksempel %}
+<details class="seksjon"{% if berre_eksempel %} open{% endif %}>
+  <summary>Eksempelkvitteringar ({{ eksempel|length }})</summary>
+  <div class="seksjon__inni">
+    <p class="meta">I testmodus kan du laste ned ei eksempelkvittering og laste henne opp att.</p>
+    <ul class="kv-eksempel">
+      {% for namn in eksempel %}
+      <li><a href="/skann/eksempel/{{ namn }}" download>Kvittering {{ namn }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</details>
+{% endif %}
+{% endblock %}
+{% block skript %}<script src="/static/js/skann.js"></script>{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block tittel %}Kvittering{% endblock %}
+{% block innhald %}
+{% macro vareveljar(linje) -%}
+<select id="vare-{{ linje.id }}" name="katalogvare_id" form="rett-{{ linje.id }}" required>
+  <option value="">Vel vare …</option>
+  {% for kategori, varer in katalog.items() %}
+  <optgroup label="{{ kategori }}">
+    {% for k in varer %}<option value="{{ k.id }}"{% if k.id == linje.katalogvare_id %} selected{% endif %}>{{ k.namn }} ({{ k.eining }})</option>{% endfor %}
+  </optgroup>
+  {% endfor %}
+</select>
+{%- endmacro %}
+
+{% macro linjer_tabell(linjer, usikker=false) -%}
+<table class="kv-tabell">
+  <thead><tr><th>Kvitteringstekst</th><th>Vare</th><th>Mengd</th><th>Status</th>{% if not godkjend %}<th>Handling</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for l in linjer %}
+  <tr id="linje-{{ l.id }}">
+    <td data-namn="Kvitteringstekst"><span class="kv-ratekst">«{{ l.tekst }}»{% if l.antal != 1 %} ×{{ l.antal }}{% endif %}</span>
+      {% if usikker %}<br><span class="meta">Vi er usikre på denne linja. Vel rett vare.</span>{% endif %}</td>
+    {% if godkjend %}
+    <td data-namn="Vare">{{ o.namn.get(l.katalogvare_id, "–") }}</td>
+    <td data-namn="Mengd" class="mengd">{% if l.mengd_milli %}{{ l.mengd_milli|tal }} {{ l.eining }}{% else %}–{% endif %}</td>
+    {% else %}
+    <td data-namn="Vare"><label class="meta" for="vare-{{ l.id }}">Vare</label>{{ vareveljar(l) }}</td>
+    <td data-namn="Mengd"><label class="meta" for="mengd-{{ l.id }}">Mengd{% if l.eining %} ({{ l.eining }}){% endif %}</label>
+      <input class="kv-mengd" id="mengd-{{ l.id }}" name="mengd" type="text" inputmode="decimal" form="rett-{{ l.id }}" value="{% if l.mengd_milli %}{{ l.mengd_milli|tal }}{% endif %}" required></td>
+    {% endif %}
+    <td data-namn="Status">
+      {% if l.status == "usikker" %}<span class="merke merke--usikker">usikker</span>
+      {% elif l.status == "forkasta" %}<span class="merke">forkasta</span>
+      {% else %}<span class="merke merke--ok">ok</span>{% endif %}
+    </td>
+    {% if not godkjend %}
+    <td>
+      <div class="kv-handling">
+        <form id="rett-{{ l.id }}" method="post" action="/kvittering/{{ kv.id }}/linje/{{ l.id }}/rett"><button class="knapp knapp--sekundaer" type="submit">Lagre</button></form>
+        {% if l.status == "usikker" %}
+        <form method="post" action="/kvittering/{{ kv.id }}/linje/{{ l.id }}/godkjenn"><button class="knapp knapp--sekundaer" type="submit">Godkjenn</button></form>
+        {% endif %}
+        {% if l.status != "forkasta" %}
+        <form method="post" action="/kvittering/{{ kv.id }}/linje/{{ l.id }}/forkast"><button class="knapp knapp--sekundaer" type="submit">Forkast</button></form>
+        {% endif %}
+      </div>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+<p><a href="/skann">← Skann</a></p>
+<h1>Kvittering {{ kv.oppretta|oslotid }}</h1>
+<div class="to-kolonner">
+  <div>
+    <p class="meta">{{ kv.linjer|length }} linjer · {{ o.treng_svar|length }} usikre</p>
+    {% if godkjend %}<p class="statuslinje" role="status">Godkjend {{ kv.godkjend_tid|oslotid }}</p>{% endif %}
+
+    {% if o.treng_svar %}
+    <details class="seksjon kv-treng" open>
+      <summary>Treng svar ({{ o.treng_svar|length }})</summary>
+      <div class="seksjon__inni">{{ linjer_tabell(o.treng_svar, usikker=true) }}</div>
+    </details>
+    {% endif %}
+
+    <details class="seksjon">
+      <summary>Klare til lageret ({{ o.klare|length }})</summary>
+      <div class="seksjon__inni">{{ linjer_tabell(o.klare) }}</div>
+    </details>
+
+    <details class="seksjon">
+      <summary>Blir forkasta ({{ o.forkasta|length }})</summary>
+      <div class="seksjon__inni">{{ linjer_tabell(o.forkasta) }}</div>
+    </details>
+
+    {% if not godkjend %}
+    <form class="kv-botn" method="post" action="/kvittering/{{ kv.id }}/godkjenn">
+      {% if o.treng_svar %}
+      <button class="knapp knapp--primaer knapp--full" type="submit" disabled aria-describedby="treng-svar">Godkjenn kvitteringa</button>
+      <p id="treng-svar" class="meta">{{ o.treng_svar|length }} linjer treng svar</p>
+      {% else %}
+      <button class="knapp knapp--primaer knapp--full" type="submit">Godkjenn kvitteringa</button>
+      {% endif %}
+    </form>
+    {% endif %}
+  </div>
+  <aside class="kort" aria-label="Samanstilling">
+    <h2>Samanstilling</h2>
+    <p>{{ kv.linjer|length }} linjer</p>
+    <p>{{ o.nye_varer }} nye varer</p>
+    <p>{{ o.aukar }} eksisterande varer aukar</p>
+    <p>{{ o.forkasta|length }} blir forkasta</p>
+  </aside>
+</div>
+{% endblock %}
