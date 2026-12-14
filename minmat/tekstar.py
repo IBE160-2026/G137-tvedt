@@ -18,3 +18,21 @@ KJEM_SNART = "Denne delen kjem snart."
 # --- Epic 4: varsling og innboks (agent B) ---
 
 # --- Epic 5: kvitteringar (agent C og D) ---
+
+# Story 5.6: live-tolking med Gemini (agent D)
+KI_UGYLDIG_SVAR = "KI-en gav eit svar som ikkje kunne lesast. Prøv igjen, eller registrer varene manuelt."
+KI_TIDSGRENSE = "KI-en svarte ikkje innan 30 sekund. Prøv igjen, eller registrer varene manuelt."
+
+
+def ki_modell_finst_ikkje(modell: str, modelliste: str) -> str:
+    return (
+        f"Fann ikkje KI-modellen «{modell}». Sjekk GEMINI_MODEL i .env "
+        f"mot modellista til Google: {modelliste}"
+    )
+
+
+def ki_kallet_feila(modelliste: str) -> str:
+    return (
+        "Kallet til KI-en feila. Sjekk nettverket, GEMINI_API_KEY og GEMINI_MODEL i .env "
+        f"(modellista til Google: {modelliste}). Du kan registrere varene manuelt."
+    )
