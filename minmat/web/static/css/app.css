@@ -51,6 +51,26 @@ input[type=text], input[type=email], input[type=password], input[type=search], i
 }
 
 /* --- Epic 2: lager (agent A) --- */
+.skjult { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.rad--midt { justify-content: center; }
+.lager-topp { display: flex; flex-direction: column; gap: var(--s3); margin-bottom: var(--s4); }
+.lager-topp > .knapp { align-self: flex-start; }
+.lager-sok { display: flex; gap: var(--s2); }
+.lager-sok input { flex: 1 1 auto; min-width: 0; }
+.lager-oppsett, .lager-side, .lager-kategoriar { min-width: 0; }
+.seksjon--lite > summary { color: var(--warn-ink); }
+.varelinje__namn { overflow-wrap: anywhere; min-width: 0; }
+.varelinje__hogre { display: inline-flex; align-items: center; gap: var(--s2); flex-shrink: 0; }
+.varelinje:hover .varelinje__namn { text-decoration: underline; }
+.eige-vare { border: 1px solid var(--border); border-radius: var(--rounded-sm); padding: var(--s3) var(--s4) 0; margin: 0 0 var(--s4); min-width: 0; }
+.eige-vare legend { font-weight: 600; padding: 0 var(--s1); }
+.knapp--fare { background: var(--white); color: var(--error); border: 1px solid var(--error); }
+@media (min-width: 900px) {
+  .lager-oppsett { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "topp side" "kategoriar side"; grid-template-rows: auto 1fr; column-gap: var(--s5); align-items: start; }
+  .lager-topp { grid-area: topp; }
+  .lager-side { grid-area: side; }
+  .lager-kategoriar { grid-area: kategoriar; }
+}
 
 /* --- Epic 3 og 4: forbruk og innboks (agent B) --- */
 

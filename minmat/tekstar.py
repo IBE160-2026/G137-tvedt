@@ -12,6 +12,14 @@ FOR_MANGE_FORSOK = "For mange forsøk. Vent 5 minutt og prøv igjen."
 KJEM_SNART = "Denne delen kjem snart."
 
 # --- Epic 2: lager (agent A) ---
+VEL_VARE = "Vel ei vare frå lista, eller skriv eit eige namn."
+NAMN_FOR_LANGT = "Namnet er for langt. Bruk maks 120 teikn."
+VEL_EINING = "Vel ei eining: stk, l, kg eller pakke."
+UKJEND_KATALOGVARE = "Fann ikkje vara i katalogen. Vel ei anna vare."
+VARE_ENDRA = "{namn}: {gammal} → {ny} {eining}"
+GRENSE_ENDRA = "Grensa for {namn} er {grense} {eining}."
+INGA_ENDRING = "Ingenting er endra."
+VARE_SLETTA = "{namn} er sletta."
 
 # --- Epic 3: forbruk (agent B) ---
 

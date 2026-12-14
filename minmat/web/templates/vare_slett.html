@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block tittel %}Slett {{ vare.namn }}{% endblock %}
+{% block innhald %}
+<h1>Slett {{ vare.namn }}?</h1>
+<div class="kort skjema">
+  <p>Vara og forbruket som er registrert på henne, blir sletta. Kvitteringar beheld teksten.</p>
+  <form method="post" action="/vare/{{ vare.id }}/slett" class="rad">
+    <button class="knapp knapp--fare" type="submit">Ja, slett</button>
+    <a class="knapp knapp--sekundaer" href="/vare/{{ vare.id }}">Avbryt</a>
+  </form>
+</div>
+{% endblock %}
