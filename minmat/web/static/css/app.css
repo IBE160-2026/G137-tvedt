@@ -88,3 +88,22 @@ input[type=text], input[type=email], input[type=password], input[type=search], i
 .epost__tekst { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font); margin: var(--s2) 0 0; }
 
 /* --- Epic 5: skann og godkjenning (agent C) --- */
+.kv-atvaring { border-left: 4px solid var(--warn-ink); background: var(--warn-bg); color: var(--warn-ink); }
+.kv-eksempel { margin: 0; padding-left: var(--s4); }
+.kv-eksempel a { display: inline-flex; min-height: var(--touch-min); align-items: center; }
+.kv-tabell { width: 100%; border-collapse: collapse; }
+.kv-tabell th { text-align: left; font-size: var(--fs-meta); color: var(--ink-secondary); padding: var(--s2); }
+.kv-tabell td { padding: var(--s2); border-top: 1px solid var(--border); vertical-align: top; }
+.kv-treng { border-left: 4px solid var(--warn-ink); }
+.kv-ratekst { font-size: var(--fs-meta); color: var(--ink-secondary); overflow-wrap: anywhere; }
+.kv-mengd { max-width: 7em; }
+.kv-handling { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.kv-handling form { margin: 0; }
+.kv-botn { margin-top: var(--s4); }
+@media (max-width: 899px) {
+  .kv-tabell thead { display: none; }
+  .kv-tabell, .kv-tabell tbody, .kv-tabell tr, .kv-tabell td { display: block; width: 100%; }
+  .kv-tabell tr { padding: var(--s3) 0; border-top: 1px solid var(--border); }
+  .kv-tabell td { border-top: 0; padding: var(--s1) 0; }
+  .kv-tabell td[data-namn]::before { content: attr(data-namn); display: block; font-weight: 600; font-size: var(--fs-meta); }
+}
