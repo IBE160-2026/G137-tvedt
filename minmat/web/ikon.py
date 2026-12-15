@@ -43,6 +43,8 @@ STANDARD = "🛒"
 
 def ikon(vare) -> str:
     """Ikon for ei vare (Vare, Katalogvare eller noko med `katalogvare_id`/`id` og `kategori`)."""
+    if isinstance(vare, str):  # katalog-id, t.d. på godkjenningsskjermen
+        return VARE.get(vare, STANDARD)
     vid = getattr(vare, "katalogvare_id", None) or getattr(vare, "id", None)
     if isinstance(vid, str) and vid in VARE:
         return VARE[vid]
@@ -51,3 +53,9 @@ def ikon(vare) -> str:
 
 def kategori_ikon(kategori: str) -> str:
     return KATEGORI.get(kategori, STANDARD)
+
+
+def kategori_klasse(kategori: str) -> str:
+    """CSS-klasse for kategoriikon, t.d. «Frukt og grønt» -> «frukt-og-gront»."""
+    tabell = str.maketrans({"æ": "ae", "ø": "o", "å": "a", " ": "-"})
+    return kategori.lower().translate(tabell)

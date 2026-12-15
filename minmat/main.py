@@ -20,6 +20,7 @@ from minmat.web.felles import malar as _malar  # noqa: E402
 
 _malar.env.filters["ikon"] = _ikon.ikon  # design: ikon per vare
 _malar.env.filters["kategori_ikon"] = _ikon.kategori_ikon
+_malar.env.filters["kategori_klasse"] = _ikon.kategori_klasse
 
 logger = logging.getLogger("minmat")
 

@@ -4,7 +4,7 @@
 <ul class="siste-forbruk">
   {% for h in siste_forbruk %}
   <li class="siste-forbruk__linje">
-    <span class="siste-forbruk__vare">{{ h.vare.namn }}</span>
+    <span class="siste-forbruk__vare"><span class="ikon ikon--liten" aria-hidden="true">{{ h.vare|ikon }}</span>{{ h.vare.namn }}</span>
     <span class="mengd">−{{ h.trekt_milli|tal }} {{ h.vare.eining }}</span>
     <span class="meta siste-forbruk__tekst">«{{ h.tekst }}» · {{ h.tidspunkt|oslotid }}</span>
   </li>

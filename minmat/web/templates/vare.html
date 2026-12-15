@@ -2,7 +2,7 @@
 {% block tittel %}{{ vare.namn }}{% endblock %}
 {% block innhald %}
 <p><a href="/lager">{{ t("← Til lageret") }}</a></p>
-<h1>{{ vare.namn }}</h1>
+<h1><span class="ikon" aria-hidden="true">{{ vare|ikon }}</span>{{ vare.namn }}</h1>
 <p class="meta">{{ vare.kategori }} · {{ vare|mengd }}{% if lita %} · <span class="merke merke--lita">{{ t("lita") }}</span>{% endif %}</p>
 <form class="kort skjema" method="post" action="/vare/{{ vare.id }}" novalidate>
   <div class="felt">

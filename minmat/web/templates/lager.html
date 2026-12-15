@@ -2,7 +2,7 @@
 {% block tittel %}{{ t("Lager") }}{% endblock %}
 {% macro varelinje(vare) %}
 <a class="varelinje" href="/vare/{{ vare.id }}">
-  <span class="varelinje__namn">{{ vare.namn }}</span>
+  <span class="varelinje__venstre"><span class="ikon" aria-hidden="true">{{ vare|ikon }}</span><span class="varelinje__namn">{{ vare.namn }}</span></span>
   <span class="varelinje__hogre">
     <span class="mengd">{{ vare|mengd }}</span>
     {% if oversikt.er_lita(vare) %}<span class="merke merke--lita">{{ t("lita") }}</span>{% endif %}
@@ -62,7 +62,7 @@
     <p class="meta">{{ t("{n} treff på «{sok}».", n=oversikt.antal_treff, sok=oversikt.sok) }} <a href="/lager">{{ t("Vis alle varer") }}</a></p>
     {% endif %}
     {% for kategori, varer in oversikt.kategoriar %}
-    <details class="seksjon"{% if oversikt.sok %} open{% endif %}>
+    <details class="seksjon seksjon--kat-{{ kategori|kategori_klasse }}"{% if oversikt.sok %} open{% endif %}>
       <summary>{{ kategori }} ({{ varer|length }})</summary>
       <div class="seksjon__inni">
         {% for vare in varer %}{{ varelinje(vare) }}{% endfor %}

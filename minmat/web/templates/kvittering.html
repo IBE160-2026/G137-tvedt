@@ -21,7 +21,7 @@
     <td data-namn="{{ t('Kvitteringstekst') }}"><span class="kv-ratekst">«{{ l.tekst }}»{% if l.antal != 1 %} ×{{ l.antal }}{% endif %}</span>
       {% if usikker %}<br><span class="meta">{{ t("Vi er usikre på denne linja. Vel rett vare.") }}</span>{% endif %}</td>
     {% if godkjend %}
-    <td data-namn="{{ t('Vare') }}">{{ o.namn.get(l.katalogvare_id, "–") }}</td>
+    <td data-namn="{{ t('Vare') }}">{% if l.katalogvare_id %}<span class="ikon ikon--liten" aria-hidden="true">{{ l.katalogvare_id|ikon }}</span>{% endif %}{{ o.namn.get(l.katalogvare_id, "–") }}</td>
     <td data-namn="{{ t('Mengd') }}" class="mengd">{% if l.mengd_milli %}{{ l.mengd_milli|tal }} {{ l.eining }}{% else %}–{% endif %}</td>
     {% else %}
     <td data-namn="{{ t('Vare') }}"><label class="meta" for="vare-{{ l.id }}">{{ t("Vare") }}</label>{{ vareveljar(l) }}</td>

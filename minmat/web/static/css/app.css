@@ -129,10 +129,27 @@ input:focus, select:focus, textarea:focus { border-color: var(--lime-strong); }
 .ikon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px;
   border-radius: var(--rounded-full); background: var(--surface-tint); font-size: 20px; line-height: 1; margin-right: var(--s3); }
 .ikon--liten { width: 28px; height: 28px; flex-basis: 28px; font-size: 16px; margin-right: var(--s2); }
-.varelinje__namn { display: inline-flex; align-items: center; min-width: 0; }
+.varelinje__venstre { display: inline-flex; align-items: center; min-width: 0; }
 .merke { padding: 2px var(--s3); }
 .statuslinje { border-radius: var(--rounded-lg); box-shadow: var(--skugge-1); border: 0; border-left: 4px solid var(--lime-strong); }
 .botnmeny { background: var(--black-blur); backdrop-filter: saturate(140%) blur(8px); border-radius: var(--rounded-lg) var(--rounded-lg) 0 0; }
 .botnmeny a[aria-current="page"] { background: var(--lime-svak); }
 .toppmeny a { border-radius: var(--rounded-full); }
 .toppmeny a[aria-current="page"] { background: var(--lime-svak); }
+.seksjon[class*="seksjon--kat-"] > summary { justify-content: flex-start; gap: var(--s3); }
+.seksjon[class*="seksjon--kat-"] > summary::before { display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: var(--rounded-full); background: var(--surface-tint); font-size: 16px; }
+.seksjon[class*="seksjon--kat-"] > summary::after { margin-left: auto; }
+.seksjon--kat-meieri > summary::before { content: "🥛"; }
+.seksjon--kat-kjot-og-fisk > summary::before { content: "🥩"; }
+.seksjon--kat-frukt-og-gront > summary::before { content: "🥦"; }
+.seksjon--kat-brod-og-bakevarer > summary::before { content: "🍞"; }
+.seksjon--kat-torrvarer > summary::before { content: "🌾"; }
+.seksjon--kat-hermetikk > summary::before { content: "🥫"; }
+.seksjon--kat-frysevarer > summary::before { content: "🧊"; }
+.seksjon--kat-drikke > summary::before { content: "🥤"; }
+.seksjon--kat-palegg > summary::before { content: "🧀"; }
+.seksjon--kat-krydder-og-sausar > summary::before { content: "🧂"; }
+.seksjon--kat-snacks-og-godteri > summary::before { content: "🍿"; }
+.seksjon--kat-husholdning > summary::before { content: "🧻"; }
+.seksjon--kat-anna > summary::before { content: "🛒"; }

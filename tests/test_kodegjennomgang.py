@@ -195,3 +195,21 @@ def test_einingsregel_aat_1_banan_trekkjer_ikkje_1_kg(klient_a, okt):
     assert isinstance(kort, forbruk.Stadfesting) and kort.mengd == "0,18"
     okt.refresh(v)
     assert v.beholdning_milli == 1000  # ingenting trekt før stadfesting
+
+
+
+# --- Design 2026-12-15: ikon ----------------------------------------------------------
+
+def test_design_ikon_per_vare_og_kategori():
+    from types import SimpleNamespace
+    from minmat.web.ikon import STANDARD, ikon, kategori_ikon
+    assert ikon(SimpleNamespace(katalogvare_id="egg", kategori="Meieri")) == "🥚"
+    assert ikon(SimpleNamespace(katalogvare_id=None, id=7, kategori="Meieri")) == "🥛"  # eiga vare: kategori
+    assert ikon("banan") == "🍌" and ikon("finst-ikkje") == STANDARD
+    assert kategori_ikon("Snacks og godteri") == "🍿"
+
+
+def test_design_ikon_paa_lagersida(klient_a, okt):
+    _vare(okt, "Ost", "kg", 1000)
+    html = klient_a.get("/lager").text
+    assert 'class="ikon"' in html and 'aria-hidden="true"' in html
