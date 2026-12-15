@@ -14,6 +14,12 @@ from minmat.data.db import lag_motor, lag_oktfabrikk, opprett_tabellar
 from minmat.data.katalog import last_katalog
 from minmat.domene.feil import IkkjeFunne
 from minmat.web.felles import MAL_MAPPE, side, vidare
+from minmat.web import ikon as _ikon  # noqa: E402
+
+from minmat.web.felles import malar as _malar  # noqa: E402
+
+_malar.env.filters["ikon"] = _ikon.ikon  # design: ikon per vare
+_malar.env.filters["kategori_ikon"] = _ikon.kategori_ikon
 
 logger = logging.getLogger("minmat")
 

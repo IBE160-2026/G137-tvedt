@@ -37,4 +37,14 @@
   --touch-min: 44px;
   --content-max: 1100px;
   --bottom-nav-h: 64px;
+
+  /* Design 2026-12-15: meir moderne uttrykk, same fargar */
+  --rounded-lg: 16px;
+  --surface-tint: #EEF7DC;      /* lys lime-tone for ikonfelt og aktive val */
+  --skugge-1: 0 1px 2px rgba(17, 17, 17, .06), 0 1px 1px rgba(17, 17, 17, .04);
+  --skugge-2: 0 6px 20px rgba(17, 17, 17, .08);
+  --graphite-blur: rgba(31, 35, 40, .92);
+  --black-blur: rgba(17, 17, 17, .94);
+  --overgang: 150ms ease;
+  --lime-svak: rgba(163, 230, 53, .14);   /* aktive menyval */
 }

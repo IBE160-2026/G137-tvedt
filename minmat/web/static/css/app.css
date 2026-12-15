@@ -107,3 +107,32 @@ input[type=text], input[type=email], input[type=password], input[type=search], i
   .kv-tabell td { border-top: 0; padding: var(--s1) 0; }
   .kv-tabell td[data-namn]::before { content: attr(data-namn); display: block; font-weight: 600; font-size: var(--fs-meta); }
 }
+
+/* === Design 2026-12-15: moderne uttrykk med same fargar. Berre var(--…), sjå tokens.css === */
+.topplinje { position: sticky; top: 0; z-index: 20; background: var(--graphite-blur); backdrop-filter: saturate(140%) blur(8px); }
+.topplinje__tittel::before { content: "🛒"; margin-right: var(--s2); }
+main { padding-top: var(--s5); }
+h1 { font-size: 26px; letter-spacing: -0.01em; }
+.kort, .seksjon { border-radius: var(--rounded-lg); box-shadow: var(--skugge-1); border-color: transparent; }
+.kort:hover, .seksjon[open] { box-shadow: var(--skugge-2); }
+.seksjon > summary { list-style: none; }
+.seksjon > summary::-webkit-details-marker { display: none; }
+.seksjon > summary::after { content: "›"; font-size: 22px; color: var(--ink-secondary); transition: transform var(--overgang); }
+.seksjon[open] > summary::after { transform: rotate(90deg); }
+.knapp { border-radius: var(--rounded-full); transition: transform var(--overgang), box-shadow var(--overgang); }
+.knapp--primaer { box-shadow: var(--skugge-1); }
+.knapp:active { transform: scale(.98); }
+input[type=search], input[name=q] { border-radius: var(--rounded-full); padding-left: var(--s4); background: var(--white); box-shadow: var(--skugge-1); border-color: transparent; }
+input:focus, select:focus, textarea:focus { border-color: var(--lime-strong); }
+.varelinje { border-top: 1px solid var(--surface); padding: var(--s3) 0; transition: background var(--overgang); border-radius: var(--rounded-sm); }
+.varelinje:hover { background: var(--surface); }
+.ikon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px;
+  border-radius: var(--rounded-full); background: var(--surface-tint); font-size: 20px; line-height: 1; margin-right: var(--s3); }
+.ikon--liten { width: 28px; height: 28px; flex-basis: 28px; font-size: 16px; margin-right: var(--s2); }
+.varelinje__namn { display: inline-flex; align-items: center; min-width: 0; }
+.merke { padding: 2px var(--s3); }
+.statuslinje { border-radius: var(--rounded-lg); box-shadow: var(--skugge-1); border: 0; border-left: 4px solid var(--lime-strong); }
+.botnmeny { background: var(--black-blur); backdrop-filter: saturate(140%) blur(8px); border-radius: var(--rounded-lg) var(--rounded-lg) 0 0; }
+.botnmeny a[aria-current="page"] { background: var(--lime-svak); }
+.toppmeny a { border-radius: var(--rounded-full); }
+.toppmeny a[aria-current="page"] { background: var(--lime-svak); }
