@@ -36,7 +36,7 @@ Demobrukaren finst berre i lokale demodata som seed-skriptet lagar. Passordet st
 1. **Lager:** Sjå «Lite no» og kategoriane, og søk etter ei vare.
 2. **Skann:** Last opp ei av eksempelkvitteringane i `testdata/kvitteringar/NN/bilde.jpg`. I testmodus kan berre desse lesast.
 3. **Godkjenning:** Rett eller forkast linjene under «Treng svar», og godkjenn.
-4. **Forbruk:** Skriv t.d. «brukte 2 egg» eller «drakk opp mjølka». Trykk Angre for å angre.
+4. **Forbruk:** Skriv t.d. «brukte 2 egg» eller «drakk opp lettmjølka». Passar meldinga fleire varer (t.d. «mjølka» når du har både lett- og heilmjølk), spør appen kva du meinte. Han gjettar aldri. Trykk Angre for å angre.
 5. **Innboks:** Når ei vare blir lita, kjem det éin e-post her.
 
 Vil du teste at brukarane ikkje ser kvarandre sine data, kan du lage ein eigen konto under «Lag konto».
@@ -86,16 +86,19 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 
 | Fil | Innhald |
 | --- | --- |
-| `maling-kvitteringar.md` | Resultatet av 85 %-målinga (story 6.1) |
+| `maling-kvitteringar.md` | Tekstmålinga (story 6.1): **78,5 %** (77,5 % med katalogen frå den uavhengige agenten). Målet var 85 %. Første måling før rettingar ligg i `maling-kvitteringar-for-retting.md`. |
+| `maling-live.md` | Ekte biletlesing med Gemini på alle 20 kvitteringane (`python -m scripts.mal_live`, krev nøkkel) |
 | `sikkerheit.md` | Rapporten frå sikkerheitsagenten, med stadfesta rettingar (story 6.2) |
 | `brukar-01.md` til `brukar-20.md`, `testbrukarar-samandrag.md` | 20 KI-testbrukarar som brukte appen samtidig (story 6.3) |
 | `kodegjennomgang.md` | Samla kodegjennomgang (story 2.6 og 5.7) |
-| `rein-klone.md` | Køyring frå rein klone etter denne README-en (story 6.4) |
+| `rein-klone.md` | Køyring frå rein klone etter denne README-en (story 6.4): ca. 1 min 40 s frå klone til varsel |
+| `etter-retting/` | Dei 20 testbrukarane køyrde på nytt etter alle rettingar: 0 FEIL, F8 120/120 |
 | `promptar/` | Promptane til alle KI-agentane som laga katalog, testdata og kode, og som testa appen |
 
 ## Kjende avgrensingar
 
-- **Live-tolkinga av bilete er ikkje målt.** Prosjektet har ingen Gemini-nøkkel. Adapteren er testa med mocka svar.
+- **Live-modus er testa med ein ekte Gemini-nøkkel** (`gemini-3.8-flash`). Ekte biletlesing gav **62,3 %** rette varelinjer på dei 20 kvitteringane, eller **70,2 %** når to kvitteringar der Google svarte 503 er haldne utanfor (`testresultat/maling-live.md`). Éi kvittering tek ca. 25 sekund.
+- **Gratisnivået til Gemini har kvote.** Etter ca. 20 kvitteringar på kort tid svarte Google 429 («RESOURCE_EXHAUSTED»). Appen prøver éin gong til ved 429 og 503, og viser elles ei feilmelding. Vent litt, eller registrer varene manuelt.
 - **Testkvitteringane er syntetiske.** Det fanst ingen norske kvitteringsbilete med open lisens. Testdata-agenten laga 20 realistiske kvitteringar (sjå `kjelde.txt` i kvar mappe). Bileta er reine, så målinga gjeld tolkinga av linjene, ikkje lesing av bilete.
 - **Tre katalogvarer er lagde til etter innsyn i testsettet:** asparges, kardemomme og marsipan (commit `c8a790e`). Målinga blir derfor rapportert både med og utan tillegga.
 - **Forbruk i testmodus** forstår enkle mønster («brukte N vare», «drakk opp vare»). Alt anna blir merkt usikkert og må stadfestast.

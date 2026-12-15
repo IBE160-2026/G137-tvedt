@@ -351,3 +351,34 @@ def test_l3_antal_blir_fjerna_fraa_teksten():
                                  {"tekst": "-1 X PANT", "antal": -1, "sikkerheit": 0.9}]})
     linjer = tolk_kvitteringssvar(raa)
     assert [l.tekst for l in linjer] == ["TINE LETTMELK 1L", "PANT"] and linjer[0].antal == 2
+
+
+class _FeilForsteGong(FalskModellar):
+    """Feilar første gong med `feil`, svarar så normalt."""
+
+    def generate_content(self, *, model, contents, config=None):
+        self.kall.append({"model": model})
+        if len(self.kall) == 1:
+            raise self.feil
+        return SimpleNamespace(text=self.svar)
+
+
+@pytest.mark.parametrize("kode,status", [(503, "UNAVAILABLE"), (429, "RESOURCE_EXHAUSTED")])
+def test_l4_mellombels_feil_blir_prova_paa_nytt_ein_gong(monkeypatch, kode, status):
+    from minmat.adapterar import ki_gemini
+    venta = []
+    monkeypatch.setattr(ki_gemini.time, "sleep", venta.append)  # M10: ingen ekte venting
+    klasse = errors.ServerError if kode >= 500 else errors.ClientError
+    modellar = _FeilForsteGong(linjesvar(linje()), klasse(kode, {"error": {"code": kode, "message": "x", "status": status}}))
+    tolkar = GeminiKiTolkar("hemmeleg-nokkel", MODELL, klient=SimpleNamespace(models=modellar))
+    assert len(tolkar.les_kvittering(BILDE)) == 1
+    assert len(modellar.kall) == 2 and venta == [ki_gemini.VENT_FOR_NYTT_FORSOK_S]
+
+
+def test_l4_varig_feil_blir_ikkje_prova_paa_nytt(monkeypatch):
+    from minmat.adapterar import ki_gemini
+    monkeypatch.setattr(ki_gemini.time, "sleep", lambda s: None)
+    tolkar, modellar = lag_tolkar(feil=errors.ServerError(503, {"error": {"code": 503, "message": "x", "status": "UNAVAILABLE"}}))
+    with pytest.raises(DomeneFeil):
+        tolkar.les_kvittering(BILDE)
+    assert len(modellar.kall) == 2  # éitt nytt forsøk, så gir han opp

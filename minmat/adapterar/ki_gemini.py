@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -30,6 +31,8 @@ TIDSGRENSE_MS = 60_000  # L2: 24 s målt for éi kvittering; avvik frå S6 (30 s
 MAKS_LINJER = 100
 MAKS_TEKST = 200
 MODELLISTE_URL = "https://ai.google.dev/gemini-api/docs/models"
+MELLOMBELSE_KODAR = (429, 503)  # L4: prøv éin gong til
+VENT_FOR_NYTT_FORSOK_S = 2
 
 # L3: «2 x » framfor varelinja, som modellen av og til tek med i teksten
 _ANTAL_PREFIKS = re.compile(r"^\s*-?\d+\s*[xX×]\s+")
@@ -196,9 +199,19 @@ class GeminiKiTolkar:
             http_options=types.HttpOptions(timeout=TIDSGRENSE_MS),
         )
         try:
-            svar = self._hent_klient().models.generate_content(
-                model=self.model, contents=innhald, config=config
-            )
+            try:
+                svar = self._hent_klient().models.generate_content(
+                    model=self.model, contents=innhald, config=config
+                )
+            except errors.APIError as feil:
+                # L4: 503 (overbelasta) og 429 (for mange kall) er mellombelse. Prøv éin gong til.
+                if getattr(feil, "code", None) not in MELLOMBELSE_KODAR:
+                    raise
+                logger.warning("Gemini svarte %s. Prøver éin gong til om %s s.", feil.code, VENT_FOR_NYTT_FORSOK_S)
+                time.sleep(VENT_FOR_NYTT_FORSOK_S)
+                svar = self._hent_klient().models.generate_content(
+                    model=self.model, contents=innhald, config=config
+                )
         except errors.APIError as feil:
             # Berre feilkoden blir logga, aldri innhald frå svaret.
             logger.warning("Gemini-kallet feila med kode %s", getattr(feil, "code", "?"))
