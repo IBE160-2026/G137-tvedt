@@ -54,6 +54,7 @@ def test_ad10_fargar_berre_i_tokens_css():
     from pathlib import Path
     css = Path("minmat/web/static/css/app.css").read_text(encoding="utf-8")
     assert not re.search(r"#[0-9a-fA-F]{3,6}\b", css)
+    assert not re.search(r"\b(rgba?|hsla?)\(", css), "fargar skal liggje i tokens.css (AD-10)"
 
 
 def test_m7_uploads_blir_oppretta(settings, app):

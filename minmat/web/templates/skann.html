@@ -33,7 +33,7 @@
     <input id="fil" name="fil" type="file" accept="image/jpeg,image/png" required>
     {% if feil %}<p class="feltfeil">{{ t(feil) }}</p>{% endif %}
   </div>
-  <button class="knapp knapp--primaer knapp--full" type="submit">{{ t("Last opp") }}</button>
+  <button class="knapp knapp--primaer knapp--full" type="submit" data-ventetekst="{{ t('Les kvitteringa …') }}">{{ t("Last opp") }}</button>
 </form>
 
 {% if ventande %}

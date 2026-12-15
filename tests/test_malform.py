@@ -116,3 +116,14 @@ def test_6_6_alle_tekstar_har_bokmal():
         verdi = getattr(tekstar, namn)
         if namn.isupper() and isinstance(verdi, str) and namn not in ("VARSEL_EMNE", "VARSEL_TEKST"):
             assert verdi in omsetjing.ORDBOK, namn
+
+
+
+def test_malform_overlever_innlogging(klient):
+    """Retting etter samanslåing: valet blir verande etter at sesjonen er tømd ved innlogging."""
+    from tests.conftest import PASSORD
+    klient.post("/registrer", data={"epost": "m@test.no", "passord": PASSORD})
+    klient.post("/logg-ut")
+    klient.post("/malform", data={"malform": "nb"})
+    klient.post("/logg-inn", data={"epost": "m@test.no", "passord": PASSORD})
+    assert 'lang="nb"' in klient.get("/lager").text
