@@ -33,6 +33,10 @@ from minmat.domene.reglar import LINJE_FORKASTA, LINJE_USIKKER
 ROT = Path(__file__).resolve().parent.parent
 TESTDATA = ROT / "testdata" / "kvitteringar"
 KATALOG_UTAN_TILLEGG = "600f907"
+# Hold-out (2026-12-15): forbetringar av koplinga blir utvikla berre mot utviklingssettet.
+# Kontrollsettet blir ikkje studert, og er det ærlege målet på om forbetringane generaliserer.
+UTVIKLINGSSETT = {f"{n:02d}" for n in range(1, 11)}
+KONTROLLSETT = {f"{n:02d}" for n in range(11, 21)}
 _ANTAL = re.compile(r"^\s*(-?\d+)\s*x\s+(.*)$", re.IGNORECASE)
 
 
@@ -50,6 +54,11 @@ class Resultat:
     @property
     def del_rette(self) -> float:
         return self.rette / self.totalt if self.totalt else 0.0
+
+    def delsett(self, nummer: set[str]) -> tuple[int, int]:
+        rette = sum(a for k, (a, _) in self.per_kvittering.items() if k in nummer)
+        totalt = sum(b for k, (_, b) in self.per_kvittering.items() if k in nummer)
+        return rette, totalt
 
     @staticmethod
     def del_av(tal: int, totalt: int) -> str:
@@ -135,6 +144,19 @@ def rapport(resultat: list[Resultat]) -> str:
         )
     ut += [
         "",
+        "### Utviklingssett og kontrollsett (hold-out)",
+        "",
+        "Forbetringar av koplinga etter 2026-12-15 kl. 02:30 er utvikla berre mot utviklingssettet (kvittering 01–10). Kontrollsettet (11–20) er ikkje studert, og viser om forbetringane generaliserer.",
+        "",
+        "| Katalog | Utviklingssett 01–10 | Kontrollsett 11–20 |",
+        "| --- | --- | --- |",
+    ]
+    for r in resultat:
+        u, ut_tot = r.delsett(UTVIKLINGSSETT)
+        k, k_tot = r.delsett(KONTROLLSETT)
+        ut.append(f"| {r.namn} | {u} av {ut_tot} ({r.del_av(u, ut_tot)}) | {k} av {k_tot} ({r.del_av(k, k_tot)}) |")
+    ut += [
+        "",
         "## Slik blir det målt",
         "",
         "- Same koplingsfunksjon som appen (`minmat.domene.kopling.kople_linje`, AD-7), med berre felles alias (ingen lærte alias).",
@@ -168,7 +190,9 @@ def main() -> None:
     args.ut.parent.mkdir(parents=True, exist_ok=True)
     args.ut.write_text(rapport(resultat), encoding="utf-8")
     for r in resultat:
-        print(f"{r.namn}: {r.rette}/{r.totalt} = {r.del_rette:.1%}")
+        u, ut_tot = r.delsett(UTVIKLINGSSETT)
+        k, k_tot = r.delsett(KONTROLLSETT)
+        print(f"{r.namn}: {r.rette}/{r.totalt} = {r.del_rette:.1%} | utvikling {u}/{ut_tot} | kontroll {k}/{k_tot} = {r.del_av(k, k_tot)}")
     print(f"Rapport: {args.ut}")
 
 
