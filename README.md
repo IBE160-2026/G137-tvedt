@@ -57,6 +57,24 @@ Repoet inneheld **ingen API-nøklar**. For ekte lesing av kvitteringsbilete tren
 
 I live-modus blir kvitteringsbiletet sendt til Google Gemini. Forbruksmeldingar blir sende med namna på varene dine, ingenting anna.
 
+## Køyr med HTTPS (valfritt)
+
+Standardkøyringa over er HTTP, og det held lokalt. Vil du ha kryptert trafikk, t.d. når du opnar appen frå mobilen på same nett, kan du køyre med eit sjølvsignert sertifikat:
+
+```bash
+python -m scripts.lag_sertifikat          # lagar sertifikat/ for localhost, 127.0.0.1 og IP-adressa di
+# Windows (PowerShell):
+$env:HTTPS_ONLY="true"; uvicorn minmat.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem
+# Mac/Linux:
+HTTPS_ONLY=true uvicorn minmat.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem
+```
+
+Opne <https://127.0.0.1:8443>, eller `https://<IP-adressa di>:8443` frå mobilen.
+
+- Trafikken blir kryptert med TLS 1.3, og sesjonskapselen får `Secure` (`HTTPS_ONLY=true`).
+- Nettlesaren åtvarar **første gong** («Tilkoplinga er ikkje privat»), fordi sertifikatet er sjølvsignert og ikkje utstedt av ein kjend instans. Vel «Avansert → Fortset». Eit klarert sertifikat utan åtvaring krev eit domene og publisering, og det er utanfor v1.
+- `sertifikat/` og `*.pem` står i `.gitignore`. Den private nøkkelen blir aldri committa.
+
 ## Testmodus og live-modus
 
 Utan `.env` køyrer appen i testmodus. Kopier `.env.example` til `.env` for å endre det.
@@ -104,7 +122,7 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 - **Forbruk i testmodus** forstår enkle mønster («brukte N vare», «drakk opp vare»). Alt anna blir merkt usikkert og må stadfestast.
 - **Registreringa seier ifrå når ei e-postadresse alt finst.** Det er eit kjent kompromiss for brukarvennlegheit. Innlogginga avslører ikkje om ein konto finst.
 - **I live-modus blir kvitteringsbilete sende til Google Gemini.** Unngå bilete med personopplysningar. Appen fjernar lange siffersekvensar (t.d. kortnummer) frå svaret.
-- **Berre HTTP lokalt.** Opnar du appen frå mobilen via `http://<IP-adressa til PC-en>:8000`, går passord og sesjonskapsel ukryptert over nettverket. HTTPS må på plass før appen blir publisert (SEC-2).
+- **HTTP er standard lokalt.** Opnar du appen frå mobilen via `http://<IP-adressa til PC-en>:8000`, går passord og sesjonskapsel ukryptert over nettverket. Bruk «Køyr med HTTPS» over for kryptert trafikk (SEC-2). Ved publisering trengst eit klarert sertifikat.
 - Vern mot forfalska skjema (CSRF) er sjekk av `Origin`/`Referer` og `SameSite=Lax`, ikkje eigne token. Ingen GET-ruter endrar data.
 - Ein sesjonskapsel er gyldig til han går ut (14 dagar), også etter utlogging (SEC-4). Innloggingssperra kan misbrukast til å låse ute andre ein kort periode (SEC-5). Begge er dokumenterte i `testresultat/sikkerheit.md`.
 

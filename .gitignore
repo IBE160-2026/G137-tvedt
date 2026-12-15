@@ -66,3 +66,5 @@ uploads/
 *.db-wal
 *.db-shm
 .claude/worktrees/
+sertifikat/
+*.pem
