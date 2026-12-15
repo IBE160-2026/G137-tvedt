@@ -32,7 +32,8 @@ from minmat.domene.reglar import LINJE_FORKASTA, LINJE_USIKKER
 
 ROT = Path(__file__).resolve().parent.parent
 TESTDATA = ROT / "testdata" / "kvitteringar"
-KATALOG_UTAN_TILLEGG = "600f907"
+KATALOG_UTAN_TILLEGG = "600f907"  # katalogen slik katalog-agenten leverte han
+TILLEGG_ETTER_INNSYN = {"asparges", "kardemomme", "marsipan"}  # commit c8a790e
 # Hold-out (2026-12-15): forbetringar av koplinga blir utvikla berre mot utviklingssettet.
 # Kontrollsettet blir ikkje studert, og er det ærlege målet på om forbetringane generaliserer.
 UTVIKLINGSSETT = {f"{n:02d}" for n in range(1, 11)}
@@ -182,11 +183,10 @@ def main() -> None:
     parser.add_argument("--ut", type=Path, default=ROT / "testresultat" / "maling-kvitteringar.md")
     args = parser.parse_args()
     resultat = []
-    try:
-        resultat.append(mål(les_katalog_frå_git(KATALOG_UTAN_TILLEGG), f"Utan tillegg (katalog-agenten, `{KATALOG_UTAN_TILLEGG}`)"))
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print("Fann ikkje git-historikken. Måler berre med gjeldande katalog.")
-    resultat.append(mål(les_katalog(ROT / "data" / "varekatalog.csv"), "Med tillegg (gjeldande katalog)"))
+    gjeldande = les_katalog(ROT / "data" / "varekatalog.csv")
+    utan = [r for r in gjeldande if r["id"] not in TILLEGG_ETTER_INNSYN]
+    resultat.append(mål(utan, "Utan dei tre varene lagde til etter innsyn (SM-C1)"))
+    resultat.append(mål(gjeldande, "Gjeldande katalog"))
     args.ut.parent.mkdir(parents=True, exist_ok=True)
     args.ut.write_text(rapport(resultat), encoding="utf-8")
     for r in resultat:

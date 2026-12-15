@@ -169,3 +169,29 @@ def test_k18_sec10_port_465_brukar_smtp_ssl(settings):
     tenar.login.assert_called_once()
     tenar.send_message.assert_called_once()
     vanleg.assert_not_called()
+
+
+# --- Einingsregelen (B2/T2, 2026-12-15) ---------------------------------------------
+
+def test_einingsregel_vektvarer_er_kg_i_katalogen():
+    import csv
+    rader = {r["id"]: r for r in csv.DictReader(open("data/varekatalog.csv", encoding="utf-8"))}
+    for vid in ("grovbrod", "potetgull", "banan", "kaviar", "tacokrydder"):
+        assert rader[vid]["eining"] == "kg", vid
+    for vid in ("egg", "boller", "sitron", "avokado", "tortilla"):
+        assert rader[vid]["eining"] != "kg", vid
+
+
+def test_einingsregel_aat_1_banan_trekkjer_ikkje_1_kg(klient_a, okt):
+    from minmat.data.modellar import Katalogvare
+    a = _a(okt)
+    if okt.get(Katalogvare, "banan") is None:  # testappen lastar den ekte katalogen
+        okt.add(Katalogvare(id="banan", namn="Banan", kategori="Frukt og grønt", eining="kg", pakning_milli=180, alias="BANAN|BANANER"))
+        okt.commit()
+    v = lager.finn_eller_opprett(okt, a, katalogvare_id="banan")
+    lager.juster(okt, v, sett_til_milli=1000)
+    okt.commit()
+    kort = forbruk.registrer(okt, a, "åt 1 banan", _TeljandeKi(), None)
+    assert isinstance(kort, forbruk.Stadfesting) and kort.mengd == "0,18"
+    okt.refresh(v)
+    assert v.beholdning_milli == 1000  # ingenting trekt før stadfesting

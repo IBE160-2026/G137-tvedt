@@ -34,6 +34,7 @@ FORBRUK_ALT_NULL = "{namn} var alt 0 {eining}. Ingenting er endra."  # B4
 FORBRUK_LITA = "{namn} er lita: {mengd} att."
 FORBRUK_LITA_SENDT = "{namn} er lita: {mengd} att. Varsel er sendt."
 STADFEST_VAG = "Vi er usikre på mengda. Sjekk og trykk Stadfest."
+STADFEST_STYKK = "Vara blir målt i kg. Forslaget er rekna frå vekta per stykk. Sjekk og trykk Stadfest."
 STADFEST_FLEIRE = "Fleire varer passar. Vel rett vare."
 STADFEST_INGI = "Fann ikkje «{namn}» i lageret. Vel rett vare."
 STADFEST_EINING = "Eininga passar ikkje til vara. Skriv mengda i {eining}."

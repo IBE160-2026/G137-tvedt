@@ -111,6 +111,12 @@ def registrer(okt: Session, brukar_id: int, tekst: str, ki: KiTolkar, sendar: Ep
         else:
             mengd = forbruk_tolking.vag_mengd(vare.eining)
         return kort(tekstar.STADFEST_VAG, vare, mengd)
+    if forslag.eining is None and vare.eining == "kg" and vare.katalogvare_id:
+        # Einingsregelen: «åt 1 banan» på ei kg-vare er stykk, ikkje kg.
+        # Foreslå stykk × vekt per stykk, og spør alltid (aldri stille trekk).
+        katalogvare = okt.get(Katalogvare, vare.katalogvare_id)
+        if katalogvare is not None:
+            return kort(tekstar.STADFEST_STYKK, vare, forslag.mengd_milli * katalogvare.pakning_milli // 1000)
     mengd_milli = forbruk_tolking.til_basiseining(forslag.mengd_milli, forslag.eining, vare.eining)
     if mengd_milli is None:  # B6: eininga passar ikkje
         return kort(tekstar.STADFEST_EINING.format(eining=vare.eining), vare, None)

@@ -1,11 +1,20 @@
 # Måling av kvitteringstolkinga (story 6.1, SM-2)
 
-Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %.
+Køyrd 2026-12-15 kl. 02:45 med `python -m scripts.mal_kvitteringar`. Mål: 85 %.
 
 | Katalog | Rette linjer | Del | Strengt: rette utan stadfesting | Sekundært: rett vare uansett mengd/eining |
 | --- | --- | --- | --- | --- |
-| Utan tillegg (katalog-agenten, `600f907`) | 224 av 289 | **77.5%** | 210 av 289 (72.7%) | 251 av 289 (86.9%) |
-| Med tillegg (gjeldande katalog) | 227 av 289 | **78.5%** | 213 av 289 (73.7%) | 254 av 289 (87.9%) |
+| Utan dei tre varene lagde til etter innsyn (SM-C1) | 239 av 289 | **82.7%** | 226 av 289 (78.2%) | 251 av 289 (86.9%) |
+| Gjeldande katalog | 242 av 289 | **83.7%** | 229 av 289 (79.2%) | 254 av 289 (87.9%) |
+
+### Utviklingssett og kontrollsett (hold-out)
+
+Forbetringar av koplinga etter 2026-12-15 kl. 02:30 er utvikla berre mot utviklingssettet (kvittering 01–10). Kontrollsettet (11–20) er ikkje studert, og viser om forbetringane generaliserer.
+
+| Katalog | Utviklingssett 01–10 | Kontrollsett 11–20 |
+| --- | --- | --- |
+| Utan dei tre varene lagde til etter innsyn (SM-C1) | 130 av 148 (87.8%) | 109 av 141 (77.3%) |
+| Gjeldande katalog | 130 av 148 (87.8%) | 112 av 141 (79.4%) |
 
 ## Slik blir det målt
 
@@ -18,41 +27,38 @@ Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %
 - **Returlinjer:** Fasiten reknar returar som negativ mengd av vara. Appen føreslår å forkaste dei (regel B7). Dei tel som feil.
 - **Katalogtillegg:** Asparges, kardemomme og marsipan blei lagde til *etter* innsyn i testsettet (commit `c8a790e`). Det bryt motmålet SM-C1, og derfor står begge tala.
 
-## Utan tillegg (katalog-agenten, `600f907`): per kvittering
+## Utan dei tre varene lagde til etter innsyn (SM-C1): per kvittering
 
 | Kvittering | Rette |
 | --- | --- |
-| 01 | 10 av 15 |
-| 02 | 15 av 17 |
+| 01 | 12 av 15 |
+| 02 | 16 av 17 |
 | 03 | 15 av 17 |
 | 04 | 13 av 16 |
-| 05 | 13 av 16 |
-| 06 | 8 av 10 |
-| 07 | 12 av 14 |
+| 05 | 15 av 16 |
+| 06 | 9 av 10 |
+| 07 | 13 av 14 |
 | 08 | 13 av 17 |
-| 09 | 12 av 13 |
-| 10 | 9 av 13 |
-| 11 | 14 av 20 |
-| 12 | 10 av 13 |
-| 13 | 6 av 9 |
-| 14 | 14 av 15 |
-| 15 | 12 av 19 |
+| 09 | 13 av 13 |
+| 10 | 11 av 13 |
+| 11 | 12 av 20 |
+| 12 | 12 av 13 |
+| 13 | 7 av 9 |
+| 14 | 15 av 15 |
+| 15 | 14 av 19 |
 | 16 | 11 av 15 |
-| 17 | 7 av 10 |
-| 18 | 8 av 12 |
+| 17 | 8 av 10 |
+| 18 | 7 av 12 |
 | 19 | 10 av 13 |
-| 20 | 12 av 15 |
+| 20 | 13 av 15 |
 
-### Feil (65)
+### Feil (50)
 
 | Kvittering | Linje | Venta | Fått |
 | --- | --- | --- | --- |
-| 01 | `BANANER 0,812 KG` | banan 812 kg | banan 1000 stk |
 | 01 | `2 x GRANDIOSA ORIGINAL 575G` | frossenpizza 2000 pakke | frossenpizza 2000 stk |
-| 01 | `TORO TACOKRYDDER 40G` | tacokrydder 40 kg | tacokrydder 1000 pakke |
 | 01 | `OLD EL PASO TORTILLA 8STK` | tortilla 8000 stk | tortilla 1000 pakke |
 | 01 | `2 x COCA-COLA 1,5L` | brus 3000 l | cola 3000 l |
-| 02 | `BAKERS GROVT BRØD 750G` | grovbrod 750 kg | grovbrod 1000 stk |
 | 02 | `3 x TINE YOGH JORDB 125G` | yoghurt 375 kg | None None None |
 | 03 | `4 x PEPSI MAX 0,5L` | brus 2000 l | cola 2000 l |
 | 03 | `-1 x COOP LETTMELK 1L` | lettmjolk -1000 l | forkast |
@@ -60,37 +66,26 @@ Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %
 | 04 | `MENY GRESK YOGHURT 500G` | yoghurt 500 kg | gresk-yoghurt 500 kg |
 | 04 | `KVIKK LUNSJ 3-PK` | sjokolade 1000 pakke | None None None |
 | 05 | `FINDUS WOKGRØNNS 600G` | wokgronsaker 600 kg | None None None |
-| 05 | `EPLER RØDE 1KG` | eple 1000 kg | eple 1000 stk |
-| 05 | `MAARUD POTETGULL 250G` | potetgull 250 kg | potetgull 1000 pakke |
-| 06 | `KNEIPPBRØD 750G` | kneippbrod 750 kg | kneippbrod 1000 stk |
 | 06 | `TINE GUDBR.DALSOST 500G` | brunost 500 kg | None None None |
-| 07 | `MILLS KAVIAR 185G` | kaviar 185 kg | kaviar 1000 pakke |
 | 07 | `3 x COCA-COLA 0,5L` | brus 1500 l | cola 1500 l |
 | 08 | `2 x BIG ONE PEPPERONI 565G` | frossenpizza 2000 pakke | pepperoni 1130 kg |
 | 08 | `HUSMOR LOMPER 10STK` | lomper 10000 stk | lomper 1000 pakke |
 | 08 | `2 x PEPSI MAX 1,5L` | brus 3000 l | cola 3000 l |
 | 08 | `-1 x PEPSI MAX 1,5L` | brus -1500 l | forkast |
-| 09 | `BANANER 1,104 KG` | banan 1104 kg | banan 1000 stk |
-| 10 | `COOP GROVT BRØD 750G` | grovbrod 750 kg | grovbrod 1000 stk |
 | 10 | `COCKTAILTOMAT 250G` | tomat 250 kg | None None None |
-| 10 | `WASA SPORT KNEKKEBRØD 550G` | knekkebrod 550 kg | knekkebrod 1000 pakke |
 | 10 | `SÆTRE GOD MORGEN 210G` | kjeks 1000 pakke | None None None |
 | 11 | `BAKEPOTETER 1KG` | potet 1000 kg | None None None |
 | 11 | `ASPARGES GRØNN 250G` | asparges 250 kg | None None None |
+| 11 | `TORO BEARNAISE 1PK` | bearnaise 1000 pakke | bearnaise 30 kg |
 | 11 | `CHERRYTOMATER 250G` | tomat 250 kg | cherrytomat 250 kg |
+| 11 | `BAGUETTE STEINOVN` | baguett 1000 stk | baguett 400 kg |
 | 11 | `2 x FARRIS SITRON 1,5L` | mineralvatn 3000 l | sitron 2000 stk |
 | 11 | `OLW SOUR CREAM 275G` | potetgull 275 kg | None None None |
 | 11 | `FREIA MELKESJ. 200G` | sjokolade 200 kg | None None None |
 | 12 | `SYNNØVE REVET PIZZA 300G` | revet-ost 300 kg | frossenpizza 1000 stk |
-| 12 | `BAKEHUSET KNEIPP 750G` | kneippbrod 750 kg | kneippbrod 1000 stk |
-| 12 | `EPLER GRØNNE 0,758 KG` | eple 758 kg | eple 1000 stk |
 | 13 | `BAKEHUSET HJEMMEBAKST 750G` | grovbrod 750 kg | None None None |
-| 13 | `BANANER 0,944 KG` | banan 944 kg | banan 1000 stk |
 | 13 | `COCA-COLA ZERO 1,5L` | brus 1500 l | cola 1500 l |
-| 14 | `REMA KNEKKEBRØD GROVT 520G` | knekkebrod 520 kg | knekkebrod 1000 pakke |
-| 15 | `X-TRA LOFF 750G` | loff 750 kg | loff 1000 stk |
 | 15 | `TINE YOGHURT NAT. 1KG` | yoghurt 1000 kg | yoghurt 1000 stk |
-| 15 | `BANANER 0,672 KG` | banan 672 kg | banan 1000 stk |
 | 15 | `SØRLANDSCHIPS SALT 300G` | potetgull 300 kg | salt 300 kg |
 | 15 | `2 x DR.OETKER RISTORANTE 330G` | frossenpizza 2000 pakke | None None None |
 | 15 | `LAMBI DORULL 8 RULL` | toalettpapir 1000 pakke | None None None |
@@ -100,54 +95,50 @@ Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %
 | 16 | `TINE REVET NORVEGIA 400G` | revet-ost 400 kg | kvitost 400 kg |
 | 16 | `DORITOS NACHO 185G` | tortillachips 185 kg | None None None |
 | 17 | `2 x SKOLEBOLLE` | boller 2000 stk | boller 12000 stk |
-| 17 | `BANANER 0,488 KG` | banan 488 kg | banan 1000 stk |
 | 17 | `FREIA KVIKK LUNSJ 47G` | sjokolade 47 kg | None None None |
 | 18 | `PIZZA GRANDIOSA PEPPERONI` | frossenpizza 1000 pakke | pepperoni 100 kg |
 | 18 | `BAKEHUSET MÅLTIDSBRØD 750G` | grovbrod 750 kg | None None None |
 | 18 | `TINE PRIM 500G` | prim 500 kg | prim 1000 pakke |
+| 18 | `EPLER 4PK` | eple 4000 stk | eple 150 kg |
 | 18 | `TILBUD 4 FOR 70` | forkast | None None None |
 | 19 | `3 x IDUN TØRRGJÆR 12G` | gjaer 36 kg | gjaer 3000 pakke |
 | 19 | `HINDU KARDEMOMME MALT 50G` | kardemomme 50 kg | None None None |
 | 19 | `NIDAR MARSIPAN 200G` | marsipan 200 kg | None None None |
-| 20 | `APPELSINER 1,236 KG` | appelsin 1236 kg | appelsin 1000 stk |
 | 20 | `KIWI 4STK` | kiwifrukt 4000 stk | None None None |
 | 20 | `OMO FLYTENDE 1,5L` | klesvask 1500 l | None None None |
 
-## Med tillegg (gjeldande katalog): per kvittering
+## Gjeldande katalog: per kvittering
 
 | Kvittering | Rette |
 | --- | --- |
-| 01 | 10 av 15 |
-| 02 | 15 av 17 |
+| 01 | 12 av 15 |
+| 02 | 16 av 17 |
 | 03 | 15 av 17 |
 | 04 | 13 av 16 |
-| 05 | 13 av 16 |
-| 06 | 8 av 10 |
-| 07 | 12 av 14 |
+| 05 | 15 av 16 |
+| 06 | 9 av 10 |
+| 07 | 13 av 14 |
 | 08 | 13 av 17 |
-| 09 | 12 av 13 |
-| 10 | 9 av 13 |
-| 11 | 15 av 20 |
-| 12 | 10 av 13 |
-| 13 | 6 av 9 |
-| 14 | 14 av 15 |
-| 15 | 12 av 19 |
+| 09 | 13 av 13 |
+| 10 | 11 av 13 |
+| 11 | 13 av 20 |
+| 12 | 12 av 13 |
+| 13 | 7 av 9 |
+| 14 | 15 av 15 |
+| 15 | 14 av 19 |
 | 16 | 11 av 15 |
-| 17 | 7 av 10 |
-| 18 | 8 av 12 |
+| 17 | 8 av 10 |
+| 18 | 7 av 12 |
 | 19 | 12 av 13 |
-| 20 | 12 av 15 |
+| 20 | 13 av 15 |
 
-### Feil (62)
+### Feil (47)
 
 | Kvittering | Linje | Venta | Fått |
 | --- | --- | --- | --- |
-| 01 | `BANANER 0,812 KG` | banan 812 kg | banan 1000 stk |
 | 01 | `2 x GRANDIOSA ORIGINAL 575G` | frossenpizza 2000 pakke | frossenpizza 2000 stk |
-| 01 | `TORO TACOKRYDDER 40G` | tacokrydder 40 kg | tacokrydder 1000 pakke |
 | 01 | `OLD EL PASO TORTILLA 8STK` | tortilla 8000 stk | tortilla 1000 pakke |
 | 01 | `2 x COCA-COLA 1,5L` | brus 3000 l | cola 3000 l |
-| 02 | `BAKERS GROVT BRØD 750G` | grovbrod 750 kg | grovbrod 1000 stk |
 | 02 | `3 x TINE YOGH JORDB 125G` | yoghurt 375 kg | None None None |
 | 03 | `4 x PEPSI MAX 0,5L` | brus 2000 l | cola 2000 l |
 | 03 | `-1 x COOP LETTMELK 1L` | lettmjolk -1000 l | forkast |
@@ -155,36 +146,25 @@ Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %
 | 04 | `MENY GRESK YOGHURT 500G` | yoghurt 500 kg | gresk-yoghurt 500 kg |
 | 04 | `KVIKK LUNSJ 3-PK` | sjokolade 1000 pakke | None None None |
 | 05 | `FINDUS WOKGRØNNS 600G` | wokgronsaker 600 kg | None None None |
-| 05 | `EPLER RØDE 1KG` | eple 1000 kg | eple 1000 stk |
-| 05 | `MAARUD POTETGULL 250G` | potetgull 250 kg | potetgull 1000 pakke |
-| 06 | `KNEIPPBRØD 750G` | kneippbrod 750 kg | kneippbrod 1000 stk |
 | 06 | `TINE GUDBR.DALSOST 500G` | brunost 500 kg | None None None |
-| 07 | `MILLS KAVIAR 185G` | kaviar 185 kg | kaviar 1000 pakke |
 | 07 | `3 x COCA-COLA 0,5L` | brus 1500 l | cola 1500 l |
 | 08 | `2 x BIG ONE PEPPERONI 565G` | frossenpizza 2000 pakke | pepperoni 1130 kg |
 | 08 | `HUSMOR LOMPER 10STK` | lomper 10000 stk | lomper 1000 pakke |
 | 08 | `2 x PEPSI MAX 1,5L` | brus 3000 l | cola 3000 l |
 | 08 | `-1 x PEPSI MAX 1,5L` | brus -1500 l | forkast |
-| 09 | `BANANER 1,104 KG` | banan 1104 kg | banan 1000 stk |
-| 10 | `COOP GROVT BRØD 750G` | grovbrod 750 kg | grovbrod 1000 stk |
 | 10 | `COCKTAILTOMAT 250G` | tomat 250 kg | None None None |
-| 10 | `WASA SPORT KNEKKEBRØD 550G` | knekkebrod 550 kg | knekkebrod 1000 pakke |
 | 10 | `SÆTRE GOD MORGEN 210G` | kjeks 1000 pakke | None None None |
 | 11 | `BAKEPOTETER 1KG` | potet 1000 kg | None None None |
+| 11 | `TORO BEARNAISE 1PK` | bearnaise 1000 pakke | bearnaise 30 kg |
 | 11 | `CHERRYTOMATER 250G` | tomat 250 kg | cherrytomat 250 kg |
+| 11 | `BAGUETTE STEINOVN` | baguett 1000 stk | baguett 400 kg |
 | 11 | `2 x FARRIS SITRON 1,5L` | mineralvatn 3000 l | sitron 2000 stk |
 | 11 | `OLW SOUR CREAM 275G` | potetgull 275 kg | None None None |
 | 11 | `FREIA MELKESJ. 200G` | sjokolade 200 kg | None None None |
 | 12 | `SYNNØVE REVET PIZZA 300G` | revet-ost 300 kg | frossenpizza 1000 stk |
-| 12 | `BAKEHUSET KNEIPP 750G` | kneippbrod 750 kg | kneippbrod 1000 stk |
-| 12 | `EPLER GRØNNE 0,758 KG` | eple 758 kg | eple 1000 stk |
 | 13 | `BAKEHUSET HJEMMEBAKST 750G` | grovbrod 750 kg | None None None |
-| 13 | `BANANER 0,944 KG` | banan 944 kg | banan 1000 stk |
 | 13 | `COCA-COLA ZERO 1,5L` | brus 1500 l | cola 1500 l |
-| 14 | `REMA KNEKKEBRØD GROVT 520G` | knekkebrod 520 kg | knekkebrod 1000 pakke |
-| 15 | `X-TRA LOFF 750G` | loff 750 kg | loff 1000 stk |
 | 15 | `TINE YOGHURT NAT. 1KG` | yoghurt 1000 kg | yoghurt 1000 stk |
-| 15 | `BANANER 0,672 KG` | banan 672 kg | banan 1000 stk |
 | 15 | `SØRLANDSCHIPS SALT 300G` | potetgull 300 kg | salt 300 kg |
 | 15 | `2 x DR.OETKER RISTORANTE 330G` | frossenpizza 2000 pakke | None None None |
 | 15 | `LAMBI DORULL 8 RULL` | toalettpapir 1000 pakke | None None None |
@@ -194,13 +174,12 @@ Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %
 | 16 | `TINE REVET NORVEGIA 400G` | revet-ost 400 kg | kvitost 400 kg |
 | 16 | `DORITOS NACHO 185G` | tortillachips 185 kg | None None None |
 | 17 | `2 x SKOLEBOLLE` | boller 2000 stk | boller 12000 stk |
-| 17 | `BANANER 0,488 KG` | banan 488 kg | banan 1000 stk |
 | 17 | `FREIA KVIKK LUNSJ 47G` | sjokolade 47 kg | None None None |
 | 18 | `PIZZA GRANDIOSA PEPPERONI` | frossenpizza 1000 pakke | pepperoni 100 kg |
 | 18 | `BAKEHUSET MÅLTIDSBRØD 750G` | grovbrod 750 kg | None None None |
 | 18 | `TINE PRIM 500G` | prim 500 kg | prim 1000 pakke |
+| 18 | `EPLER 4PK` | eple 4000 stk | eple 150 kg |
 | 18 | `TILBUD 4 FOR 70` | forkast | None None None |
 | 19 | `3 x IDUN TØRRGJÆR 12G` | gjaer 36 kg | gjaer 3000 pakke |
-| 20 | `APPELSINER 1,236 KG` | appelsin 1236 kg | appelsin 1000 stk |
 | 20 | `KIWI 4STK` | kiwifrukt 4000 stk | None None None |
 | 20 | `OMO FLYTENDE 1,5L` | klesvask 1500 l | None None None |

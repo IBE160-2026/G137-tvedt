@@ -49,3 +49,10 @@ Nokre korte alias kan i prinsippet bety fleire variantar. Dei er lagde på den v
 - Når to alias er like lange, avgjer koplingskoden kva som vinn. Eit døme er «BRØD LOFF», der både `BRØD` og `LOFF` har fire teikn.
 - Tobakk (snus, sigarettar), alkohol over 4,7 %, pant, posar, rabattar og betaling er ikkje med. Søppelposar og fryseposar er med som husholdningsvarer, men ikkje bereposar.
 - Katalogen er meint for éin vaksen person. Babyvarer er ikkje med, og dyremat er berre med som to generelle varer (kattemat og hundemat).
+
+
+## Einingsregel (2026-12-15)
+
+Lagt til etter retrospektiven (B2/T2) og godkjend av Magnus. Varer som blir selde etter vekt eller har vekt på pakken, har **kg** som basiseining. `pakning` er typisk vekt per stykk eller pakke. Det gjeld brød, snacks i pose, tørrvarer og krydder i pakke, kaviar og frukt i laus vekt. Varer som blir talde, held fram med stk eller pakke: bollar, rundstykke, tortilla, lomper, bar, tacoskjel, sitron, avokado og liknande. 50 varer er endra. Regelen er utforma ut frå korleis varene blir selde, ikkje ut frå testsettet. Han blei vurdert på kontrollsettet (kvittering 11–20) i `testresultat/maling-kvitteringar.md`.
+
+Forbruk: Eit tal utan eining på ei kg-vare (t.d. «åt 1 banan») blir tolka som talet på stykk × `pakning`, og går alltid til stadfesting.
