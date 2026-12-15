@@ -2,7 +2,7 @@
 {% block tittel %}{{ t("Kvittering") }}{% endblock %}
 {% block innhald %}
 {% macro vareveljar(linje) -%}
-<select id="vare-{{ linje.id }}" name="katalogvare_id" form="rett-{{ linje.id }}" required>
+<select id="vare-{{ linje.id }}" name="katalogvare_id" form="rett-{{ linje.id }}" required data-sok="{{ t('Søk etter vare …') }}">
   <option value="">{{ t("Vel vare …") }}</option>
   {% for kategori, varer in katalog.items() %}
   <optgroup label="{{ kategori }}">

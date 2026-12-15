@@ -6,7 +6,7 @@
 <form class="kort skjema" method="post" action="/lager/ny" novalidate>
   <div class="felt">
     <label for="katalogvare_id">{{ t("Vare") }}</label>
-    <select id="katalogvare_id" name="katalogvare_id">
+    <select id="katalogvare_id" name="katalogvare_id" data-sok="{{ t('Søk etter vare …') }}">
       <option value="">{{ t("Vel vare, eller skriv eit eige namn under") }}</option>
       {% for kategori, varer in katalog %}
       <optgroup label="{{ kategori }}">

@@ -56,7 +56,7 @@ def _varer(okt, epost: str) -> list[Vare]:
 
 def test_2_2_vareveljar_gruppert_per_kategori(klient_a):
     html = klient_a.get("/lager/ny").text
-    assert '<select id="katalogvare_id" name="katalogvare_id">' in html
+    assert '<select id="katalogvare_id" name="katalogvare_id"' in html  # data-sok kan følgje (søk i vareveljaren)
     for kategori in ("Meieri", "Tørrvarer", "Kjøt og fisk"):
         assert f'<optgroup label="{kategori}">' in html
     meieri = html.split('<optgroup label="Meieri">')[1].split("</optgroup>")[0]

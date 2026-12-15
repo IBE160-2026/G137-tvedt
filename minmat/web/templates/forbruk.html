@@ -19,7 +19,7 @@
   <input type="hidden" name="tekst" value="{{ stadfesting.tekst }}">
   <div class="felt">
     <label for="vare_id">{{ t("Vare") }}</label>
-    <select id="vare_id" name="vare_id" required>
+    <select id="vare_id" name="vare_id" required data-sok="{{ t('Søk etter vare …') }}">
       {% if stadfesting.vare_id is none %}<option value="" disabled selected>{{ t("Vel vare") }}</option>{% endif %}
       {% for kategori, varer in stadfesting.kandidatar|groupby("kategori") %}
       <optgroup label="{{ kategori }}">

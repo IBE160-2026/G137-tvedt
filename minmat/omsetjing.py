@@ -180,6 +180,7 @@ ORDBOK: dict[str, str] = {
     "Bilde av kvitteringa (JPEG eller PNG, maks 10 MB)": "Bilde av kvitteringen (JPEG eller PNG, maks 10 MB)",
     "Last opp": "Last opp",
     "Les kvitteringa …": "Leser kvitteringen …",
+    "Søk etter vare …": "Søk etter vare …",
     "Til godkjenning": "Til godkjenning",
     "Kvittering {tid}": "Kvittering {tid}",
     "{n} linjer": "{n} linjer",

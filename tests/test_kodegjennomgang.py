@@ -213,3 +213,11 @@ def test_design_ikon_paa_lagersida(klient_a, okt):
     _vare(okt, "Ost", "kg", 1000)
     html = klient_a.get("/lager").text
     assert 'class="ikon"' in html and 'aria-hidden="true"' in html
+
+
+
+def test_design_sok_i_vareveljaren(klient_a):
+    """Søkjefelt i vareveljaren (progressiv forbetring): attributt på select og skriptet lasta."""
+    html = klient_a.get("/lager/ny").text
+    assert "data-sok=" in html and "/static/js/vareveljar.js" in html
+    assert klient_a.get("/static/js/vareveljar.js").status_code == 200
