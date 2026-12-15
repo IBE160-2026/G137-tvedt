@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-14-2026 23:30
-last_updated: 12-15-2026 02:13
+last_updated: 12-15-2026 02:24
 project: G137-tvedt
 project_key: NOKEY
 tracking_system: file-system
@@ -39,7 +39,7 @@ development_status:
   1-1-køyrbar-app-i-testmodus-med-grunnmal: done
   1-2-registrering-innlogging-og-utlogging: done
   1-3-tom-lagerside-og-isolasjonstest: done
-  epic-1-retrospective: optional
+  epic-1-retrospective: done
 
   epic-2: done
   2-1-varekatalog-med-minst-200-daglegvarer: done
@@ -48,20 +48,20 @@ development_status:
   2-4-endre-slette-og-setje-grense-for-ei-vare: done
   2-5-demobrukar-for-sensor: done
   2-6-kvalitetsport-etter-epic-2: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
 
   epic-3: done
   3-1-registrere-forbruk-med-tal: done
   3-2-opp-tom-og-ferdig: done
   3-3-stadfesting-av-vage-og-fleirtydige-meldingar: done
   3-4-angre-og-siste-forbruk: done
-  epic-3-retrospective: optional
+  epic-3-retrospective: done
 
   epic-4: done
   4-1-éin-e-post-når-ei-vare-blir-lita: done
   4-2-testinnboks: done
   4-3-smtp-og-feil-ved-sending: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
 
   epic-5: done
   5-1-kople-kvitteringstekst-til-vare-og-mengd: done
@@ -71,7 +71,7 @@ development_status:
   5-5-godkjenne-kvittering: done
   5-6-live-tolking-med-gemini-stoppklosse: done
   5-7-kvalitetsport-etter-epic-5: done
-  epic-5-retrospective: optional
+  epic-5-retrospective: done
 
   epic-6: in-progress
   6-1-måling-av-kvitteringstolkinga: done
@@ -80,4 +80,49 @@ development_status:
   6-4-readme-og-køyring-frå-rein-klone: done
   6-5-sluttkontroll-og-retrospektiv: done
   6-6-velje-mellom-nynorsk-og-bokmål-valfri-berre-ved-ekstra-tid: backlog
-  epic-6-retrospective: optional
+  epic-6-retrospective: done
+action_items:
+  - id: "epic-6-retro-item-1-rapporter-sm-2-ærleg-i-refleksjonsrappor"
+    epic: 6
+    action: "Rapporter SM-2 ærleg i refleksjonsrapporten (77,5/78,5 %, live 62,3/70,2
+      %)"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-2-bestem-basiseining-per-varetype-i-prd-og"
+    epic: 6
+    action: "Bestem basiseining per varetype i PRD og del med alle dataagentar"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-3-test-eksterne-api-med-ekte-nøkkel-i-førs"
+    epic: 6
+    action: "Test eksterne API med ekte nøkkel i første epic som brukar dei"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-4-stadfest-head-i-worktree-før-parallelle"
+    epic: 6
+    action: "Stadfest HEAD i worktree før parallelle agentar og legg inn integrasjonssteg
+      etter samanslåing"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-5-gå-gjennom-deferred-work-md-før-publiser"
+    epic: 6
+    action: "Gå gjennom deferred-work.md før publisering"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-6-story-6-6-bokmål-i-neste-versjon"
+    epic: 6
+    action: "Story 6.6 bokmål i neste versjon"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
+  - id: "epic-6-retro-item-7-start-implementasjonen-tidlegare"
+    epic: 6
+    action: "Start implementasjonen tidlegare"
+    owner: "Magnus"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-6-retro-2026-12-15.md"
