@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-14-2026 23:30
-last_updated: 12-15-2026 02:24
+last_updated: 12-15-2026 03:13
 project: G137-tvedt
 project_key: NOKEY
 tracking_system: file-system
@@ -73,13 +73,13 @@ development_status:
   5-7-kvalitetsport-etter-epic-5: done
   epic-5-retrospective: done
 
-  epic-6: in-progress
+  epic-6: done
   6-1-måling-av-kvitteringstolkinga: done
   6-2-sikkerheitsgjennomgang: done
   6-3-20-testbrukarar-samtidig: done
   6-4-readme-og-køyring-frå-rein-klone: done
   6-5-sluttkontroll-og-retrospektiv: done
-  6-6-velje-mellom-nynorsk-og-bokmål-valfri-berre-ved-ekstra-tid: backlog
+  6-6-velje-mellom-nynorsk-og-bokmål-valfri-berre-ved-ekstra-tid: done
   epic-6-retrospective: done
 action_items:
   - id: "epic-6-retro-item-1-rapporter-sm-2-ærleg-i-refleksjonsrappor"

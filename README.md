@@ -2,7 +2,7 @@
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, hausten 2026 (15 studiepoeng).
 
-MinMat er ei nettside for kjøkkenlageret ditt, laga for både mobil og PC. Du skannar kvitteringa, godkjenner varene, skriv det du brukar med vanlege ord («brukte 2 egg») og får éin e-post når ei vare blir lita.
+MinMat er ei nettside for kjøkkenlageret ditt, laga for både mobil og PC, på nynorsk eller bokmål (brytar øvst til høgre). Du skannar kvitteringa, godkjenner varene, skriv det du brukar med vanlege ord («brukte 2 egg») og får éin e-post når ei vare blir lita.
 
 ## Medlemmer
 
@@ -86,7 +86,7 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 
 | Fil | Innhald |
 | --- | --- |
-| `maling-kvitteringar.md` | Tekstmålinga (story 6.1): **78,5 %** (77,5 % med katalogen frå den uavhengige agenten). Målet var 85 %. Første måling før rettingar ligg i `maling-kvitteringar-for-retting.md`. |
+| `maling-kvitteringar.md` | Tekstmålinga (story 6.1): **83,7 %** på heile settet, og **79,4 % på kontrollsettet** (kvittering 11–20), som ikkje blei studert då koplinga og einingsregelen blei forbetra. Målet var 85 %. Tidlegare målingar: `maling-kvitteringar-for-retting.md` (66,1 %) og `maling-kvitteringar-for-holdout.md` (78,5 %). |
 | `maling-live.md` | Ekte biletlesing med Gemini på alle 20 kvitteringane (`python -m scripts.mal_live`, krev nøkkel) |
 | `sikkerheit.md` | Rapporten frå sikkerheitsagenten, med stadfesta rettingar (story 6.2) |
 | `brukar-01.md` til `brukar-20.md`, `testbrukarar-samandrag.md` | 20 KI-testbrukarar som brukte appen samtidig (story 6.3) |
