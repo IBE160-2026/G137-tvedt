@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-14-2026 23:30
-last_updated: 12-15-2026 00:41
+last_updated: 12-15-2026 02:13
 project: G137-tvedt
 project_key: NOKEY
 tracking_system: file-system
@@ -41,13 +41,13 @@ development_status:
   1-3-tom-lagerside-og-isolasjonstest: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1-varekatalog-med-minst-200-daglegvarer: done
   2-2-leggje-til-vare-manuelt: done
   2-3-lageroversikt-med-lite-no-kategoriar-og-søk: done
   2-4-endre-slette-og-setje-grense-for-ei-vare: done
   2-5-demobrukar-for-sensor: done
-  2-6-kvalitetsport-etter-epic-2: in-progress
+  2-6-kvalitetsport-etter-epic-2: done
   epic-2-retrospective: optional
 
   epic-3: done
@@ -63,21 +63,21 @@ development_status:
   4-3-smtp-og-feil-ved-sending: done
   epic-4-retrospective: optional
 
-  epic-5: in-progress
+  epic-5: done
   5-1-kople-kvitteringstekst-til-vare-og-mengd: done
   5-2-testsett-med-20-kvitteringar: done
   5-3-laste-opp-kvittering: done
   5-4-godkjenningsskjerm: done
   5-5-godkjenne-kvittering: done
   5-6-live-tolking-med-gemini-stoppklosse: done
-  5-7-kvalitetsport-etter-epic-5: in-progress
+  5-7-kvalitetsport-etter-epic-5: done
   epic-5-retrospective: optional
 
   epic-6: in-progress
-  6-1-måling-av-kvitteringstolkinga: backlog
-  6-2-sikkerheitsgjennomgang: backlog
-  6-3-20-testbrukarar-samtidig: backlog
-  6-4-readme-og-køyring-frå-rein-klone: backlog
-  6-5-sluttkontroll-og-retrospektiv: backlog
+  6-1-måling-av-kvitteringstolkinga: done
+  6-2-sikkerheitsgjennomgang: done
+  6-3-20-testbrukarar-samtidig: done
+  6-4-readme-og-køyring-frå-rein-klone: done
+  6-5-sluttkontroll-og-retrospektiv: done
   6-6-velje-mellom-nynorsk-og-bokmål-valfri-berre-ved-ekstra-tid: backlog
   epic-6-retrospective: optional
