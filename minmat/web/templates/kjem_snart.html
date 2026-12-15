@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block tittel %}Kjem snart{% endblock %}
+{% block tittel %}{{ t("Kjem snart") }}{% endblock %}
 {% block innhald %}
-<div class="kort tomt"><p>{{ melding }}</p><a class="knapp knapp--sekundaer" href="/lager">Til lageret</a></div>
+<div class="kort tomt"><p>{{ t(melding) }}</p><a class="knapp knapp--sekundaer" href="/lager">{{ t("Til lageret") }}</a></div>
 {% endblock %}

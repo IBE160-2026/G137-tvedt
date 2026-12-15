@@ -17,7 +17,7 @@ from minmat.porter import ForbrukForslag
 MAKS_TEKST = 500  # B13
 VAG_SIKKERHEIT = 0.5
 
-_VERB = r"(?:eg\s+)?(?:brukte|brukt|bruka|åt|et|spiste|drakk|drikk|tok|laga|kokte|bakte)"
+_VERB = r"(?:eg\s+|jeg\s+)?(?:brukte|brukt|bruka|åt|et|spiste|spist|drakk|drikk|tok|laga|laget|kokte|bakte)"  # 6.6: bokmål
 _EINING = r"(?:g|gram|kg|kilo|ml|cl|dl|l|liter|stk|stykk|pk|pakke|pakkar|pakker)"
 _TAL = r"\d+(?:[.,]\d{1,3})?"
 _TALORD = {
@@ -27,6 +27,8 @@ _TALORD = {
 _VAGE = (
     "litt", "noko", "nokre", "noen", "ein del", "mykje", "masse", "ein bit", "eit stykke",
     "ei skive", "ein skvett", "ein klatt",
+    # 6.6: bokmål
+    "noe", "en del", "mye", "en bit", "et stykke", "en skive", "en skvett", "en klatt",
 )
 
 # K1: måleord gjer mengda vag («ein bit ost» er ikkje 1 kg ost)
@@ -55,6 +57,10 @@ _NULL = (
     re.compile(r"^(?:eg\s+er\s+)?ferdig\s+med\s+(?P<vare>.+)$"),
     re.compile(r"^(?:eg\s+er\s+)?tom\s+for\s+(?P<vare>.+)$"),
     re.compile(r"^(?P<vare>.+?)\s+(?:er\s+)?(?:brukt\s+opp|gjekk\s+tom|tok\s+slutt)$"),
+    # 6.6: bokmål («jeg er ferdig med melka», «jeg er tom for egg», «melka gikk tom»)
+    re.compile(r"^jeg\s+er\s+ferdig\s+med\s+(?P<vare>.+)$"),
+    re.compile(r"^jeg\s+er\s+tom\s+for\s+(?P<vare>.+)$"),
+    re.compile(r"^(?P<vare>.+?)\s+gikk\s+tom$"),
 )
 
 # Omrekning til basiseininga i milli: (basiseining, deling). 200 g = 200000 / 1000 = 200 milli-kg.
