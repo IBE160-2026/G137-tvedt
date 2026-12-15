@@ -10,6 +10,6 @@
 - [x] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — story 6.2: sikkerheitsagent (Opus), rettingar og stadfesting (løst 2026-12-15)
 - [x] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — story 6.3: skript med 20 samtidige testbrukarar (oppdater promptfila) (løst 2026-12-15)
 - [x] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — story 6.4 og 6.5: README med tal, rein klone, sluttkontroll og retrospektiv (løst 2026-12-15)
-- [ ] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — rapport (.md på WISEflow 15.12.): syntetiske kvitteringar, katalogtillegg etter innsyn, SM-2 under 85 % (tekst 77,5/78,5 %, live 62,3/70,2 %), og tema frå retrospektiven (KI-styring, tidsbruk, kvalitetssikring, etikk)
-- [ ] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — story 6.6 bokmål (valfri, berre ved ekstra tid)
+- [ ] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — rapport (.md på WISEflow 15.12.): syntetiske kvitteringar, katalogtillegg etter innsyn, SM-2 under 85 % (tekst 83,7 %, kontrollsett 79,4 %, live 62,3/70,2 %), hold-out-metoden, og tema frå retrospektiven (KI-styring, tidsbruk, kvalitetssikring, etikk)
+- [x] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — story 6.6 bokmål (valfri, berre ved ekstra tid) (løst 2026-12-15)
 - [ ] 2026-12-15 [minmat-v1](998-2026-12-15-00-15-49-minmat-v1.md) — utsette punkt før publisering: sjå `_bmad-output/implementation-artifacts/deferred-work.md`
