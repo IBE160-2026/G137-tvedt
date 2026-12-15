@@ -114,6 +114,8 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 | `kodegjennomgang.md` | Samla kodegjennomgang (story 2.6 og 5.7) |
 | `rein-klone.md` | Køyring frå rein klone etter denne README-en (story 6.4): ca. 1 min 40 s frå klone til varsel |
 | `etter-retting/` | Dei 20 testbrukarane køyrde på nytt etter alle rettingar: 0 FEIL, F8 120/120 |
+| `sikkerheit-https.md` | Sikkerheitstest runde 2 over HTTPS: 0 kritiske, høge eller middels funn, rettingar stadfesta |
+| `https/` | Dei 20 testbrukarane køyrde samtidig over HTTPS: 0 FEIL, F8 20 av 20 |
 | `promptar/` | Promptane til alle KI-agentane som laga katalog, testdata og kode, og som testa appen |
 
 ## Kjende avgrensingar

@@ -155,7 +155,7 @@ Alle 14 pakkane er låste til eksakte versjonar, no også `cryptography==51.0.1`
 ## 5. Stadfesting av rettingar
 
 
-Stadfesta 2026-12-15 ca. kl. 04:25 av orkestratoren (Claude), ikkje av sikkerheitsagenten. Kommandoane under blei køyrde mot ein ny HTTPS-instans med rettingane (`uvicorn … --host 127.0.0.1 --port 8443 --ssl-ciphers "ECDHE+AESGCM:ECDHE+CHACHA20"`). Rettingane er godkjende av Magnus.
+Stadfesta 2026-12-15 ca. kl. 04:15 av orkestratoren (Claude), ikkje av sikkerheitsagenten. Kommandoane under blei køyrde mot ein ny HTTPS-instans med rettingane (`uvicorn … --host 127.0.0.1 --port 8443 --ssl-ciphers "ECDHE+AESGCM:ECDHE+CHACHA20"`). Rettingane er godkjende av Magnus.
 
 | ID | Status | Bevis |
 | --- | --- | --- |

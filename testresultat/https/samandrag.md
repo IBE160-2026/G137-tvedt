@@ -1,6 +1,6 @@
 # Testbrukarar over HTTPS (story 6.3, tredje køyring)
 
-Køyrd 2026-12-15 ca. kl. 04:25 med `python -m scripts.testbrukarar --url https://127.0.0.1:8443 --ut testresultat/https --cacert sertifikat/minmat-sertifikat.pem` mot HTTPS-instansen (sjølvsignert sertifikat, TLS 1.3, `HTTPS_ONLY=true`) med alle rettingar.
+Køyrd 2026-12-15 ca. kl. 04:15 med `python -m scripts.testbrukarar --url https://127.0.0.1:8443 --ut testresultat/https --cacert sertifikat/minmat-sertifikat.pem` mot HTTPS-instansen (sjølvsignert sertifikat, TLS 1.3, `HTTPS_ONLY=true`) med alle rettingar.
 
 | | Resultat |
 | --- | --- |
