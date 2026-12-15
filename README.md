@@ -64,16 +64,19 @@ Standardkøyringa over er HTTP, og det held lokalt. Vil du ha kryptert trafikk, 
 ```bash
 python -m scripts.lag_sertifikat          # lagar sertifikat/ for localhost, 127.0.0.1 og IP-adressa di
 # Windows (PowerShell):
-$env:HTTPS_ONLY="true"; uvicorn minmat.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem
+$env:HTTPS_ONLY="true"; uvicorn minmat.main:app --host 127.0.0.1 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem --ssl-ciphers "ECDHE+AESGCM:ECDHE+CHACHA20"
 # Mac/Linux:
-HTTPS_ONLY=true uvicorn minmat.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem
+HTTPS_ONLY=true uvicorn minmat.main:app --host 127.0.0.1 --port 8443 --ssl-keyfile sertifikat/minmat-nokkel.pem --ssl-certfile sertifikat/minmat-sertifikat.pem --ssl-ciphers "ECDHE+AESGCM:ECDHE+CHACHA20"
 ```
 
-Opne <https://127.0.0.1:8443>, eller `https://<IP-adressa di>:8443` frå mobilen.
+Opne <https://127.0.0.1:8443>.
+
+**Mobiltest på eige nett:** Byt `--host 127.0.0.1` med `--host 0.0.0.0` og opne `https://<IP-adressa di>:8443` på mobilen. Då kan *alle* på same nettverk nå appen, og demopassordet står offentleg i denne README-en. Gjer det berre på eit nett du stolar på, og ikkje med demodata du ikkje vil dele (HTTPS-2).
 
 - Trafikken blir kryptert med TLS 1.3, og sesjonskapselen får `Secure` (`HTTPS_ONLY=true`).
 - Nettlesaren åtvarar **første gong** («Tilkoplinga er ikkje privat»), fordi sertifikatet er sjølvsignert og ikkje utstedt av ein kjend instans. Vel «Avansert → Fortset». Eit klarert sertifikat utan åtvaring krev eit domene og publisering, og det er utanfor v1.
 - `sertifikat/` og `*.pem` står i `.gitignore`. Den private nøkkelen blir aldri committa.
+- `--ssl-ciphers` avgrensar TLS 1.2 til moderne chiffer (ECDHE med AES-GCM eller ChaCha20). TLS 1.3 blir brukt når nettlesaren støttar det (HTTPS-5).
 
 ## Testmodus og live-modus
 
@@ -123,7 +126,8 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 - **Registreringa seier ifrå når ei e-postadresse alt finst.** Det er eit kjent kompromiss for brukarvennlegheit. Innlogginga avslører ikkje om ein konto finst.
 - **I live-modus blir kvitteringsbilete sende til Google Gemini.** Unngå bilete med personopplysningar. Appen fjernar lange siffersekvensar (t.d. kortnummer) frå svaret.
 - **HTTP er standard lokalt.** Opnar du appen frå mobilen via `http://<IP-adressa til PC-en>:8000`, går passord og sesjonskapsel ukryptert over nettverket. Bruk «Køyr med HTTPS» over for kryptert trafikk (SEC-2). Ved publisering trengst eit klarert sertifikat.
-- Vern mot forfalska skjema (CSRF) er sjekk av `Origin`/`Referer` og `SameSite=Lax`, ikkje eigne token. Ingen GET-ruter endrar data.
+- Vern mot forfalska skjema (CSRF) er sjekk av `Origin`/`Referer` mot `Host` og `SameSite=Lax`, ikkje eigne token. Ingen GET-ruter endrar data. Bak ein proxy må `Host` vere sett rett (HTTPS-4).
+- Sesjonskapselen er signert, ikkje kryptert. Innhaldet (brukar-ID og målform) kan lesast, men ikkje endrast. Han inneheld ingen hemmelegheiter (HTTPS-6).
 - Ein sesjonskapsel er gyldig til han går ut (14 dagar), også etter utlogging (SEC-4). Innloggingssperra kan misbrukast til å låse ute andre ein kort periode (SEC-5). Begge er dokumenterte i `testresultat/sikkerheit.md`.
 
 ## Korleis prosjektet blei til

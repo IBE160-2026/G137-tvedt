@@ -66,7 +66,8 @@ def tekst_til_milli(tekst: str) -> int | None:
 
 
 def rydd(s: str) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", " ", s or "")).replace("\xa0", " ").strip()
+    s = re.sub(r'<span class="ikon[^"]*"[^>]*>.*?</span>', "", s or "", flags=re.S)  # ikon er pynt (design)
+    return html.unescape(re.sub(r"<[^>]+>", " ", s)).replace("\xa0", " ").strip()
 
 
 def kort(s: str, n: int = 160) -> str:
@@ -674,10 +675,13 @@ def steg_utlogging(b: Brukar) -> bool:
     return False
 
 
+VERIFISER: bool | str = True  # sett frå --cacert (HTTPS-7)
+
+
 def køyr_brukar(nn: int, url: str, bro: Bro) -> Brukar:
     b = Brukar(nn=nn, url=url)
     b.epost = f"testbrukar{nn:02d}-{secrets.token_hex(4)}@minmat.test"
-    b.klient = httpx.Client(base_url=url, timeout=90, follow_redirects=False)
+    b.klient = httpx.Client(base_url=url, timeout=90, follow_redirects=False, verify=VERIFISER)
     t0 = time.time()
     try:
         bro.vent("start")
@@ -785,7 +789,11 @@ def main() -> int:
     ap.add_argument("--ut", default="testresultat")
     ap.add_argument("--samanstilling", help="Skriv markdown-samanstillinga til denne fila i tillegg til stdout")
     ap.add_argument("--json", help="Skriv råresultat som JSON til denne fila")
+    ap.add_argument("--cacert", help="Sertifikat å stole på ved HTTPS, t.d. sertifikat/minmat-sertifikat.pem")
     a = ap.parse_args()
+    global VERIFISER
+    if a.cacert:
+        VERIFISER = a.cacert  # HTTPS-7: stol på det sjølvsignerte sertifikatet
     ut = Path(a.ut)
     ut.mkdir(parents=True, exist_ok=True)
     bro = Bro(ANTAL)
