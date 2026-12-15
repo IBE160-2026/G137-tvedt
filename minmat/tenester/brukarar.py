@@ -35,10 +35,21 @@ _VANLEGE = {
 }
 
 
-def er_svakt(passord: str) -> bool:
-    """SEC-1: vanleg/lekt passord, eller passord med berre eitt eller to ulike teikn (t.d. «abababab»)."""
+_ORD_OG_AARSTAL = re.compile(r"^[a-zæøå]+[._-]?(19|20)\d{2}[!.]?$")
+
+
+def er_svakt(passord: str, epost: str = "") -> bool:
+    """SEC-1: passordet er svakt når det
+    - står på lista over vanlege eller lekte passord,
+    - har berre eitt eller to ulike teikn (t.d. «abababab»),
+    - er eit ord pluss årstal (t.d. «passord2026», «sommar2025»), eller
+    - inneheld namnet framfor @ i e-postadressa (t.d. «ingrid123» for ingrid@…).
+    """
     p = (passord or "").lower()
-    return p in _VANLEGE or len(set(p)) <= 2
+    if p in _VANLEGE or len(set(p)) <= 2 or _ORD_OG_AARSTAL.match(p):
+        return True
+    namn = (epost or "").split("@")[0].lower()
+    return len(namn) >= 3 and namn in p
 
 
 def _sjekk_passord(passord: str) -> bytes:
@@ -55,7 +66,7 @@ def registrer(okt: Session, epost: str, passord: str) -> Brukar:
     if len(passord or "") < MIN_PASSORD:
         raise DomeneFeil(tekstar.PASSORD_KORT)
     data = _sjekk_passord(passord)
-    if er_svakt(passord):
+    if er_svakt(passord, epost):
         raise DomeneFeil(tekstar.PASSORD_SVAKT)
     if okt.scalar(select(Brukar).where(Brukar.epost == epost)):
         raise DomeneFeil(tekstar.EPOST_FINST)

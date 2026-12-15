@@ -18,6 +18,17 @@ Dei viktigaste funna gjeld innlogging og transport. Svake og lekne passord blir 
 
 `pip-audit`: ingen kjende sårbarheiter i `requirements.txt`.
 
+**Status etter retting (stadfesta 2026-12-15 mot `11255ac` på `http://127.0.0.1:8771`, sjå seksjon 5):**
+
+| Status | Funn |
+|---|---|
+| Stadfesta retta | SEC-2 (så langt det let seg gjere lokalt), SEC-3, SEC-6, SEC-7, SEC-8, SEC-9, SEC-10 |
+| Delvis retta | SEC-1 (lita blokkliste, passord lik e-post blir godteke), SEC-11 (opplasting utan `Content-Length` blir framleis lesen heilt) |
+| Dokumentert avgrensing | SEC-4, SEC-5 (uendra åtferd, står i README under «Kjende avgrensingar») |
+| Ikkje retta | – |
+
+Ingen middels funn står att uretta. Sjekken av opphav stoppar ikkje vanlege skjema frå same side (innlogging, vare, forbruk og opplasting gav 303). Restpunkta er låge og kan førast som åpne punkt.
+
 **Tilråding for rettinga no:** SEC-1 (blokkliste og demopassord), SEC-3 (Origin-sjekk), SEC-6 (500-feil) og SEC-7 (tryggleikshovud) er små og avgrensa endringar. SEC-2 blir retta no med dokumentasjon og eit konfigurerbart `https_only`, men sjølve HTTPS høyrer til publisering. Resten kan førast som åpne punkt.
 
 ## 2. Funn
@@ -170,18 +181,27 @@ Alle 13 pakkar er låste til eksakte versjonar i `requirements.txt` (fastapi 0.1
 
 ## 5. Stadfesting av rettingar
 
-_Fylt ut når rettingane blir sjekka på nytt._
+Dato: 2026-12-15. Sjekka mot commit `11255ac` (rettingane kom i `7ca73ac` og `11255ac`), med appen køyrande på `http://127.0.0.1:8771` (`AI_MODE=mock`, `EMAIL_MODE=log`, eigen database). Same angrep som i seksjon 2 blei køyrde på nytt med skriptet `sikkerheit2/stadfest.py` i scratchpad (utdata i `sikkerheit2/ut1.txt`). Det som berre gjeld live-KI, SMTP eller oppstart, er stadfesta med kodelesing og `pytest tests/test_sikkerheit.py tests/test_ki_gemini.py` (16 relevante testar grøne). Ingen kode er endra.
 
 | ID | Retta i commit | Stadfesta (test og svar) | Status |
 |---|---|---|---|
-| SEC-1 | | | |
-| SEC-2 | | | |
-| SEC-3 | | | |
-| SEC-4 | | | |
-| SEC-5 | | | |
-| SEC-6 | | | |
-| SEC-7 | | | |
-| SEC-8 | | | |
-| SEC-9 | | | |
-| SEC-10 | | | |
-| SEC-11 | | | |
+| SEC-1 | `7ca73ac` (`11255ac`: docstring) | Registrering med `12345678`, `password`, `aaaaaaaa`, `demo1234`, `abababab`, `Password1` → 400 «Passordet er for vanleg». Men `qwerty12`, `passord2026` og passord lik e-postadressa → 303. Demopassordet er no `MinMat-demo-2026` | Delvis |
+| SEC-2 | `7ca73ac` | `HTTPS_ONLY` finst i `config.py`, `.env.example` og README; `test_sec2_https_only_kan_slaast_paa` grøn. Standard er framleis `false`: `Set-Cookie: …; httponly; samesite=lax` utan `Secure`. README åtvarar mot HTTP via lokal IP | Stadfesta retta (for lokal versjon; HTTPS ved publisering) |
+| SEC-3 | `7ca73ac` | `POST /vare/1` med `Origin: http://evil.example`, `http://127.0.0.1:9999`, `null`, `http://localhost:8771` og `Referer: http://127.0.0.1:9999/…` → 403 på alle, og beholdninga blei ikkje endra. `POST /vare/1/slett` frå `:9999` → 403. Same opphav → 303 | Stadfesta retta |
+| SEC-4 | – | Logg inn, ta vare på kapselen, logg ut (303), `GET /lager` med gammal kapsel → 200 | Dokumentert avgrensing |
+| SEC-5 | – | 6 feil forsøk, deretter rett passord → 400 «for mange forsøk». Inga sperre per IP | Dokumentert avgrensing |
+| SEC-6 | `7ca73ac`, `11255ac` (logging) | `beholdning`/`mengd` på 5000 siffer → 400; `1234567890` → 400. `GET /vare/`, `/kvittering/`, `/innboks/` og `POST /forbruk/angre/` med 20 siffer → 404; `vare_id` på 30 siffer i `/forbruk/stadfest` → 404. Ingen traceback i serverloggen, berre `WARNING … OverflowError på …` | Stadfesta retta |
+| SEC-7 | `7ca73ac` | `GET /lager` har `Content-Security-Policy: default-src 'self'; … frame-ancestors 'none'; base-uri 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`. Malane har ingen inline `style`/`script`, så CSP-en bryt ingenting | Stadfesta retta (sjå merknad 2) |
+| SEC-8 | `7ca73ac` | `ki_gemini.py`: instruksen går no i `GenerateContentConfig(system_instruction=…)`, berre bildet/meldinga i `contents`. README seier at bilete blir sende til Google i live-modus. `test_ki_gemini.py` grøn | Stadfesta retta (kode og test; live ikkje køyrt) |
+| SEC-9 | `7ca73ac`, `11255ac` (K6) | `rydd_gamle_bilete` slettar no bilete til ikkje-godkjende kvitteringar eldre enn 24 timar og foreldrelause filer i `uploads/`; køyrer ved oppstart. `test_sec9_gamle_ikkje_godkjende_bilete_blir_sletta` grøn | Stadfesta retta (kode og test) |
+| SEC-10 | `7ca73ac` | `epost_smtp.py` kastar feil når tenaren ikkje tilbyr STARTTLS, og brukar `SMTP_SSL` på port 465. `test_sec10_smtp_utan_starttls_sender_ikkje` grøn | Stadfesta retta (kode og test) |
+| SEC-11 | `7ca73ac` | `POST /skann` på 11 MB → 413 på 0,02 s, 100 MB → 413 på 0,12 s (før var det 400 etter 1,1 s). Men same opplasting med `Transfer-Encoding: chunked` (utan `Content-Length`): 11 MB → 400 på 0,12 s, 100 MB → 400 på 0,64 s, altså blir heile kroppen framleis lesen | Delvis |
+
+**Ingenting nytt er opna (sjekk av vanleg bruk):** Med `Origin` eller `Referer` frå same side gav `POST /logg-inn`, `/lager/ny`, `/vare/1`, `/forbruk`, `/logg-ut` og `/skann` (ekte kvittering 01) alle 303 som før. Skjema frå nettlesaren blir altså ikkje stoppa. Ingen nye 500-feil i serverloggen under heile køyringa.
+
+**Merknader:**
+1. **SEC-1, rest:** Blokklista har 56 passord (forslaget var om lag 10 000), og passord lik e-postadressa eller lokaldelen blir ikkje avvist. Låg risiko så lenge appen berre lyttar på 127.0.0.1. Tilråding: større liste frå SecLists og sjekk mot e-post. Demopassordet står framleis i README med vilje.
+2. **SEC-7, rest:** Svar som mellomlaget sjølv lagar (403 ved framandt opphav, 413 ved for stor fil), manglar tryggleikshovuda fordi dei blir returnerte før hovuda blir sette. Det er rein tekst utan innhald frå brukaren, så risikoen er ubetydeleg.
+3. **SEC-3, rest:** POST utan både `Origin` og `Referer` blir sleppt gjennom (303). Moderne nettlesarar sender alltid `Origin` på POST frå ei anna side, så dette gjeld berre svært gamle nettlesarar. Saman med `SameSite=Lax` er vernet godt nok for ein lokal app.
+4. **SEC-3, ved publisering:** Sjekken samanliknar `Origin` med skjema og vert frå førespurnaden. Bak ein omvend proxy med HTTPS må uvicorn få rett skjema (`--proxy-headers` og `--forwarded-allow-ips`), elles blir alle POST-ar avviste med 403 fordi `https://…` ikkje er lik `http://…`. Det er ei driftsfelle, ikkje eit sikkerheitshol.
+5. **SEC-11, rest:** Ein innlogga brukar med eit skript kan framleis sende store opplastingar med `chunked`-overføring, som blir lagra mellombels før appen avviser dei. Nettlesarar sender alltid `Content-Length` ved skjema. Tilråding: avvis `chunked` på `/skann`, eller tel bytar i ein ASGI-straum og stopp ved 10 MB. Ved publisering kan `client_max_body_size` i proxyen ta dette.

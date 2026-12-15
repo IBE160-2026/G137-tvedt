@@ -37,7 +37,7 @@ class Settings:
     secret_key: str = field(default_factory=lambda: secrets.token_urlsafe(48))
     secret_key_generert: bool = True
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-flash-latest"
+    gemini_model: str = "gemini-3.8-flash"  # L1: stadfesta mot modellista 2026-12-15
     smtp_host: str | None = None
     smtp_port: int = 587
     smtp_user: str | None = None
@@ -93,7 +93,7 @@ def hent_settings(miljø: dict[str, str] | None = None, env_fil: Path | None = N
         email_mode=email_mode,
         database_url=hent("DATABASE_URL", "sqlite:///minmat.db") or "sqlite:///minmat.db",
         gemini_api_key=gemini_key,
-        gemini_model=hent("GEMINI_MODEL", "gemini-flash-latest") or "gemini-flash-latest",
+        gemini_model=hent("GEMINI_MODEL", "gemini-3.8-flash") or "gemini-3.8-flash",
         smtp_host=hent("SMTP_HOST"),
         smtp_port=int(hent("SMTP_PORT", "587") or 587),
         smtp_user=hent("SMTP_USER"),

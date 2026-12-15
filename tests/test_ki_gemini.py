@@ -75,13 +75,13 @@ def test_fr27_kallet_ber_om_json_fra_gemini_model_med_tidsgrense_30_sekund():
     kall = modellar.kall[0]
     assert kall["model"] == MODELL
     assert kall["config"].response_mime_type == "application/json"
-    assert kall["config"].http_options.timeout == 30_000
+    assert kall["config"].http_options.timeout == 60_000
 
 
 def test_fr27_standardklient_har_tidsgrense_30_sekund():
     tolkar = GeminiKiTolkar("nokkel", MODELL)
     klient = tolkar._hent_klient()  # lagar berre klienten, ingen nettverk
-    assert klient._api_client._http_options.timeout == 30_000
+    assert klient._api_client._http_options.timeout == 60_000
 
 
 # --- P1: personopplysningar ---
@@ -244,7 +244,7 @@ def test_s6_tidsgrense_gir_domenefeil_ikkje_krasj():
     tolkar, _ = lag_tolkar(feil=httpx.ReadTimeout("for seint"))
     with pytest.raises(DomeneFeil) as fanga:
         tolkar.les_kvittering(BILDE)
-    assert "30 sekund" in fanga.value.melding
+    assert "60 sekund" in fanga.value.melding
 
 
 def test_s6_nettverksfeil_gir_domenefeil_ikkje_krasj():
@@ -329,3 +329,25 @@ def test_ad6_live_modus_vel_gemini_adapteren():
     ki = hent_ki(request)  # type: ignore[arg-type]
     assert isinstance(ki, GeminiKiTolkar)
     assert ki.model == MODELL
+
+
+
+# --- Live-test med ekte nøkkel 2026-12-15 (L1–L3) ---------------------------------
+
+def test_l1_standardmodell_er_stadfesta_modell(tmp_path):
+    from minmat.config import hent_settings
+    assert hent_settings(miljø={}, env_fil=tmp_path / "x").gemini_model == "gemini-3.8-flash"
+
+
+def test_l2_tidsgrense_60_sekund():
+    from minmat.adapterar import ki_gemini
+    assert ki_gemini.TIDSGRENSE_MS == 60_000
+
+
+def test_l3_antal_blir_fjerna_fraa_teksten():
+    import json
+    from minmat.adapterar.ki_gemini import tolk_kvitteringssvar
+    raa = json.dumps({"linjer": [{"tekst": "2 x TINE LETTMELK 1L", "antal": 2, "sikkerheit": 0.99},
+                                 {"tekst": "-1 X PANT", "antal": -1, "sikkerheit": 0.9}]})
+    linjer = tolk_kvitteringssvar(raa)
+    assert [l.tekst for l in linjer] == ["TINE LETTMELK 1L", "PANT"] and linjer[0].antal == 2

@@ -38,6 +38,13 @@ def _same_opphav(request: Request, url: str) -> bool:
     return f"{del_.scheme}://{del_.netloc}".lower() == f"{request.url.scheme}://{request.url.netloc}".lower()
 
 
+def _med_hovud(svar):
+    """SEC-7: tryggleikshovud på alle svar, også 403/413 frå mellomvaren."""
+    for namn, verdi in TRYGGLEIKSHOVUD.items():
+        svar.headers.setdefault(namn, verdi)
+    return svar
+
+
 def leggtil_sikkerheit(app: FastAPI) -> None:
     @app.middleware("http")
     async def sikkerheit(request: Request, call_next):
@@ -46,14 +53,11 @@ def leggtil_sikkerheit(app: FastAPI) -> None:
             opphav = request.headers.get("origin") or request.headers.get("referer")
             if opphav and not _same_opphav(request, opphav):
                 logger.warning("Avviste %s %s frå framandt opphav %s", request.method, request.url.path, opphav)
-                return HTMLResponse("Førespurnaden kom frå ei anna nettside og blei avvist.", status_code=403)
+                return _med_hovud(HTMLResponse("Førespurnaden kom frå ei anna nettside og blei avvist.", status_code=403))
             lengd = request.headers.get("content-length", "")
             if lengd.isdigit() and int(lengd) > MAKS_OPPLASTING_BYTE:  # SEC-11
-                return HTMLResponse("Fila er for stor. Maks er 10 MB.", status_code=413)
-        svar = await call_next(request)
-        for namn, verdi in TRYGGLEIKSHOVUD.items():
-            svar.headers.setdefault(namn, verdi)
-        return svar
+                return _med_hovud(HTMLResponse("Fila er for stor. Maks er 10 MB.", status_code=413))
+        return _med_hovud(await call_next(request))
 
 
 def lag_app(settings: Settings | None = None) -> FastAPI:

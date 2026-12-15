@@ -55,7 +55,7 @@ EPOST_FINST_IKKJE = "Fann ikkje e-posten."
 
 # Story 5.6: live-tolking med Gemini (agent D)
 KI_UGYLDIG_SVAR = "KI-en gav eit svar som ikkje kunne lesast. Prøv igjen, eller registrer varene manuelt."
-KI_TIDSGRENSE = "KI-en svarte ikkje innan 30 sekund. Prøv igjen, eller registrer varene manuelt."
+KI_TIDSGRENSE = "KI-en svarte ikkje innan 60 sekund. Prøv igjen, eller registrer varene manuelt."
 
 
 def ki_modell_finst_ikkje(modell: str, modelliste: str) -> str:

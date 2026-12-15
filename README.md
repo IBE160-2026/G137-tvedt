@@ -27,7 +27,7 @@ Opne <http://127.0.0.1:8000> og logg inn som demobrukaren:
 
 | E-post | Passord |
 | --- | --- |
-| `demo@minmat.no` | `MinMat-demo-2026` |
+| `demo@minmat.no` | `Kjokken-Lager-2026` |
 
 Demobrukaren finst berre i lokale demodata som seed-skriptet lagar. Passordet står her med vilje. Ei ny køyring av `python -m scripts.seed` set demolageret attende til starttilstanden.
 
@@ -65,7 +65,7 @@ Utan `.env` køyrer appen i testmodus. Kopier `.env.example` til `.env` for å e
 | --- | --- | --- |
 | `AI_MODE` | `mock` | `mock` gir lagra KI-svar for eksempelkvitteringane og regelbasert tolking av forbruk. `live` brukar Google Gemini og krev `GEMINI_API_KEY`. |
 | `GEMINI_API_KEY` | – | Gratis nøkkel frå Google AI Studio |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Stadfest namnet i modellista til Google |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Stadfesta 2026-12-15 med ekte nøkkel. `gemini-2.5-flash` står i lista, men gav 404. |
 | `EMAIL_MODE` | `log` | `log` viser e-post i Innboks i appen. `smtp` sender ekte e-post. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | – | Berre for `EMAIL_MODE=smtp` |
 | `DATABASE_URL` | `sqlite:///minmat.db` | SQLite-fil |

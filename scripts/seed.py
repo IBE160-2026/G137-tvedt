@@ -1,6 +1,6 @@
 """Demobrukar for sensor (story 2.5, FR-24): `python -m scripts.seed`.
 
-Lagar `demo@minmat.no` med passordet `MinMat-demo-2026` og eit kjent lager. Ei ny køyring set
+Lagar `demo@minmat.no` med passordet `Kjokken-Lager-2026` og eit kjent lager. Ei ny køyring set
 demolageret attende til same tilstand og rører ikkje andre brukarar (B15).
 Kontoen finst berre i lokale demodata.
 """
@@ -26,7 +26,7 @@ from minmat.domene.mengd import les_mengd
 from minmat.tenester import lager
 
 DEMO_EPOST = "demo@minmat.no"
-DEMO_PASSORD = "MinMat-demo-2026"  # SEC-1: ikkje på lister over lekte passord
+DEMO_PASSORD = "Kjokken-Lager-2026"  # SEC-1: ikkje på lister over lekte passord
 
 # (katalog-id, reservenamn, kategori, eining, beholdning, grense).
 # Reservenamnet blir brukt når katalogvara ikkje finst.
