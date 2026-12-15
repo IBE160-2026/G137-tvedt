@@ -1,26 +1,26 @@
 {% extends "base.html" %}
-{% block tittel %}Forbruk{% endblock %}
+{% block tittel %}{{ t("Forbruk") }}{% endblock %}
 {% block innhald %}
-<h1>Forbruk</h1>
+<h1>{{ t("Forbruk") }}</h1>
 <form class="kort skjema" method="post" action="/forbruk" novalidate>
   <div class="felt">
-    <label for="tekst">Kva har du brukt?</label>
+    <label for="tekst">{{ t("Kva har du brukt?") }}</label>
     <input id="tekst" name="tekst" type="text" maxlength="500" autocomplete="off" value="{{ tekst }}"
-           placeholder="brukte 2 egg" {% if feil %}aria-invalid="true" aria-describedby="tekst-feil"{% endif %}>
-    {% if feil %}<p class="feltfeil" id="tekst-feil">{{ feil }}</p>{% endif %}
+           placeholder="{{ t('brukte 2 egg') }}" {% if feil %}aria-invalid="true" aria-describedby="tekst-feil"{% endif %}>
+    {% if feil %}<p class="feltfeil" id="tekst-feil">{{ t(feil) }}</p>{% endif %}
   </div>
-  <button class="knapp {% if stadfesting %}knapp--sekundaer{% else %}knapp--primaer{% endif %} knapp--full" type="submit">Registrer</button>
+  <button class="knapp {% if stadfesting %}knapp--sekundaer{% else %}knapp--primaer{% endif %} knapp--full" type="submit">{{ t("Registrer") }}</button>
 </form>
 
 {% if stadfesting %}
 <form class="kort skjema stadfesting" method="post" action="/forbruk/stadfest">
   <p class="stadfesting__melding">«{{ stadfesting.tekst }}»</p>
-  <p class="stadfesting__grunn" role="status">{{ stadfesting.grunn }}</p>
+  <p class="stadfesting__grunn" role="status">{{ t(stadfesting.grunn) }}</p>
   <input type="hidden" name="tekst" value="{{ stadfesting.tekst }}">
   <div class="felt">
-    <label for="vare_id">Vare</label>
+    <label for="vare_id">{{ t("Vare") }}</label>
     <select id="vare_id" name="vare_id" required>
-      {% if stadfesting.vare_id is none %}<option value="" disabled selected>Vel vare</option>{% endif %}
+      {% if stadfesting.vare_id is none %}<option value="" disabled selected>{{ t("Vel vare") }}</option>{% endif %}
       {% for kategori, varer in stadfesting.kandidatar|groupby("kategori") %}
       <optgroup label="{{ kategori }}">
         {% for v in varer %}
@@ -32,16 +32,16 @@
   </div>
   {% if stadfesting.sett_til_null %}
   <input type="hidden" name="sett_til_null" value="true">
-  <p>Vara blir sett til 0.</p>
+  <p>{{ t("Vara blir sett til 0.") }}</p>
   {% else %}
   <div class="felt">
-    <label for="mengd">Mengd (i eininga til vara)</label>
+    <label for="mengd">{{ t("Mengd (i eininga til vara)") }}</label>
     <input id="mengd" name="mengd" type="text" inputmode="decimal" value="{{ stadfesting.mengd }}" required>
   </div>
   {% endif %}
   <div class="rad">
-    <button class="knapp knapp--primaer" type="submit">Stadfest</button>
-    <a class="knapp knapp--sekundaer" href="/forbruk">Avbryt</a>
+    <button class="knapp knapp--primaer" type="submit">{{ t("Stadfest") }}</button>
+    <a class="knapp knapp--sekundaer" href="/forbruk">{{ t("Avbryt") }}</a>
   </div>
 </form>
 {% elif siste_forbruk %}
@@ -49,27 +49,27 @@
 <div class="kort siste-hending">
   <span>✓ {{ h.vare.namn }}: −{{ h.trekt_milli|tal }} {{ h.vare.eining }} <span class="meta">«{{ h.tekst }}»</span></span>
   <form method="post" action="/forbruk/angre/{{ h.id }}">
-    <button class="knapp knapp--sekundaer" type="submit">Angre</button>
+    <button class="knapp knapp--sekundaer" type="submit">{{ t("Angre") }}</button>
   </form>
 </div>
 {% endif %}
 
 <details class="seksjon doeme-seksjon">
-  <summary>Døme på meldingar</summary>
+  <summary>{{ t("Døme på meldingar") }}</summary>
   <div class="seksjon__inni">
     <ul class="doeme">
-      <li>brukte 2 egg</li>
-      <li>åt 1 banan</li>
-      <li>brukte 200 g ost</li>
-      <li>brukte 3 dl lettmjølk</li>
-      <li>drakk opp mjølka</li>
-      <li>ferdig med smøret</li>
-      <li>brukte litt ost</li>
+      <li>{{ t("brukte 2 egg") }}</li>
+      <li>{{ t("åt 1 banan") }}</li>
+      <li>{{ t("brukte 200 g ost") }}</li>
+      <li>{{ t("brukte 3 dl lettmjølk") }}</li>
+      <li>{{ t("drakk opp mjølka") }}</li>
+      <li>{{ t("ferdig med smøret") }}</li>
+      <li>{{ t("brukte litt ost") }}</li>
     </ul>
   </div>
 </details>
 <details class="seksjon">
-  <summary>Siste forbruk ({{ siste_forbruk|length }})</summary>
+  <summary>{{ t("Siste forbruk") }} ({{ siste_forbruk|length }})</summary>
   <div class="seksjon__inni">
     {% include "_siste_forbruk.html" %}
   </div>

@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% block tittel %}{{ vare.namn }}{% endblock %}
 {% block innhald %}
-<p><a href="/lager">← Til lageret</a></p>
+<p><a href="/lager">{{ t("← Til lageret") }}</a></p>
 <h1>{{ vare.namn }}</h1>
-<p class="meta">{{ vare.kategori }} · {{ vare|mengd }}{% if lita %} · <span class="merke merke--lita">lita</span>{% endif %}</p>
+<p class="meta">{{ vare.kategori }} · {{ vare|mengd }}{% if lita %} · <span class="merke merke--lita">{{ t("lita") }}</span>{% endif %}</p>
 <form class="kort skjema" method="post" action="/vare/{{ vare.id }}" novalidate>
   <div class="felt">
-    <label for="beholdning">Beholdning ({{ vare.eining }})</label>
+    <label for="beholdning">{{ t("Beholdning ({eining})", eining=vare.eining) }}</label>
     <input id="beholdning" name="beholdning" type="text" inputmode="decimal" value="{{ skjema.beholdning }}">
-    {% if feil and feil.felt == "beholdning" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+    {% if feil and feil.felt == "beholdning" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
   </div>
   <div class="felt">
-    <label for="grense">Grense ({{ vare.eining }})</label>
+    <label for="grense">{{ t("Grense ({eining})", eining=vare.eining) }}</label>
     <input id="grense" name="grense" type="text" inputmode="decimal" value="{{ skjema.grense }}">
-    <p class="meta">Vara er lita når beholdninga er lik eller under grensa.</p>
-    {% if feil and feil.felt == "grense" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+    <p class="meta">{{ t("Vara er lita når beholdninga er lik eller under grensa.") }}</p>
+    {% if feil and feil.felt == "grense" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
   </div>
-  <button class="knapp knapp--primaer knapp--full" type="submit">Lagre</button>
+  <button class="knapp knapp--primaer knapp--full" type="submit">{{ t("Lagre") }}</button>
 </form>
-<a class="knapp knapp--fare" href="/vare/{{ vare.id }}/slett">Slett vara</a>
+<a class="knapp knapp--fare" href="/vare/{{ vare.id }}/slett">{{ t("Slett vara") }}</a>
 {% endblock %}

@@ -8,6 +8,9 @@ from zoneinfo import ZoneInfo
 from fastapi import Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
+from jinja2 import pass_context
+
+from minmat import omsetjing
 
 from minmat.domene.mengd import formater_mengd, formater_tal
 
@@ -28,6 +31,23 @@ def _oslo_tid(tid) -> str:
 malar.env.filters["mengd"] = lambda vare: formater_mengd(vare.beholdning_milli, vare.eining)
 malar.env.filters["tal"] = formater_tal
 malar.env.filters["oslotid"] = _oslo_tid
+
+
+def malform(request: Request) -> str:
+    """Målforma i sesjonen (story 6.6). Standard er nynorsk."""
+    verdi = request.session.get("malform")
+    return verdi if verdi in omsetjing.MALFORMER else omsetjing.NYNORSK
+
+
+@pass_context
+def _t(kontekst, tekst, **verdiar) -> str:
+    """`{{ t("Nynorsk tekst") }}` i malane. Flash- og feilmeldingar frå tekstar.py går òg gjennom her."""
+    request = kontekst.get("request")
+    return omsetjing.t(tekst, malform(request) if request is not None else omsetjing.NYNORSK, **verdiar)
+
+
+malar.env.globals["t"] = _t
+malar.env.globals["malform"] = malform
 
 
 def flash(request: Request, tekst: str) -> None:

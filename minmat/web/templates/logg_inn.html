@@ -1,18 +1,18 @@
 {% extends "base.html" %}
-{% block tittel %}Logg inn{% endblock %}
+{% block tittel %}{{ t("Logg inn") }}{% endblock %}
 {% block innhald %}
-<h1>Logg inn</h1>
+<h1>{{ t("Logg inn") }}</h1>
 <form class="kort skjema" method="post" action="/logg-inn" novalidate>
   <div class="felt">
-    <label for="epost">E-post</label>
+    <label for="epost">{{ t("E-post") }}</label>
     <input id="epost" name="epost" type="email" autocomplete="username" value="{{ epost }}" required>
   </div>
   <div class="felt">
-    <label for="passord">Passord</label>
+    <label for="passord">{{ t("Passord") }}</label>
     <input id="passord" name="passord" type="password" autocomplete="current-password" required>
-    {% if feil %}<p class="feltfeil">{{ feil }}</p>{% endif %}
+    {% if feil %}<p class="feltfeil">{{ t(feil) }}</p>{% endif %}
   </div>
-  <button class="knapp knapp--primaer knapp--full" type="submit">Logg inn</button>
+  <button class="knapp knapp--primaer knapp--full" type="submit">{{ t("Logg inn") }}</button>
 </form>
-<p>Har du ikkje konto? <a href="/registrer">Lag konto</a></p>
+<p>{{ t("Har du ikkje konto?") }} <a href="/registrer">{{ t("Lag konto") }}</a></p>
 {% endblock %}

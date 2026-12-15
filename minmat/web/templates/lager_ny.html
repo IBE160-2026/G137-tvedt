@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block tittel %}Legg til vare{% endblock %}
+{% block tittel %}{{ t("Legg til vare") }}{% endblock %}
 {% block innhald %}
-<p><a href="/lager">← Til lageret</a></p>
-<h1>Legg til vare</h1>
+<p><a href="/lager">{{ t("← Til lageret") }}</a></p>
+<h1>{{ t("Legg til vare") }}</h1>
 <form class="kort skjema" method="post" action="/lager/ny" novalidate>
   <div class="felt">
-    <label for="katalogvare_id">Vare</label>
+    <label for="katalogvare_id">{{ t("Vare") }}</label>
     <select id="katalogvare_id" name="katalogvare_id">
-      <option value="">Vel vare, eller skriv eit eige namn under</option>
+      <option value="">{{ t("Vel vare, eller skriv eit eige namn under") }}</option>
       {% for kategori, varer in katalog %}
       <optgroup label="{{ kategori }}">
         {% for kv in varer %}
@@ -16,32 +16,32 @@
       </optgroup>
       {% endfor %}
     </select>
-    {% if feil and feil.felt == "vare" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+    {% if feil and feil.felt == "vare" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
   </div>
   <fieldset class="eige-vare">
-    <legend>Finst ikkje vara i lista?</legend>
+    <legend>{{ t("Finst ikkje vara i lista?") }}</legend>
     <div class="felt">
-      <label for="namn">Eige namn</label>
+      <label for="namn">{{ t("Eige namn") }}</label>
       <input id="namn" name="namn" type="text" maxlength="120" value="{{ skjema.namn }}">
-      {% if feil and feil.felt == "namn" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+      {% if feil and feil.felt == "namn" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
     </div>
     <div class="felt">
-      <label for="eining">Eining</label>
+      <label for="eining">{{ t("Eining") }}</label>
       <select id="eining" name="eining">
-        <option value="">Vel eining</option>
+        <option value="">{{ t("Vel eining") }}</option>
         {% for e in einingar %}
         <option value="{{ e }}"{% if e == skjema.eining %} selected{% endif %}>{{ e }}</option>
         {% endfor %}
       </select>
-      {% if feil and feil.felt == "eining" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+      {% if feil and feil.felt == "eining" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
     </div>
   </fieldset>
   <div class="felt">
-    <label for="mengd">Mengd</label>
-    <input id="mengd" name="mengd" type="text" inputmode="decimal" value="{{ skjema.mengd }}" placeholder="t.d. 2 eller 0,5">
-    <p class="meta">I eininga til vara. Bruk komma eller punktum.</p>
-    {% if feil and feil.felt == "mengd" %}<p class="feltfeil">{{ feil.melding }}</p>{% endif %}
+    <label for="mengd">{{ t("Mengd") }}</label>
+    <input id="mengd" name="mengd" type="text" inputmode="decimal" value="{{ skjema.mengd }}" placeholder="{{ t('t.d. 2 eller 0,5') }}">
+    <p class="meta">{{ t("I eininga til vara. Bruk komma eller punktum.") }}</p>
+    {% if feil and feil.felt == "mengd" %}<p class="feltfeil">{{ t(feil.melding) }}</p>{% endif %}
   </div>
-  <button class="knapp knapp--primaer knapp--full" type="submit">Legg til</button>
+  <button class="knapp knapp--primaer knapp--full" type="submit">{{ t("Legg til") }}</button>
 </form>
 {% endblock %}

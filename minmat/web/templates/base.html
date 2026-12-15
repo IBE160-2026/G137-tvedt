@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nn">
+<html lang="{{ malform(request) }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,25 +12,32 @@
     <div class="topplinje__inni">
       <a class="topplinje__tittel" href="/lager">MinMat</a>
       {% if brukar %}
-      <nav class="toppmeny" aria-label="Hovudmeny">
+      <nav class="toppmeny" aria-label="{{ t('Hovudmeny') }}">
         {% for sti, namn in [("/lager","Lager"),("/skann","Skann"),("/forbruk","Forbruk"),("/innboks","Innboks")] %}
-        <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}>{{ namn }}</a>
+        <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}>{{ t(namn) }}</a>
         {% endfor %}
       </nav>
-      <form method="post" action="/logg-ut"><button class="lenkjeknapp" type="submit">Logg ut</button></form>
+      <form method="post" action="/logg-ut"><button class="lenkjeknapp" type="submit">{{ t("Logg ut") }}</button></form>
       {% endif %}
+      {% set mf = malform(request) %}
+      <form class="malform" method="post" action="/malform" aria-label="{{ t('Målform') }}">
+        <input type="hidden" name="neste" value="{{ request.url.path }}{% if request.url.query %}?{{ request.url.query }}{% endif %}">
+        <button class="lenkjeknapp" type="submit" name="malform" value="nn" aria-pressed="{{ 'true' if mf == 'nn' else 'false' }}">{% if mf == 'nn' %}<strong>Nynorsk</strong>{% else %}Nynorsk{% endif %}</button>
+        <span aria-hidden="true">|</span>
+        <button class="lenkjeknapp" type="submit" name="malform" value="nb" aria-pressed="{{ 'true' if mf == 'nb' else 'false' }}">{% if mf == 'nb' %}<strong>Bokmål</strong>{% else %}Bokmål{% endif %}</button>
+      </form>
     </div>
   </header>
   <main>
     {% for melding in hent_flash(request) %}
-    <p class="statuslinje" role="status">{{ melding }}</p>
+    <p class="statuslinje" role="status">{{ t(melding) }}</p>
     {% endfor %}
     {% block innhald %}{% endblock %}
   </main>
   {% if brukar %}
-  <nav class="botnmeny" aria-label="Hovudmeny">
+  <nav class="botnmeny" aria-label="{{ t('Hovudmeny') }}">
     {% for sti, namn, ikon in [("/lager","Lager","▣"),("/skann","Skann","◎"),("/forbruk","Forbruk","✎"),("/innboks","Innboks","✉")] %}
-    <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}><span aria-hidden="true">{{ ikon }}</span>{{ namn }}</a>
+    <a href="{{ sti }}" {% if aktiv == sti[1:] %}aria-current="page"{% endif %}><span aria-hidden="true">{{ ikon }}</span>{{ t(namn) }}</a>
     {% endfor %}
   </nav>
   {% endif %}

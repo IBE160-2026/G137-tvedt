@@ -91,9 +91,9 @@ def lag_app(settings: Settings | None = None) -> FastAPI:
     leggtil_sikkerheit(app)
     app.mount("/static", StaticFiles(directory=str(MAL_MAPPE.parent / "static")), name="static")
 
-    from minmat.web.ruter import forbruk, innboks, konto, lager, skann
+    from minmat.web.ruter import forbruk, innboks, konto, lager, malform, skann
 
-    for modul in (konto, lager, forbruk, innboks, skann):
+    for modul in (konto, lager, forbruk, innboks, skann, malform):
         app.include_router(modul.ruter)
 
     @app.exception_handler(IkkjeInnlogga)

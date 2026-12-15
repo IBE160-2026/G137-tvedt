@@ -1,65 +1,65 @@
 {% extends "base.html" %}
-{% block tittel %}Lager{% endblock %}
+{% block tittel %}{{ t("Lager") }}{% endblock %}
 {% macro varelinje(vare) %}
 <a class="varelinje" href="/vare/{{ vare.id }}">
   <span class="varelinje__namn">{{ vare.namn }}</span>
   <span class="varelinje__hogre">
     <span class="mengd">{{ vare|mengd }}</span>
-    {% if oversikt.er_lita(vare) %}<span class="merke merke--lita">lita</span>{% endif %}
+    {% if oversikt.er_lita(vare) %}<span class="merke merke--lita">{{ t("lita") }}</span>{% endif %}
   </span>
 </a>
 {% endmacro %}
 {% block innhald %}
-<h1>Lager</h1>
+<h1>{{ t("Lager") }}</h1>
 {% if not oversikt.har_varer %}
 <div class="kort tomt">
-  <p>Lageret er tomt. Skann ei kvittering eller legg til ei vare.</p>
+  <p>{{ t("Lageret er tomt. Skann ei kvittering eller legg til ei vare.") }}</p>
   <div class="rad rad--midt">
-    <a class="knapp knapp--primaer" href="/skann">Skann kvittering</a>
-    <a class="knapp knapp--sekundaer" href="/lager/ny">Legg til vare</a>
+    <a class="knapp knapp--primaer" href="/skann">{{ t("Skann kvittering") }}</a>
+    <a class="knapp knapp--sekundaer" href="/lager/ny">{{ t("Legg til vare") }}</a>
   </div>
 </div>
 {% else %}
 <div class="lager-oppsett">
   <div class="lager-topp">
     <form class="lager-sok" method="get" action="/lager" role="search">
-      <label class="skjult" for="sok">Søk i lageret</label>
-      <input id="sok" name="q" type="search" value="{{ oversikt.sok }}" placeholder="Søk i lageret …" autocomplete="off">
-      <button class="knapp knapp--sekundaer" type="submit">Søk</button>
+      <label class="skjult" for="sok">{{ t("Søk i lageret") }}</label>
+      <input id="sok" name="q" type="search" value="{{ oversikt.sok }}" placeholder="{{ t('Søk i lageret …') }}" autocomplete="off">
+      <button class="knapp knapp--sekundaer" type="submit">{{ t("Søk") }}</button>
     </form>
-    <a class="knapp knapp--sekundaer" href="/lager/ny">+ Legg til vare</a>
+    <a class="knapp knapp--sekundaer" href="/lager/ny">{{ t("+ Legg til vare") }}</a>
   </div>
 
-  <aside class="lager-side" aria-label="Sidekolonne">
+  <aside class="lager-side" aria-label="{{ t('Sidekolonne') }}">
     <details class="seksjon seksjon--lite" open>
-      <summary>Lite no ({{ oversikt.lite|length }})</summary>
+      <summary>{{ t("Lite no") }} ({{ oversikt.lite|length }})</summary>
       <div class="seksjon__inni">
         {% for vare in oversikt.lite %}
         {{ varelinje(vare) }}
         {% else %}
         {% if oversikt.antal_lita_totalt == 0 %}
-        <p class="meta">Ingenting er lite no.</p>
+        <p class="meta">{{ t("Ingenting er lite no.") }}</p>
         {% else %}
-        <p class="meta">Ingen av treffa er lite no.</p>
+        <p class="meta">{{ t("Ingen av treffa er lite no.") }}</p>
         {% endif %}
         {% endfor %}
       </div>
     </details>
-    {% block sidekolonne_ekstra %}<h2>Siste forbruk</h2>{% include "_siste_forbruk.html" %}{% endblock %}
+    {% block sidekolonne_ekstra %}<h2>{{ t("Siste forbruk") }}</h2>{% include "_siste_forbruk.html" %}{% endblock %}
   </aside>
 
   <div class="lager-kategoriar">
     {% if oversikt.sok and not oversikt.kategoriar %}
     <div class="kort tomt">
-      <p>Ingen varer heiter «{{ oversikt.sok }}».</p>
+      <p>{{ t("Ingen varer heiter «{sok}».", sok=oversikt.sok) }}</p>
       <div class="rad rad--midt">
-        <a class="knapp knapp--sekundaer" href="/lager/ny?namn={{ oversikt.sok|urlencode }}">Legg til «{{ oversikt.sok }}»</a>
-        <a class="knapp knapp--sekundaer" href="/lager">Vis alle varer</a>
+        <a class="knapp knapp--sekundaer" href="/lager/ny?namn={{ oversikt.sok|urlencode }}">{{ t("Legg til «{sok}»", sok=oversikt.sok) }}</a>
+        <a class="knapp knapp--sekundaer" href="/lager">{{ t("Vis alle varer") }}</a>
       </div>
     </div>
     {% else %}
     {% if oversikt.sok %}
-    <p class="meta">{{ oversikt.antal_treff }} treff på «{{ oversikt.sok }}». <a href="/lager">Vis alle varer</a></p>
+    <p class="meta">{{ t("{n} treff på «{sok}».", n=oversikt.antal_treff, sok=oversikt.sok) }} <a href="/lager">{{ t("Vis alle varer") }}</a></p>
     {% endif %}
     {% for kategori, varer in oversikt.kategoriar %}
     <details class="seksjon"{% if oversikt.sok %} open{% endif %}>
