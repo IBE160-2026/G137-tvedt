@@ -10,7 +10,7 @@ from minmat.domene.feil import DomeneFeil
 
 MILLI = 1000
 MAKS_MENGD_MILLI = 100_000 * MILLI  # B2
-_TAL = re.compile(r"^\s*(\d+)(?:[.,](\d{1,3}))?\s*$")
+_TAL = re.compile(r"^\s*(\d{1,9})(?:[.,](\d{1,3}))?\s*$")  # SEC-6: maks 9 siffer
 
 
 def les_mengd(tekst: str | None, *, tillat_null: bool = True) -> int:

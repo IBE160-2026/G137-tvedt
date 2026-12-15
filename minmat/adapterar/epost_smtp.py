@@ -34,10 +34,17 @@ class SmtpEpostSendar:
         if not s.smtp_host:
             raise RuntimeError("SMTP_HOST manglar.")
         melding = self.lag_melding(til, emne, tekst)
-        with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=TIDSAVBROT_SEK) as smtp:
+        kontekst = ssl.create_default_context()
+        if s.smtp_port == 465:  # SEC-10: SMTPS
+            tilkopling = smtplib.SMTP_SSL(s.smtp_host, s.smtp_port, timeout=TIDSAVBROT_SEK, context=kontekst)
+        else:
+            tilkopling = smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=TIDSAVBROT_SEK)
+        with tilkopling as smtp:
             smtp.ehlo()
-            if smtp.has_extn("starttls"):
-                smtp.starttls(context=ssl.create_default_context())
+            if s.smtp_port != 465:
+                if not smtp.has_extn("starttls"):  # SEC-10: aldri passord i klartekst
+                    raise RuntimeError("SMTP-tenaren tilbyr ikkje STARTTLS. E-post blir ikkje send ukryptert.")
+                smtp.starttls(context=kontekst)
                 smtp.ehlo()
             if s.smtp_user:
                 smtp.login(s.smtp_user, s.smtp_password or "")

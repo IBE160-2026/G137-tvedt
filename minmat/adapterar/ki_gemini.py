@@ -181,13 +181,14 @@ class GeminiKiTolkar:
             )
         return self._klient
 
-    def _kall(self, innhald: list[Any]) -> str | None:
+    def _kall(self, innhald: list[Any], instruks: str) -> str | None:
         """Send innhaldet og returner råteksten. Alle feil blir DomeneFeil (M9, S6)."""
         from google.genai import errors, types
 
         config = types.GenerateContentConfig(
             response_mime_type="application/json",
             temperature=0,
+            system_instruction=instruks,  # SEC-8: fast instruks skild frå brukardata
             http_options=types.HttpOptions(timeout=TIDSGRENSE_MS),
         )
         try:
@@ -214,11 +215,11 @@ class GeminiKiTolkar:
         from google.genai import types
 
         bildedel = types.Part.from_bytes(data=bilde, mime_type=_mime_type(bilde))
-        return tolk_kvitteringssvar(self._kall([bildedel, INSTRUKS_KVITTERING]))
+        return tolk_kvitteringssvar(self._kall([bildedel], INSTRUKS_KVITTERING))
 
     def tolk_forbruk(self, tekst: str, varer: list[str]) -> ForbrukForslag | None:
         melding = f"Melding: {tekst[:MAKS_TEKST]}\nVarenamn: " + "; ".join(varer)
         try:
-            return tolk_forbrukssvar(self._kall([INSTRUKS_FORBRUK, melding]), varer)
+            return tolk_forbrukssvar(self._kall([melding], INSTRUKS_FORBRUK), varer)
         except DomeneFeil:
             return forbruk_tolking.tolk_med_reglar(tekst, varer)

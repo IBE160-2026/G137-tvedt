@@ -27,6 +27,20 @@ def normaliser_epost(epost: str) -> str:
     return (epost or "").strip().lower()
 
 
+from pathlib import Path
+
+_VANLEGE = {
+    l.strip() for l in (Path(__file__).resolve().parent.parent / "data" / "vanlege_passord.txt").read_text(
+        encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")
+}
+
+
+def er_svakt(passord: str) -> bool:
+    """SEC-1: vanleg/lekt passord, eller berre eitt teikn gjenteke."""
+    p = (passord or "").lower()
+    return p in _VANLEGE or len(set(p)) <= 2
+
+
 def _sjekk_passord(passord: str) -> bytes:
     data = (passord or "").encode("utf-8")
     if len(data) > MAKS_PASSORD_BYTE:
@@ -41,6 +55,8 @@ def registrer(okt: Session, epost: str, passord: str) -> Brukar:
     if len(passord or "") < MIN_PASSORD:
         raise DomeneFeil(tekstar.PASSORD_KORT)
     data = _sjekk_passord(passord)
+    if er_svakt(passord):
+        raise DomeneFeil(tekstar.PASSORD_SVAKT)
     if okt.scalar(select(Brukar).where(Brukar.epost == epost)):
         raise DomeneFeil(tekstar.EPOST_FINST)
     brukar = Brukar(epost=epost, passord_hash=bcrypt.hashpw(data, bcrypt.gensalt()).decode())

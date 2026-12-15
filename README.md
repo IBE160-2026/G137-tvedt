@@ -27,7 +27,7 @@ Opne <http://127.0.0.1:8000> og logg inn som demobrukaren:
 
 | E-post | Passord |
 | --- | --- |
-| `demo@minmat.no` | `demo1234` |
+| `demo@minmat.no` | `MinMat-demo-2026` |
 
 Demobrukaren finst berre i lokale demodata som seed-skriptet lagar. Passordet står her med vilje. Ei ny køyring av `python -m scripts.seed` set demolageret attende til starttilstanden.
 

@@ -91,15 +91,15 @@ def test_p1_kallet_inneheld_berre_bildet_og_fast_instruks():
     tolkar, modellar = lag_tolkar(linjesvar())
     tolkar.les_kvittering(BILDE)
     innhald = modellar.kall[0]["contents"]
-    assert len(innhald) == 2
-    bildedel, instruks = innhald
+    assert len(innhald) == 1  # SEC-8: instruksen ligg i system_instruction
+    [bildedel] = innhald
+    instruks = modellar.kall[0]["config"].system_instruction
     assert isinstance(bildedel, types.Part)
     assert bildedel.inline_data.data == BILDE
     assert bildedel.inline_data.mime_type == "image/jpeg"
     assert instruks == INSTRUKS_KVITTERING
     # Ingen nøkkel eller andre data i innhaldet eller konfigurasjonen.
     assert "hemmeleg-nokkel" not in repr(innhald) + repr(modellar.kall[0]["config"])
-    assert modellar.kall[0]["config"].system_instruction is None
 
 
 def test_p1_instruksen_ber_om_aa_utelate_personopplysningar_og_ignorere_bildeinstruksar():
@@ -282,7 +282,8 @@ def test_p1_tolk_forbruk_sender_berre_meldinga_og_varenamna():
     tolkar, modellar = lag_tolkar(json.dumps({"forslag": None}))
     tolkar.tolk_forbruk("brukte 2 egg", ["Egg", "Mjølk"])
     innhald = modellar.kall[0]["contents"]
-    assert innhald == [INSTRUKS_FORBRUK, "Melding: brukte 2 egg\nVarenamn: Egg; Mjølk"]
+    assert innhald == ["Melding: brukte 2 egg\nVarenamn: Egg; Mjølk"]
+    assert modellar.kall[0]["config"].system_instruction == INSTRUKS_FORBRUK  # SEC-8
 
 
 @pytest.mark.parametrize(

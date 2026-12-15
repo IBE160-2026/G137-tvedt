@@ -18,6 +18,44 @@ from minmat.web.felles import MAL_MAPPE, side, vidare
 logger = logging.getLogger("minmat")
 
 
+MAKS_OPPLASTING_BYTE = 10 * 1024 * 1024 + 64 * 1024  # 10 MB + plass til skjemafelt (SEC-11)
+
+TRYGGLEIKSHOVUD = {  # SEC-7
+    "Content-Security-Policy": (
+        "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
+        "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+    ),
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin",
+}
+
+
+def _same_opphav(request: Request, url: str) -> bool:
+    from urllib.parse import urlsplit
+
+    del_ = urlsplit(url)
+    return f"{del_.scheme}://{del_.netloc}".lower() == f"{request.url.scheme}://{request.url.netloc}".lower()
+
+
+def leggtil_sikkerheit(app: FastAPI) -> None:
+    @app.middleware("http")
+    async def sikkerheit(request: Request, call_next):
+        if request.method not in ("GET", "HEAD", "OPTIONS"):
+            # SEC-3: avvis skjema sende frå andre nettstader (Origin, elles Referer).
+            opphav = request.headers.get("origin") or request.headers.get("referer")
+            if opphav and not _same_opphav(request, opphav):
+                logger.warning("Avviste %s %s frå framandt opphav %s", request.method, request.url.path, opphav)
+                return HTMLResponse("Førespurnaden kom frå ei anna nettside og blei avvist.", status_code=403)
+            lengd = request.headers.get("content-length", "")
+            if lengd.isdigit() and int(lengd) > MAKS_OPPLASTING_BYTE:  # SEC-11
+                return HTMLResponse("Fila er for stor. Maks er 10 MB.", status_code=413)
+        svar = await call_next(request)
+        for namn, verdi in TRYGGLEIKSHOVUD.items():
+            svar.headers.setdefault(namn, verdi)
+        return svar
+
+
 def lag_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or hent_settings()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -43,9 +81,10 @@ def lag_app(settings: Settings | None = None) -> FastAPI:
         secret_key=settings.secret_key,
         session_cookie="minmat_sesjon",
         same_site="lax",
-        https_only=False,
+        https_only=settings.https_only,  # SEC-2
         max_age=60 * 60 * 24 * 14,
     )
+    leggtil_sikkerheit(app)
     app.mount("/static", StaticFiles(directory=str(MAL_MAPPE.parent / "static")), name="static")
 
     from minmat.web.ruter import forbruk, innboks, konto, lager, skann
@@ -56,6 +95,10 @@ def lag_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(IkkjeInnlogga)
     def _ikkje_innlogga(request: Request, _exc: IkkjeInnlogga):
         return vidare("/logg-inn")
+
+    @app.exception_handler(OverflowError)
+    def _for_stort_tal(request: Request, _exc: OverflowError):  # SEC-6
+        return side(request, "feil.html", status_code=404, melding="Fann ikkje det du leita etter.")
 
     @app.exception_handler(IkkjeFunne)
     def _ikkje_funne(request: Request, exc: IkkjeFunne):

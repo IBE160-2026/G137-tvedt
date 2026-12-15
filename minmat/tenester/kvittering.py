@@ -12,6 +12,7 @@ import secrets
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import timedelta, timezone
 from pathlib import Path
 
 from sqlalchemy import select, update
@@ -359,6 +360,16 @@ def rydd_gamle_bilete(okt: Session, uploads_dir: Path) -> int:
         select(Kvittering).where(Kvittering.status == KVITTERING_GODKJEND, Kvittering.bilde_sti.is_not(None))
     ):
         if slett_bilde(uploads_dir, kv.bilde_sti):
+            kv.bilde_sti = None
+            sletta += 1
+    # SEC-9: bilete frå kvitteringar som aldri blei godkjende, blir sletta etter 24 timar.
+    # Linjene står att, så kvitteringa kan framleis godkjennast.
+    grense = klokke.no() - timedelta(hours=24)
+    for kv in okt.scalars(
+        select(Kvittering).where(Kvittering.status != KVITTERING_GODKJEND, Kvittering.bilde_sti.is_not(None))
+    ):
+        oppretta = kv.oppretta if kv.oppretta.tzinfo else kv.oppretta.replace(tzinfo=timezone.utc)
+        if oppretta < grense and slett_bilde(uploads_dir, kv.bilde_sti):
             kv.bilde_sti = None
             sletta += 1
     okt.commit()

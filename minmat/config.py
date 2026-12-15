@@ -44,6 +44,7 @@ class Settings:
     smtp_password: str | None = None
     smtp_from: str = "minmat@localhost"
     base_url: str = "http://127.0.0.1:8000"
+    https_only: bool = False  # SEC-2: set til true bak HTTPS
     uploads_dir: Path = ROT / "uploads"
     testdata_dir: Path = ROT / "testdata"
     katalog_fil: Path = ROT / "data" / "varekatalog.csv"
@@ -89,5 +90,6 @@ def hent_settings(miljø: dict[str, str] | None = None, env_fil: Path | None = N
         smtp_password=hent("SMTP_PASSWORD"),
         smtp_from=hent("SMTP_FROM", "minmat@localhost") or "minmat@localhost",
         base_url=hent("BASE_URL", "http://127.0.0.1:8000") or "http://127.0.0.1:8000",
+        https_only=(hent("HTTPS_ONLY", "false") or "false").lower() in ("1", "true", "ja"),
         **ekstra,
     )
