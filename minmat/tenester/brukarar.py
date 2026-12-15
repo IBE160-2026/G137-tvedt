@@ -36,7 +36,7 @@ _VANLEGE = {
 
 
 def er_svakt(passord: str) -> bool:
-    """SEC-1: vanleg/lekt passord, eller berre eitt teikn gjenteke."""
+    """SEC-1: vanleg/lekt passord, eller passord med berre eitt eller to ulike teikn (t.d. «abababab»)."""
     p = (passord or "").lower()
     return p in _VANLEGE or len(set(p)) <= 2
 

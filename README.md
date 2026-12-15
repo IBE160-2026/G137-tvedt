@@ -41,6 +41,22 @@ Demobrukaren finst berre i lokale demodata som seed-skriptet lagar. Passordet st
 
 Vil du teste at brukarane ikkje ser kvarandre sine data, kan du lage ein eigen konto under «Lag konto».
 
+## Køyr med eigne API-nøklar (live-modus)
+
+Repoet inneheld **ingen API-nøklar**. For ekte lesing av kvitteringsbilete treng du éin nøkkel. E-post er valfritt.
+
+| Nøkkel | Påkravd? | Kor du får han | Kostnad |
+| --- | --- | --- | --- |
+| `GEMINI_API_KEY` | Ja, for live-modus | [Google AI Studio → Get API key](https://aistudio.google.com/apikey) | Gratisnivå finst |
+| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` | Nei. Utan dei blir e-post vist i Innboks i appen. | Ein e-postleverandør med SMTP, t.d. ein Gmail-konto med app-passord | Gratis |
+
+1. Kopier `.env.example` til `.env`. `.env` er i `.gitignore` og blir aldri committa.
+2. Set `AI_MODE=live` og `GEMINI_API_KEY=<nøkkelen din>`.
+3. Valfritt: Set `EMAIL_MODE=smtp` og SMTP-felta. Port 465 brukar SSL, og andre portar krev STARTTLS.
+4. Start appen på nytt. Utan nøkkel i live-modus stoppar appen med ei forklaring.
+
+I live-modus blir kvitteringsbiletet sendt til Google Gemini. Forbruksmeldingar blir sende med namna på varene dine, ingenting anna.
+
 ## Testmodus og live-modus
 
 Utan `.env` køyrer appen i testmodus. Kopier `.env.example` til `.env` for å endre det.
@@ -55,6 +71,7 @@ Utan `.env` køyrer appen i testmodus. Kopier `.env.example` til `.env` for å e
 | `DATABASE_URL` | `sqlite:///minmat.db` | SQLite-fil |
 | `SECRET_KEY` | tilfeldig ved oppstart | Signerer innloggingskapselen. Utan han blir alle logga ut ved omstart. |
 | `BASE_URL` | `http://127.0.0.1:8000` | Brukt i lenkjer i e-post |
+| `HTTPS_ONLY` | `false` | Set til `true` bak HTTPS, slik at sesjonskapselen berre blir send kryptert |
 
 ## Testar og målingar
 
@@ -84,7 +101,9 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 - **Forbruk i testmodus** forstår enkle mønster («brukte N vare», «drakk opp vare»). Alt anna blir merkt usikkert og må stadfestast.
 - **Registreringa seier ifrå når ei e-postadresse alt finst.** Det er eit kjent kompromiss for brukarvennlegheit. Innlogginga avslører ikkje om ein konto finst.
 - **I live-modus blir kvitteringsbilete sende til Google Gemini.** Unngå bilete med personopplysningar. Appen fjernar lange siffersekvensar (t.d. kortnummer) frå svaret.
-- CSRF-token er ikkje brukte. Sesjonskapselen har `SameSite=Lax`, og ingen GET-ruter endrar data. Det må på plass før appen blir publisert på nett.
+- **Berre HTTP lokalt.** Opnar du appen frå mobilen via `http://<IP-adressa til PC-en>:8000`, går passord og sesjonskapsel ukryptert over nettverket. HTTPS må på plass før appen blir publisert (SEC-2).
+- Vern mot forfalska skjema (CSRF) er sjekk av `Origin`/`Referer` og `SameSite=Lax`, ikkje eigne token. Ingen GET-ruter endrar data.
+- Ein sesjonskapsel er gyldig til han går ut (14 dagar), også etter utlogging (SEC-4). Innloggingssperra kan misbrukast til å låse ute andre ein kort periode (SEC-5). Begge er dokumenterte i `testresultat/sikkerheit.md`.
 
 ## Korleis prosjektet blei til
 

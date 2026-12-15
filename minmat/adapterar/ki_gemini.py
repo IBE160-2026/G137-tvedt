@@ -218,7 +218,7 @@ class GeminiKiTolkar:
         return tolk_kvitteringssvar(self._kall([bildedel], INSTRUKS_KVITTERING))
 
     def tolk_forbruk(self, tekst: str, varer: list[str]) -> ForbrukForslag | None:
-        melding = f"Melding: {tekst[:MAKS_TEKST]}\nVarenamn: " + "; ".join(varer)
+        melding = f"Melding: {tekst[: forbruk_tolking.MAKS_TEKST]}\nVarenamn: " + "; ".join(varer)
         try:
             return tolk_forbrukssvar(self._kall([melding], INSTRUKS_FORBRUK), varer)
         except DomeneFeil:

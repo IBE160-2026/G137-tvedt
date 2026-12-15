@@ -30,7 +30,7 @@
 <form class="kort skjema" method="post" action="/skann" enctype="multipart/form-data" data-skann>
   <div class="felt">
     <label for="fil">Bilde av kvitteringa (JPEG eller PNG, maks 10 MB)</label>
-    <input id="fil" name="fil" type="file" accept="image/jpeg,image/png" capture="environment" required>
+    <input id="fil" name="fil" type="file" accept="image/jpeg,image/png" required>
     {% if feil %}<p class="feltfeil">{{ feil }}</p>{% endif %}
   </div>
   <button class="knapp knapp--primaer knapp--full" type="submit">Last opp</button>

@@ -263,8 +263,8 @@ def test_fr13_godkjenningsskjerm_har_tal_og_tre_seksjonar(klient_a):
 def test_f7_godkjenn_er_inaktiv_med_usikre_linjer(klient_a, okt):
     kv_id = opprett_kvittering(klient_a)
     side = klient_a.get(f"/kvittering/{kv_id}").text
-    assert re.search(r'type="submit" disabled[^>]*>Godkjenn kvitteringa', side)
-    assert "1 linjer treng svar" in side
+    assert re.search(r'type="submit" disabled[^>]*>\d+ linjer? treng svar', side)  # K17 / UX-DR9
+    assert "1 linje treng svar" in side  # K17: eintal
     svar = klient_a.post(f"/kvittering/{kv_id}/godkjenn", follow_redirects=False)
     assert svar.headers["location"] == f"/kvittering/{kv_id}"
     assert lager.list_varer(okt, brukar_id(okt, "a@test.no")) == []

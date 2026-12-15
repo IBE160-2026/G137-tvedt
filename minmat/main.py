@@ -97,7 +97,8 @@ def lag_app(settings: Settings | None = None) -> FastAPI:
         return vidare("/logg-inn")
 
     @app.exception_handler(OverflowError)
-    def _for_stort_tal(request: Request, _exc: OverflowError):  # SEC-6
+    def _for_stort_tal(request: Request, exc: OverflowError):  # SEC-6
+        logger.warning("OverflowError på %s: %s", request.url.path, exc)  # K11: ikkje gøym feil
         return side(request, "feil.html", status_code=404, melding="Fann ikkje det du leita etter.")
 
     @app.exception_handler(IkkjeFunne)

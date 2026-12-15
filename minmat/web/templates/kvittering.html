@@ -79,8 +79,9 @@
     {% if not godkjend %}
     <form class="kv-botn" method="post" action="/kvittering/{{ kv.id }}/godkjenn">
       {% if o.treng_svar %}
-      <button class="knapp knapp--primaer knapp--full" type="submit" disabled aria-describedby="treng-svar">Godkjenn kvitteringa</button>
-      <p id="treng-svar" class="meta">{{ o.treng_svar|length }} linjer treng svar</p>
+      {% set n = o.treng_svar|length %}
+      <button class="knapp knapp--primaer knapp--full" type="submit" disabled aria-describedby="treng-svar">{{ n }} {{ "linje" if n == 1 else "linjer" }} treng svar</button>
+      <p id="treng-svar" class="meta">Godkjenn eller forkast linjene under «Treng svar» først.</p>
       {% else %}
       <button class="knapp knapp--primaer knapp--full" type="submit">Godkjenn kvitteringa</button>
       {% endif %}

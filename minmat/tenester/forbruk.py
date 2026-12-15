@@ -68,13 +68,15 @@ def registrer(okt: Session, brukar_id: int, tekst: str, ki: KiTolkar, sendar: Ep
     """Tolk meldinga og trekk frå, eller returner eit stadfestingskort utan å endre noko."""
     tekst = _sjekk_tekst(tekst)
     varer = lager.list_varer(okt, brukar_id)
-    forslag = ki.tolk_forbruk(tekst, [v.namn for v in varer])
+    if not varer:  # K2: før KI-kallet, så ingenting blir sendt ut for eit tomt lager
+        raise DomeneFeil(tekstar.FORBRUK_TOMT_LAGER)
+    namn = [v.namn for v in varer]
+    # K2 / FR-15: regelmønster utan KI først. KI-tolkaren blir berre spurd når reglane ikkje forstår.
+    forslag = forbruk_tolking.tolk_med_reglar(tekst, namn) or ki.tolk_forbruk(tekst, namn)
     if forslag is None:
         raise DomeneFeil(tekstar.FORBRUK_IKKJE_FORSTATT)
     if forslag.mengd_milli is not None and forslag.mengd_milli <= 0 and not forslag.sett_til_null:
         raise DomeneFeil(tekstar.FORBRUK_NULL)  # B3
-    if not varer:
-        raise DomeneFeil(tekstar.FORBRUK_TOMT_LAGER)
 
     ider = forbruk_tolking.finn_kandidatar(forslag.varenamn, _namn_og_alias(okt, varer))
     kandidatar = [v for v in varer if v.id in ider]
@@ -104,7 +106,10 @@ def registrer(okt: Session, brukar_id: int, tekst: str, ki: KiTolkar, sendar: Ep
     if forslag.sett_til_null:
         return _trekk(okt, vare, tekst, None, sendar)
     if forslag.mengd_milli is None or forslag.sikkerheit < USIKKER_TERSKEL:
-        mengd = forslag.mengd_milli if forslag.mengd_milli is not None else forbruk_tolking.vag_mengd(vare.eining)
+        if forslag.mengd_milli is not None:  # K3: vis forslaget i eininga til vara (200 g -> 0,2 kg)
+            mengd = forbruk_tolking.til_basiseining(forslag.mengd_milli, forslag.eining, vare.eining)
+        else:
+            mengd = forbruk_tolking.vag_mengd(vare.eining)
         return kort(tekstar.STADFEST_VAG, vare, mengd)
     mengd_milli = forbruk_tolking.til_basiseining(forslag.mengd_milli, forslag.eining, vare.eining)
     if mengd_milli is None:  # B6: eininga passar ikkje

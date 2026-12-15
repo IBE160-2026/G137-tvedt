@@ -142,7 +142,8 @@ def test_b3_forbruk_kan_aldri_auke_beholdninga(okt, klient_a):
             return ForbrukForslag(varenamn="egg", mengd_milli=-5000)
 
     with pytest.raises(DomeneFeil):
-        forbruk.registrer(okt, brukar_id(okt, "a@test.no"), "brukte 2 egg", NegativKi(), None)
+        # K2: KI blir berre spurd når reglane ikkje forstår, så meldinga må vere utanfor mønstra
+        forbruk.registrer(okt, brukar_id(okt, "a@test.no"), "fortæra to egg", NegativKi(), None)
     assert beholdning(okt, egg) == 6000
     with pytest.raises(DomeneFeil):
         forbruk.stadfest(okt, brukar_id(okt, "a@test.no"), "brukte 2 egg", egg, "-2", False, None)
@@ -195,9 +196,14 @@ def test_ad6_tolking_gaar_via_ki_porten(okt, klient_a):
             kall.append((tekst, varer))
             return tolk_med_reglar(tekst, varer)
 
+    # K2 / FR-15: regelmønster utan KI. KI-porten blir brukt når reglane ikkje forstår.
     forbruk.registrer(okt, brukar_id(okt, "a@test.no"), "brukte 2 egg", SpionKi(), None)
-    assert kall == [("brukte 2 egg", ["Egg"])]
-    assert beholdning(okt, egg) == 4000
+    assert kall == [] and beholdning(okt, egg) == 4000
+    try:
+        forbruk.registrer(okt, brukar_id(okt, "a@test.no"), "fortæra to egg", SpionKi(), None)
+    except Exception:
+        pass
+    assert kall == [("fortæra to egg", ["Egg"])]
 
 
 def test_ad6_fr22_mock_ki_er_vald_i_testmodus(app):

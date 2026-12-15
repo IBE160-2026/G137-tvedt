@@ -43,12 +43,17 @@ class Resultat:
     totalt: int = 0
     usikre_rette: int = 0
     rett_vare: int = 0  # sekundært: rett vare eller forkasting, uansett mengd og eining
+    strengt: int = 0  # K8: rette linjer som ikkje treng stadfesting
     per_kvittering: dict[str, tuple[int, int]] = field(default_factory=dict)
     feil: list[str] = field(default_factory=list)
 
     @property
     def del_rette(self) -> float:
         return self.rette / self.totalt if self.totalt else 0.0
+
+    @staticmethod
+    def del_av(tal: int, totalt: int) -> str:
+        return f"{tal / totalt:.1%}" if totalt else "–"  # K14: ingen deling på null
 
 
 def del_antal(linje: str) -> tuple[int, str]:
@@ -64,10 +69,14 @@ def mål(katalog_rader: list[dict], namn: str, testdata: Path = TESTDATA) -> Res
     katalog = katalog_frå_rader(katalog_rader)
     res = Resultat(namn)
     for mappe in sorted(p for p in testdata.iterdir() if p.is_dir()):
-        linjer = (mappe / "linjer.txt").read_text(encoding="utf-8").splitlines()
-        fasit = list(csv.DictReader((mappe / "fasit.csv").open(encoding="utf-8", newline="")))
+        linjer = [l for l in (mappe / "linjer.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+        with (mappe / "fasit.csv").open(encoding="utf-8", newline="") as f:  # K14: lukk fila
+            fasit = list(csv.DictReader(f))
+        if len(linjer) != len(fasit):  # K14: tydeleg feil per kvittering, ikkje stopp heile køyringa
+            res.feil.append(f"| {mappe.name} | – | {len(fasit)} fasit-rader | {len(linjer)} linjer (hoppa over) |")
+            continue
         rette = 0
-        for linje, rad in zip(linjer, fasit, strict=True):
+        for linje, rad in zip(linjer, fasit):
             antal, tekst = del_antal(linje)
             k = kople_linje(tekst, antal, katalog, alias=None)
             if rad["id"] == "forkast":
@@ -86,6 +95,7 @@ def mål(katalog_rader: list[dict], namn: str, testdata: Path = TESTDATA) -> Res
             if ok:
                 rette += 1
                 res.usikre_rette += k.status == LINJE_USIKKER
+                res.strengt += k.status != LINJE_USIKKER
             else:
                 fått = "forkast" if k.status == LINJE_FORKASTA else f"{k.katalogvare_id} {k.mengd_milli} {k.eining}"
                 venta = "forkast" if rad["id"] == "forkast" else f"{rad['id']} {mengd_milli(rad['mengd'])} {rad['eining']}"
@@ -114,13 +124,14 @@ def rapport(resultat: list[Resultat]) -> str:
         "",
         f"Køyrd {datetime.now():%Y-%m-%d kl. %H:%M} med `python -m scripts.mal_kvitteringar`. Mål: 85 %.",
         "",
-        "| Katalog | Rette linjer | Del | Av desse merkte «usikker» | Sekundært: rett vare uansett mengd/eining |",
+        "| Katalog | Rette linjer | Del | Strengt: rette utan stadfesting | Sekundært: rett vare uansett mengd/eining |",
         "| --- | --- | --- | --- | --- |",
     ]
     for r in resultat:
         ut.append(
-            f"| {r.namn} | {r.rette} av {r.totalt} | **{r.del_rette:.1%}** | {r.usikre_rette} "
-            f"| {r.rett_vare} av {r.totalt} ({r.rett_vare / r.totalt:.1%}) |"
+            f"| {r.namn} | {r.rette} av {r.totalt} | **{r.del_rette:.1%}** "
+            f"| {r.strengt} av {r.totalt} ({r.del_av(r.strengt, r.totalt)}) "
+            f"| {r.rett_vare} av {r.totalt} ({r.del_av(r.rett_vare, r.totalt)}) |"
         )
     ut += [
         "",
@@ -129,7 +140,7 @@ def rapport(resultat: list[Resultat]) -> str:
         "- Same koplingsfunksjon som appen (`minmat.domene.kopling.kople_linje`, AD-7), med berre felles alias (ingen lærte alias).",
         "- Testsettet er 20 **syntetiske** kvitteringar (sjå `testdata/kvitteringar/NN/kjelde.txt`). Målinga gjeld tolkinga av teksten, ikkje lesing av bilete.",
         "- Ei linje er rett når katalogvare, mengd og eining er like fasiten, eller når både fasit og kopling seier forkast.",
-        "- Linjer som er rette men merkte «usikker», tel som rette: forslaget er rett, og brukaren må berre stadfeste.",
+        "- Linjer som er rette men merkte «usikker», tel som rette i hovudtalet: forslaget er rett, og brukaren må berre stadfeste. Det strenge talet tel berre linjer som er rette *og* går rett inn utan stadfesting (kodegjennomgang K8).",
         "- **Sekundært tal:** del linjer med rett vare (eller rett forkasting) uansett mengd og eining. Mykje av gapet mellom dei to tala kjem av at fasiten og katalogen er laga av to uavhengige agentar som valde ulik eining (t.d. brød i kg mot stk). Det primære talet er framleis det strenge.",
         "- **Rettingar etter første måling:** Første køyring gav 65,1 % / 66,1 % (`maling-kvitteringar-for-retting.md`). Deretter blei generelle feil i koplinga retta: betalings- og kampanjeord, emballasje på kjende varer, fleirpakning (2X150G) og NPK for varer i stk. Ingen produktalias frå testsettet er lagde til.",
         "- **Returlinjer:** Fasiten reknar returar som negativ mengd av vara. Appen føreslår å forkaste dei (regel B7). Dei tel som feil.",

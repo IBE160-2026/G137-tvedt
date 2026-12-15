@@ -29,6 +29,22 @@ _VAGE = (
     "ei skive", "ein skvett", "ein klatt",
 )
 
+# K1: måleord gjer mengda vag («ein bit ost» er ikkje 1 kg ost)
+_MAALEORD = (
+    "bit", "bitar", "bitane", "skive", "skiver", "skiva", "klype", "klyper", "dæsj", "dash", "neve", "nevar",
+    "porsjon", "porsjonar", "porsjoner", "slurk", "slurkar", "slurker", "skvett", "klatt", "stykke", "stykkje",
+    "glas", "glass", "kopp", "koppar", "kopper", "skei", "skeie", "skje", "spiseskei", "teskei",
+)
+
+
+def _maaleord_vag(vare: str) -> str | None:
+    """Gir varenamnet utan måleordet når teksten byrjar med eit måleord, t.d. «bit ost» -> «ost»."""
+    ord_ = vare.split(maxsplit=1)
+    if len(ord_) == 2 and ord_[0] in _MAALEORD:
+        return ord_[1].removeprefix("med ").removeprefix("av ")
+    return None
+
+
 _MED_TAL = re.compile(rf"^{_VERB}\s+(?P<tal>{_TAL}|-\s*{_TAL})\s*(?:(?P<eining>{_EINING})\.?\s+)?\s*(?P<vare>.+)$")
 _MED_TALORD = re.compile(rf"^{_VERB}\s+(?P<tal>{'|'.join(_TALORD)})\s+(?:(?P<eining>{_EINING})\.?\s+)?(?P<vare>.+)$")
 _VAG = re.compile(rf"^{_VERB}\s+(?P<vag>{'|'.join(_VAGE)})\s+(?P<vare>.+)$")
@@ -101,6 +117,9 @@ def tolk_med_reglar(tekst: str, varer: list[str]) -> ForbrukForslag | None:
             return ForbrukForslag(varenamn=namn, sett_til_null=True)
 
     if treff := _MED_TAL.match(t):
+        if not treff["eining"] and (rest := _maaleord_vag(treff["vare"])):  # K1: «2 skiver brød» er vag
+            namn = _rens_varenamn(rest)
+            return ForbrukForslag(varenamn=namn, mengd_milli=None, sikkerheit=VAG_SIKKERHEIT) if namn else None
         tal = treff["tal"]
         if tal.lstrip().startswith("-"):
             return None  # B3: negative tal endrar ingenting
@@ -113,17 +132,20 @@ def tolk_med_reglar(tekst: str, varer: list[str]) -> ForbrukForslag | None:
             return None
         return ForbrukForslag(varenamn=namn, mengd_milli=milli, eining=_eining(treff["eining"]))
 
+    if treff := _VAG.match(t):  # K1: før talord, så «ein bit ost» er vag
+        namn = _rens_varenamn(_maaleord_vag(treff["vare"]) or treff["vare"])
+        if namn:
+            return ForbrukForslag(varenamn=namn, mengd_milli=None, sikkerheit=VAG_SIKKERHEIT)
+
     if treff := _MED_TALORD.match(t):
+        if not treff["eining"] and (rest := _maaleord_vag(treff["vare"])):  # K1
+            namn = _rens_varenamn(rest)
+            return ForbrukForslag(varenamn=namn, mengd_milli=None, sikkerheit=VAG_SIKKERHEIT) if namn else None
         namn = _rens_varenamn(treff["vare"])
         if namn:
             return ForbrukForslag(
                 varenamn=namn, mengd_milli=_TALORD[treff["tal"]] * MILLI, eining=_eining(treff["eining"])
             )
-
-    if treff := _VAG.match(t):
-        namn = _rens_varenamn(treff["vare"])
-        if namn:
-            return ForbrukForslag(varenamn=namn, mengd_milli=None, sikkerheit=VAG_SIKKERHEIT)
 
     if (treff := _UTAN_MENGD.match(t)) and not re.search(r"\d", t):
         namn = _rens_varenamn(treff["vare"])

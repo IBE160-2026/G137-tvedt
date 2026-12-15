@@ -130,7 +130,8 @@ def les_storleik(tekst: str) -> tuple[int, str] | None:
     if not treff:
         return None
     tal, eining = treff[-1].group(1), treff[-1].group(2)
-    fleir = _FLEIRPAKNING.search(norm[: treff[-1].start() + 1])
+    alle = list(_FLEIRPAKNING.finditer(norm[: treff[-1].start() + 1]))  # K13: siste NX framfor storleiken
+    fleir = alle[-1] if alle else None
     gonger = int(fleir.group(1)) if fleir and fleir.end() == treff[-1].start() else 1
     try:
         verdi = Decimal(tal.replace(",", "."))

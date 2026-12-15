@@ -1,18 +1,18 @@
 # Måling av kvitteringstolkinga (story 6.1, SM-2)
 
-Køyrd 2026-12-15 kl. 00:54 med `python -m scripts.mal_kvitteringar`. Mål: 85 %.
+Køyrd 2026-12-15 kl. 01:32 med `python -m scripts.mal_kvitteringar`. Mål: 85 %.
 
-| Katalog | Rette linjer | Del | Av desse merkte «usikker» | Sekundært: rett vare uansett mengd/eining |
+| Katalog | Rette linjer | Del | Strengt: rette utan stadfesting | Sekundært: rett vare uansett mengd/eining |
 | --- | --- | --- | --- | --- |
-| Utan tillegg (katalog-agenten, `600f907`) | 224 av 289 | **77.5%** | 14 | 251 av 289 (86.9%) |
-| Med tillegg (gjeldande katalog) | 227 av 289 | **78.5%** | 14 | 254 av 289 (87.9%) |
+| Utan tillegg (katalog-agenten, `600f907`) | 224 av 289 | **77.5%** | 210 av 289 (72.7%) | 251 av 289 (86.9%) |
+| Med tillegg (gjeldande katalog) | 227 av 289 | **78.5%** | 213 av 289 (73.7%) | 254 av 289 (87.9%) |
 
 ## Slik blir det målt
 
 - Same koplingsfunksjon som appen (`minmat.domene.kopling.kople_linje`, AD-7), med berre felles alias (ingen lærte alias).
 - Testsettet er 20 **syntetiske** kvitteringar (sjå `testdata/kvitteringar/NN/kjelde.txt`). Målinga gjeld tolkinga av teksten, ikkje lesing av bilete.
 - Ei linje er rett når katalogvare, mengd og eining er like fasiten, eller når både fasit og kopling seier forkast.
-- Linjer som er rette men merkte «usikker», tel som rette: forslaget er rett, og brukaren må berre stadfeste.
+- Linjer som er rette men merkte «usikker», tel som rette i hovudtalet: forslaget er rett, og brukaren må berre stadfeste. Det strenge talet tel berre linjer som er rette *og* går rett inn utan stadfesting (kodegjennomgang K8).
 - **Sekundært tal:** del linjer med rett vare (eller rett forkasting) uansett mengd og eining. Mykje av gapet mellom dei to tala kjem av at fasiten og katalogen er laga av to uavhengige agentar som valde ulik eining (t.d. brød i kg mot stk). Det primære talet er framleis det strenge.
 - **Rettingar etter første måling:** Første køyring gav 65,1 % / 66,1 % (`maling-kvitteringar-for-retting.md`). Deretter blei generelle feil i koplinga retta: betalings- og kampanjeord, emballasje på kjende varer, fleirpakning (2X150G) og NPK for varer i stk. Ingen produktalias frå testsettet er lagde til.
 - **Returlinjer:** Fasiten reknar returar som negativ mengd av vara. Appen føreslår å forkaste dei (regel B7). Dei tel som feil.

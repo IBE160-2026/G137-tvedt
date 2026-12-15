@@ -299,7 +299,7 @@ def test_ad2_endre_beholdning_og_grense_gaar_via_juster_og_set_grense(klient_a, 
     monkeypatch.setattr(lager, "set_grense", lambda *a, **k: kall.append("set_grense") or ekte_grense(*a, **k))
     svar = klient_a.post(f"/vare/{v.id}", data={"beholdning": "3", "grense": "4,5"}, follow_redirects=False)
     assert svar.status_code == 303 and svar.headers["location"] == "/lager"
-    assert kall == ["juster", "set_grense"]
+    assert kall == ["set_grense", "juster"]  # K5: grensa først, så varselet blir vurdert mot ny grense
     okt.refresh(v)
     assert (v.beholdning_milli, v.grense_milli) == (3000, 4500)
     html = klient_a.get("/lager").text

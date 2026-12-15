@@ -12,7 +12,7 @@ import secrets
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sqlalchemy import select, update
@@ -373,4 +373,12 @@ def rydd_gamle_bilete(okt: Session, uploads_dir: Path) -> int:
             kv.bilde_sti = None
             sletta += 1
     okt.commit()
+    # K6: filer som ingen kvittering viser til (dobbelopplasting som aldri blei avgjort, krasj)
+    i_bruk = set(okt.scalars(select(Kvittering.bilde_sti).where(Kvittering.bilde_sti.is_not(None))))
+    if uploads_dir.is_dir():
+        for fil in uploads_dir.iterdir():
+            if FILNAMN.match(fil.name) and fil.name not in i_bruk:
+                endra = datetime.fromtimestamp(fil.stat().st_mtime, tz=timezone.utc)
+                if endra < grense and slett_bilde(uploads_dir, fil.name):
+                    sletta += 1
     return sletta

@@ -50,6 +50,16 @@ class Settings:
     katalog_fil: Path = ROT / "data" / "varekatalog.csv"
 
 
+def _les_bool(namn: str, verdi: str) -> bool:
+    """K12: godtek vanlege skrivemåtar, og stoppar oppstarten ved ukjende verdiar."""
+    v = verdi.strip().lower()
+    if v in ("1", "true", "ja", "yes", "on"):
+        return True
+    if v in ("0", "false", "nei", "no", "off", ""):
+        return False
+    raise KonfigFeil(f"{namn} må vere true eller false, ikkje «{verdi}».")
+
+
 def hent_settings(miljø: dict[str, str] | None = None, env_fil: Path | None = None) -> Settings:
     """Les miljøet og `.env`. Miljøvariablar vinn over `.env`."""
     verdiar = _les_env_fil(env_fil if env_fil is not None else ROT / ".env")
@@ -90,6 +100,6 @@ def hent_settings(miljø: dict[str, str] | None = None, env_fil: Path | None = N
         smtp_password=hent("SMTP_PASSWORD"),
         smtp_from=hent("SMTP_FROM", "minmat@localhost") or "minmat@localhost",
         base_url=hent("BASE_URL", "http://127.0.0.1:8000") or "http://127.0.0.1:8000",
-        https_only=(hent("HTTPS_ONLY", "false") or "false").lower() in ("1", "true", "ja"),
+        https_only=_les_bool("HTTPS_ONLY", hent("HTTPS_ONLY", "false") or "false"),
         **ekstra,
     )

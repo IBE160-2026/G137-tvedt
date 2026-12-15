@@ -4,6 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Form, Request
 from sqlalchemy.orm import Session
 
+from minmat import tekstar
 from minmat.avhengigheiter import hent_ki, hent_okt, hent_sendar, krev_brukar
 from minmat.data.modellar import Brukar
 from minmat.domene.feil import DomeneFeil, IkkjeFunne
@@ -58,20 +59,26 @@ def registrer(
 def stadfest(
     request: Request,
     tekst: str = Form(""),
-    vare_id: int = Form(...),
+    vare_id: str = Form(""),
     mengd: str = Form(""),
     sett_til_null: bool = Form(False),
     brukar: Brukar = Depends(krev_brukar),
     okt: Session = Depends(hent_okt),
     sendar: EpostSendar = Depends(hent_sendar),
 ):
+    if not vare_id.isdigit():  # K9: vis kortet att i staden for rå 422-JSON
+        kort = forbruk.Stadfesting(
+            tekst=tekst, grunn=tekstar.VEL_VARE, kandidatar=lager.list_varer(okt, brukar.id), vare_id=None,
+            mengd=mengd, sett_til_null=sett_til_null,
+        )
+        return _forbruk_side(request, okt, brukar, status_code=400, tekst=tekst, stadfesting=kort)
     try:
-        svar = forbruk.stadfest(okt, brukar.id, tekst, vare_id, mengd, sett_til_null, sendar)
+        svar = forbruk.stadfest(okt, brukar.id, tekst, int(vare_id), mengd, sett_til_null, sendar)
     except IkkjeFunne:
         raise  # F8: vare til ein annan brukar gir 404
     except DomeneFeil as e:
         kort = forbruk.Stadfesting(
-            tekst=tekst, grunn=e.melding, kandidatar=lager.list_varer(okt, brukar.id), vare_id=vare_id,
+            tekst=tekst, grunn=e.melding, kandidatar=lager.list_varer(okt, brukar.id), vare_id=int(vare_id),
             mengd=mengd, sett_til_null=sett_til_null,
         )
         return _forbruk_side(request, okt, brukar, status_code=400, tekst=tekst, stadfesting=kort)

@@ -59,10 +59,14 @@ def finn_eller_opprett(
         raise DomeneFeil("Skriv eit varenamn (maks 120 teikn).")
     if eining not in EININGAR:
         raise DomeneFeil("Vel ei eining: stk, l, kg eller pakke.")
-    vare = okt.scalar(
-        select(Vare).where(
-            Vare.brukar_id == brukar_id, Vare.katalogvare_id.is_(None), func.lower(Vare.namn) == namn.lower()
-        )
+    # K4: samanlikn i Python med casefold, sidan SQLite lower() berre handterer ASCII (Ørret/ørret)
+    vare = next(
+        (
+            v
+            for v in okt.scalars(select(Vare).where(Vare.brukar_id == brukar_id, Vare.katalogvare_id.is_(None)))
+            if v.namn.casefold() == namn.casefold()
+        ),
+        None,
     )
     if vare is None:
         vare = Vare(brukar_id=brukar_id, namn=namn, eining=eining)
@@ -234,12 +238,12 @@ def endre(
     ny_beholdning = _les_felt("beholdning", beholdning)
     ny_grense = _les_felt("grense", grense)
     gammal = vare.beholdning_milli
-    if ny_beholdning != gammal:
-        juster(okt, vare, sett_til_milli=ny_beholdning, sendar=sendar)
     endra_grense = None
-    if ny_grense != vare.grense_milli:
-        set_grense(okt, vare, ny_grense, sendar=sendar)
+    if ny_grense != vare.grense_milli:  # K5: grensa først, utan sending
+        set_grense(okt, vare, ny_grense, sendar=None)
         endra_grense = vare.grense_milli
+    if ny_beholdning != gammal or endra_grense is not None:
+        juster(okt, vare, sett_til_milli=ny_beholdning, sendar=sendar)  # vurderer varsel éin gong
     okt.commit()
     return Endring(vare, gammal, vare.beholdning_milli), endra_grense
 
