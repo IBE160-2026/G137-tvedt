@@ -107,6 +107,7 @@ Testnamn nemner ID-en til kravet eller funnet dei dekkjer, til dømes `test_f6_�
 
 | Fil | Innhald |
 | --- | --- |
+| `prd-status.md` | **Status mot PRD-en**: krav for krav, med bevis |
 | `maling-kvitteringar.md` | Tekstmålinga (story 6.1): **83,7 %** på heile settet, og **79,4 % på kontrollsettet** (kvittering 11–20), som ikkje blei studert då koplinga og einingsregelen blei forbetra. Målet var 85 %. Tidlegare målingar: `maling-kvitteringar-for-retting.md` (66,1 %) og `maling-kvitteringar-for-holdout.md` (78,5 %). |
 | `maling-live.md` | Ekte biletlesing med Gemini på alle 20 kvitteringane (`python -m scripts.mal_live`, krev nøkkel) |
 | `sikkerheit.md` | Rapporten frå sikkerheitsagenten, med stadfesta rettingar (story 6.2) |
